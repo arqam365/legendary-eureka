@@ -1,3 +1,4 @@
+import { SERVICES } from "@/lib/services";
 // ============================================
 // HELPER FUNCTIONS (Must be defined FIRST)
 // ============================================
@@ -68,60 +69,16 @@ export const homepageFAQ = createFAQSchema([
 export const servicesPageSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    "name": "Revzion Services",
-    "description": "Comprehensive technology services offered by Revzion",
-    "itemListElement": [
-        {
-            "@type": "Service",
-            "position": 1,
-            "name": "Mobile App Development",
-            "description": "Cross-platform and native mobile app development using Kotlin Multiplatform, React Native, iOS, and Android",
-            "provider": {
-                "@id": "https://www.revzion.in/#organization"
-            },
-            "serviceType": "Mobile Application Development",
-        },
-        {
-            "@type": "Service",
-            "position": 2,
-            "name": "SaaS Development",
-            "description": "Scalable software-as-a-service platforms with multi-tenant architecture, billing, and analytics",
-            "provider": {
-                "@id": "https://www.revzion.in/#organization"
-            },
-            "serviceType": "Software as a Service Development",
-        },
-        {
-            "@type": "Service",
-            "position": 3,
-            "name": "AI & Automation",
-            "description": "AI-powered solutions using OpenAI, Groq, vector databases, and machine learning",
-            "provider": {
-                "@id": "https://www.revzion.in/#organization"
-            },
-            "serviceType": "Artificial Intelligence Solutions",
-        },
-        {
-            "@type": "Service",
-            "position": 4,
-            "name": "Web Development",
-            "description": "High-performance web applications built with Next.js, React, and TypeScript",
-            "provider": {
-                "@id": "https://www.revzion.in/#organization"
-            },
-            "serviceType": "Web Application Development",
-        },
-        {
-            "@type": "Service",
-            "position": 5,
-            "name": "Cloud & DevOps",
-            "description": "Cloud infrastructure, CI/CD pipelines, and DevOps best practices",
-            "provider": {
-                "@id": "https://www.revzion.in/#organization"
-            },
-            "serviceType": "Cloud Infrastructure Services",
-        },
-    ]
+    "name": "Revzion services",
+    "itemListElement": SERVICES.map((sv, i) => ({
+        "@type": "Service",
+        "position": i + 1,
+        "name": sv.title,
+        "description": sv.summary,
+        "url": `https://www.revzion.in/services#${sv.id}`,
+        "provider": { "@id": "https://www.revzion.in/#organization" },
+        "areaServed": ["IN", "SA", "AE", "GB"],
+    })),
 };
 
 export const servicesBreadcrumb = createBreadcrumbSchema([

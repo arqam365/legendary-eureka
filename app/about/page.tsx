@@ -100,8 +100,9 @@ export default function AboutPage() {
                                 combine modern engineering with business clarity.
                             </p>
                             <p>
-                                What started as hands-on consulting has grown into end-to-end product delivery across AI,
-                                SaaS and cross-platform apps, for clients in India, Saudi Arabia and the UK.
+                                What started as hands-on consulting has grown into end-to-end delivery of websites,
+                                e-commerce stores, mobile and AI products — for clients in India, Saudi Arabia, the UAE and
+                                the United Kingdom. See them all in our <Link href="/portfolio" className="text-[#2563EB] underline underline-offset-2">portfolio</Link>.
                             </p>
                         </div>
                         <blockquote className="mt-8 border-l-2 border-[#C9A227] pl-5">

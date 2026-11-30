@@ -6,20 +6,12 @@ import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import BuildarcSection from "@/components/BuildarcSection"
 import { BrowserFrame, PhoneFrame } from "@/components/brand/DeviceFrame"
-import { CASE_STUDIES } from "@/lib/case-studies"
+import { CASE_STUDIES, CLIENT_PROJECTS } from "@/lib/case-studies"
+import { SERVICES, proofFor } from "@/lib/services"
 import { HOME_FAQ, faqJsonLd } from "@/lib/faqs"
 import { FaqSection } from "@/components/FaqSection"
 
-const CLIENTS = ["Evolwe", "Scottish Home Bargains", "Mazencito", "Everyday Fitness", "Techxellent", "EHP Academy"]
 
-const CAPABILITIES = [
-    { n: "01", title: "Enterprise software", desc: "Custom platforms built around your workflows — ERP, CRM, HRMS, procurement and internal tooling.", wide: true, dark: true },
-    { n: "02", title: "AI & automation", desc: "Assistants, knowledge systems, predictive analytics and workflow automation." },
-    { n: "03", title: "SaaS platforms", desc: "Multi-tenant SaaS with RBAC, billing, audit logs and white-labelling." },
-    { n: "04", title: "Cloud & infrastructure", desc: "Cloud-native architecture — Kubernetes, CI/CD, IaC and DevOps your team can own.", wide: true },
-    { n: "05", title: "Mobile & cross-platform", desc: "iOS and Android with React Native, Expo and Kotlin Multiplatform." },
-    { n: "06", title: "Data & intelligence", desc: "Dashboards, data warehouses, KPI reporting and forecasting.", wide: true },
-]
 
 const APPROACH = [
     { title: "Engineering-led from day one", desc: "Every engagement runs under senior engineering oversight, so architecture is decided up front, not reviewed after the fact." },
@@ -56,8 +48,8 @@ export default function HomePage() {
                         <h1 className="text-5xl sm:text-6xl leading-[1.06] text-[#0B1220]">Platforms engineered to last.</h1>
                         <div aria-hidden className="mt-7 h-[2px] w-12 bg-[#C9A227]" />
                         <p className="mt-7 max-w-xl text-lg sm:text-xl leading-relaxed text-[#1F2937]">
-                            We design and build SaaS platforms, AI systems and cross-platform apps for organisations that
-                            can't afford to compromise on reliability.
+                            We design and build websites, e-commerce stores, mobile apps and AI products for businesses
+                            in India, Saudi Arabia, the UAE and the UK — {CLIENT_PROJECTS.length} client projects live today.
                         </p>
                         <div className="mt-10 flex flex-col sm:flex-row gap-3">
                             <Button asChild size="lg" className="h-12 rounded-full bg-[#0B1220] px-7 text-base text-white hover:bg-[#1F2937]">
@@ -87,10 +79,12 @@ export default function HomePage() {
                 </div>
 
                 <div className="mt-16 border-t border-[#E4E9F1] pt-6">
-                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#64748B]">Selected clients</p>
+                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#64748B]">Clients</p>
                     <ul className="mt-3 flex flex-wrap gap-x-8 gap-y-2 text-[15px] font-medium text-[#1F2937]">
-                        {CLIENTS.map((c) => (
-                            <li key={c}>{c}</li>
+                        {CLIENT_PROJECTS.map((c) => (
+                            <li key={c.id}>
+                                <Link href={`/portfolio/${c.id}`} className="hover:text-[#0B1220] hover:underline underline-offset-4">{c.title}</Link>
+                            </li>
                         ))}
                     </ul>
                 </div>
@@ -109,20 +103,36 @@ export default function HomePage() {
                         </Link>
                     </div>
                     <ul className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                        {CAPABILITIES.map((c) => (
-                            <li
-                                key={c.n}
-                                className={`rounded-2xl p-8 min-h-[200px] flex flex-col justify-between ${c.wide ? "md:col-span-2" : ""} ${
-                                    c.dark ? "bg-[#0B1220] text-white" : "bg-white border border-[#D5DCE8]"
-                                }`}
-                            >
-                                <span className={`text-xs font-mono ${c.dark ? "text-[#A5B1C9]" : "text-[#64748B]"}`}>{c.n}</span>
-                                <div>
-                                    <h3 className={`text-xl mb-2 ${c.dark ? "text-white" : "text-[#0B1220]"}`}>{c.title}</h3>
-                                    <p className={`max-w-lg ${c.dark ? "text-[#C2CBDC]" : "text-[#64748B]"}`}>{c.desc}</p>
-                                </div>
-                            </li>
-                        ))}
+                        {SERVICES.map((c, i) => {
+                            const dark = i === 0
+                            const wide = i === 0 || i === 3 || i === 5
+                            const proof = proofFor(c)
+                            return (
+                                <li
+                                    key={c.id}
+                                    className={`rounded-2xl p-8 min-h-[200px] flex flex-col justify-between ${wide ? "md:col-span-2" : ""} ${
+                                        dark ? "bg-[#0B1220] text-white" : "bg-white border border-[#D5DCE8]"
+                                    }`}
+                                >
+                                    <span className={`text-xs font-mono ${dark ? "text-[#A5B1C9]" : "text-[#64748B]"}`}>{String(i + 1).padStart(2, "0")}</span>
+                                    <div>
+                                        <h3 className={`text-xl mb-2 ${dark ? "text-white" : "text-[#0B1220]"}`}>{c.title}</h3>
+                                        <p className={`max-w-lg ${dark ? "text-[#C2CBDC]" : "text-[#64748B]"}`}>{c.summary}</p>
+                                        {proof.length > 0 && (
+                                            <p className={`mt-4 text-sm ${dark ? "text-[#C2CBDC]" : "text-[#1F2937]"}`}>
+                                                Recent work:{" "}
+                                                {proof.slice(0, 3).map((p, n) => (
+                                                    <span key={p.id}>
+                                                        {n > 0 && ", "}
+                                                        <Link href={`/portfolio/${p.id}`} className={`underline underline-offset-2 ${dark ? "text-white" : "text-[#2563EB]"}`}>{p.title}</Link>
+                                                    </span>
+                                                ))}
+                                            </p>
+                                        )}
+                                    </div>
+                                </li>
+                            )
+                        })}
                     </ul>
                 </div>
             </section>

@@ -10,10 +10,11 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import {
-  Smartphone, Cloud, Brain, Watch, Database, Puzzle, ArrowRight,
+  Smartphone, Cloud, Brain, Database, Globe, ShoppingCart, ArrowRight,
   CheckCircle, Zap, Shield, Users, Rocket, BadgeDollarSign, Clock4, Handshake,
 } from "lucide-react"
 import { EstimateCallout } from "@/components/EstimateCallout"
+import { SERVICES, proofFor } from "@/lib/services"
 
 const EASE = [0.16, 1, 0.3, 1] as const
 
@@ -131,80 +132,15 @@ function ProcessCarouselMobile({ steps, autoMs = 8000 }: { steps: ProcStep[]; au
 export default function ServicesPage() {
   const prefersReduced = useReducedMotion()
 
-  const services = [
-    {
-      icon: <Smartphone className="h-5 w-5" />,
-      title: "Mobile & Web Apps",
-      description: "Cross-platform applications with exceptional UX across every device and screen.",
-      features: [
-        "React Native & Expo development",
-        "Progressive Web Applications (PWA)",
-        "Responsive design systems",
-        "App Store / Play Store launch & ASO",
-      ],
-      technologies: ["React", "React Native", "Next.js", "TypeScript", "Expo"],
-    },
-    {
-      icon: <Cloud className="h-5 w-5" />,
-      title: "Cloud & DevOps",
-      description: "Scalable infrastructure and automated delivery for speed, security, and cost control.",
-      features: [
-        "AWS / Vercel architecture",
-        "CI/CD pipelines",
-        "Containers & orchestration",
-        "Infrastructure as Code",
-      ],
-      technologies: ["AWS", "Docker", "Kubernetes", "Terraform", "GitHub Actions"],
-    },
-    {
-      icon: <Brain className="h-5 w-5" />,
-      title: "AI & Automation",
-      description: "Intelligent systems that streamline operations and unlock new growth channels.",
-      features: [
-        "LLM apps & copilots",
-        "RAG & vector search",
-        "Computer vision / NLP",
-        "Process automation",
-      ],
-      technologies: ["Python", "OpenAI", "LangChain", "Vector DBs", "Workers / Queues"],
-    },
-    {
-      icon: <Watch className="h-5 w-5" />,
-      title: "Wearables & IoT",
-      description: "Connected devices and wearable experiences for real-time data and control.",
-      features: [
-        "Device SDK integration",
-        "BLE & sensor fusion",
-        "Edge data processing",
-        "Real-time monitoring dashboards",
-      ],
-      technologies: ["Arduino", "Raspberry Pi", "Bluetooth LE", "Wi-Fi", "Edge Compute"],
-    },
-    {
-      icon: <Database className="h-5 w-5" />,
-      title: "SaaS Platforms",
-      description: "Multi-tenant software with billing, roles, analytics, and robust APIs.",
-      features: [
-        "Multi-tenant RBAC",
-        "Subscription billing (Stripe)",
-        "Audit logs & webhooks",
-        "Admin analytics",
-      ],
-      technologies: ["Node.js", "PostgreSQL", "Redis", "Stripe", "tRPC / REST"],
-    },
-    {
-      icon: <Puzzle className="h-5 w-5" />,
-      title: "Custom Integrations",
-      description: "Make your tools talk to each other with clean, well-tested integrations.",
-      features: [
-        "Third-party API connectors",
-        "Legacy system modernization",
-        "ETL & data migration",
-        "Custom middleware",
-      ],
-      technologies: ["REST", "GraphQL", "Webhooks", "ETL", "Microservices"],
-    },
-  ]
+  const ICONS: Record<string, React.ReactNode> = {
+    websites: <Globe className="h-5 w-5" />,
+    ecommerce: <ShoppingCart className="h-5 w-5" />,
+    mobile: <Smartphone className="h-5 w-5" />,
+    ai: <Brain className="h-5 w-5" />,
+    saas: <Database className="h-5 w-5" />,
+    cloud: <Cloud className="h-5 w-5" />,
+  }
+  const services = SERVICES.map((s) => ({ ...s, icon: ICONS[s.id], description: s.summary, proof: proofFor(s) }))
 
   const processSteps: ProcStep[] = [
     { icon: <Users className="h-5 w-5" />,  title: "Discover",        description: "Align on goals, scope, risks, and KPIs before a line of code is written.", duration: "1–2 weeks" },
@@ -290,6 +226,7 @@ export default function ServicesPage() {
             {services.map((service) => (
               <motion.div
                 key={service.title}
+                id={service.id}
                 variants={childReveal}
                 whileHover={prefersReduced ? undefined : { y: -3 }}
                 transition={{ type: "spring", stiffness: 300, damping: 26 }}
@@ -316,6 +253,18 @@ export default function ServicesPage() {
                         </li>
                       ))}
                     </ul>
+
+                    {service.proof.length > 0 && (
+                      <p className="mb-4 text-sm text-gray-700">
+                        Recent work:{" "}
+                        {service.proof.map((p, n) => (
+                          <span key={p.id}>
+                            {n > 0 && ", "}
+                            <Link href={`/portfolio/${p.id}`} className="text-primary underline underline-offset-2">{p.title}</Link>
+                          </span>
+                        ))}
+                      </p>
+                    )}
 
                     <div className="pt-4 border-t border-gray-100">
                       <div className="flex flex-wrap gap-1.5">

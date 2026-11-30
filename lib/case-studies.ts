@@ -1,7 +1,19 @@
-export interface CaseStudyMetric {
-  label: string
-  value: string
-}
+/**
+ * Portfolio data.
+ *
+ * SOURCE OF TRUTH: "Delivered Client Projects Portfolio" Google Sheet
+ * https://docs.google.com/spreadsheets/d/1opr1M87xDY-pXQaKyTilroFkeWSc5Svid8F1xDLPi6k
+ *
+ * Rules:
+ * - name, category, region, service and features are copied from the sheet.
+ * - Never add client outcomes, metrics, durations, stacks or testimonials that the
+ *   sheet (or the client) hasn't confirmed. Leave `challenge` / `outcome` undefined
+ *   and list what's missing in `pending` — the page simply omits those sections.
+ * - Rynox has stopped and must not be added back.
+ * - Projects whose sheet data conflicts with the live site stay `published: false`
+ *   until confirmed (see `pending`).
+ * - See docs/PORTFOLIO.md for the open questions per project.
+ */
 
 export interface GalleryImage {
   src: string
@@ -9,294 +21,374 @@ export interface GalleryImage {
   device: "desktop" | "mobile"
 }
 
+/** Revzion service line a project is evidence for (drives "Related work" on Services). */
+export type ServiceLine = "websites" | "ecommerce" | "mobile" | "ai" | "saas"
+
 export interface CaseStudy {
   id: string
+  /** "client" = delivered client project (from the sheet); "product" = Revzion's own product */
+  kind: "client" | "product"
+  /** Project / client name as recorded in the sheet */
   title: string
-  client: string
+  /** Sheet: Industry / Category */
   category: string
-  duration: string
-  team?: string
-  technologies: string[]
-  heroImage?: string
-  summary?: string
+  /** Sheet: Target Region */
+  region: string
+  /** Sheet: Services Provided */
+  service: string
+  /** Sheet: Key Features & Platform Notes */
+  features: string[]
+  /** One-sentence description composed only from sheet fields */
+  summary: string
+  /** Live URL (sheet, unless flagged in `pending`) */
   liveUrl?: string
-  featured: boolean
-  problem: {
-    title: string
-    description: string
-    challenges: string[]
-  }
-  solution: {
-    title: string
-    description: string
-    features: string[]
-  }
-  results: {
-    title: string
-    description: string
-    metrics: CaseStudyMetric[]
-  }
+  serviceLines: ServiceLine[]
+  heroImage?: string
   gallery?: GalleryImage[]
+  featured: boolean
+  published: boolean
+  /** Client's problem — only when confirmed by the client/owner */
+  challenge?: string
+  /** Verified outcome — only when confirmed by the client/owner */
+  outcome?: string
+  /** Facts still needed / conflicts to resolve before this case study is complete */
+  pending: string[]
 }
 
-export const CASE_STUDIES: CaseStudy[] = [
+const NEED_STORY = [
+  "Client challenge / brief (what problem the client came with)",
+  "Verified outcome the client is happy to publish (metric, quote or result)",
+]
+
+const ALL_STUDIES: CaseStudy[] = [
   {
     id: "evolwe-ring",
+    kind: "client",
     title: "Evolwe Ring",
-    client: "Evolwe Inc.",
-    category: "Mobile Apps",
-    duration: "6 months",
-    team: "Revzion team",
-    technologies: ["React Native", "TypeScript", "Next.js", "Node.js", "BLE SDK", "TensorFlow Lite", "AWS", "Vercel"],
+    category: "HealthTech & Smart Wearables",
+    region: "Global",
+    service: "Smart Health Ring & Wearable Platform",
+    features: [
+      "Sleep stage tracking (REM / Deep)",
+      "SpO2 and HRV monitoring",
+      "Body Readiness Score",
+      "Titanium hardware showcase",
+    ],
+    summary: "A smart health ring and wearable platform for Evolwe, a HealthTech brand.",
+    liveUrl: "https://evolwering.com/",
+    serviceLines: ["websites", "mobile"],
     heroImage: "/screenshots/evolwe-ring.jpg",
     gallery: [
-      { src: "/screenshots/gallery/evolwe-ring-mobile-1.jpg", alt: "Evolwe product site on mobile", device: "mobile" },
+      { src: "/screenshots/gallery/evolwe-ring-mobile-1.jpg", alt: "Evolwe Ring website on mobile", device: "mobile" },
       { src: "/screenshots/gallery/evolwe-ring-app.jpg", alt: "Evolwe companion app home screen with daily health score", device: "mobile" },
     ],
-    summary: "India's most advanced smart ring — companion app, AI health insights & product site",
-    liveUrl: "https://evolwering.com/",
     featured: true,
-    problem: {
-      title: "The Challenge",
-      description:
-        "The wearables market was dominated by subscription-gated platforms, overwhelming dashboards, and devices built primarily for Western users. Indian health-tech consumers had no premium smart ring option with local language support, relevant health benchmarks, and a one-time pricing model.",
-      challenges: [
-        "No premium smart ring option in the Indian market with local language support",
-        "Subscription-gated platforms dominated by Western-centric health benchmarks",
-        "Raw sensor data needed conversion into personalised, actionable health insights",
-        "Oura Ring's subscription model was the only premium benchmark — pricing was a barrier",
-      ],
-    },
-    solution: {
-      title: "Our Approach",
-      description:
-        "We built the product website with premium 3D-inspired visuals and a React Native companion app pairing via BLE. An on-device ML pipeline converts SpO2, HRV, skin temperature, and accelerometer readings into actionable daily health scores through EVO AI.",
-      features: [
-        "15+ biometric metrics tracked continuously from ring sensors",
-        "EVO AI engine translating raw biometric streams into daily health scores",
-        "Women's Health Suite with menstrual cycle and ovulation tracking",
-        "BLE companion app with background sync and 12-month trend history",
-        "Next.js product site with 3D ring visualisations and conversion-optimised purchase flow",
-      ],
-    },
-    results: {
-      title: "The Impact",
-      description:
-        "The product site and companion app launched together. Evolwe's no-subscription model is the core of its positioning against subscription-gated rings in the Indian market.",
-      metrics: [
-        { label: "Play Store Rating", value: "4.7/5" },
-        { label: "Press Coverage", value: "3 majors" },
-        { label: "Biometrics Tracked", value: "15+" },
-        { label: "Subscription Cost", value: "₹0" },
-      ],
-    },
+    published: true,
+    pending: [
+      ...NEED_STORY,
+      "Sheet region is 'Global' but the live site prices in ₹ (India) — confirm target region",
+      "Confirm the companion app shown is Revzion's build (app screenshot is on the site)",
+    ],
   },
   {
-    id: "cognivia",
-    title: "Cognivia",
-    client: "Cognivia (Product)",
-    category: "SaaS Platforms",
-    duration: "9 months",
-    team: "Revzion team",
-    technologies: ["Next.js", "TypeScript", "React Native", "Node.js", "PostgreSQL", "OpenAI", "Redis", "AWS"],
-    heroImage: "/screenshots/cognivia.jpg",
-    gallery: [
-      { src: "/screenshots/gallery/cognivia-desktop-2.jpg", alt: "Cognivia platform architecture section", device: "desktop" },
-      { src: "/screenshots/gallery/cognivia-mobile-2.jpg", alt: "Cognivia site on mobile — fee collection and data residency", device: "mobile" },
+    id: "ehp-academy",
+    kind: "client",
+    title: "EHP Academy",
+    category: "Executive Protocol & Hospitality Training",
+    region: "Saudi Arabia (Riyadh) / MENA",
+    service: "Hospitality & Protocol Training Academy",
+    features: [
+      "Diplomatic protocol courses",
+      "Butler & executive service curriculum",
+      "Bilingual enrollment (EN / AR)",
     ],
-    summary: "The operating system for modern educators — AI-first LMS with revenue automation",
-    liveUrl: "https://cognivia-visit.vercel.app/",
+    summary: "A bilingual hospitality and protocol training academy website for EHP Academy in Riyadh, Saudi Arabia.",
+    liveUrl: "https://www.ehpacademy.com/",
+    serviceLines: ["websites"],
+    heroImage: "/screenshots/ehp-academy.jpg",
+    gallery: [{ src: "/screenshots/gallery/ehp-academy-mobile-1.jpg", alt: "EHP Academy website on mobile", device: "mobile" }],
     featured: true,
-    problem: {
-      title: "The Challenge",
-      description:
-        "Coaching institutes were juggling 4–6 disconnected tools for admissions, course delivery, fee collection, and parent communication. This fragmentation caused revenue leakage from missed fee follow-ups, poor learning outcomes from lack of analytics, and wasted admin hours on automatable tasks.",
-      challenges: [
-        "4–6 disconnected tools for admissions, course delivery, and fee collection",
-        "Revenue leakage from missed and untracked fee follow-ups",
-        "No analytics to predict student dropout risk before it happened",
-        "Hours of admin time wasted on tasks that should be fully automated",
-      ],
-    },
-    solution: {
-      title: "Our Approach",
-      description:
-        "We designed and engineered Cognivia as a vertically integrated platform — covering the full educator workflow. The AI layer generates quiz questions, predicts dropout risk 2 weeks before it happens, and personalises learning paths. White-label iOS and Android apps give institutes a branded mobile presence.",
-      features: [
-        "AI Question Generator producing curriculum-aligned questions from uploaded syllabi",
-        "ML dropout prediction identifying at-risk students 14 days before disengagement",
-        "Automated recurring billing, reminders, and instalment management",
-        "Fully branded white-label iOS and Android apps published under the institute's name",
-        "Encryption in transit and at rest, with audit logging",
-      ],
-    },
-    results: {
-      title: "The Impact",
-      description:
-        "AI-powered dropout detection and automated fee recovery target the two biggest revenue leaks in the coaching industry.",
-      metrics: [
-        { label: "Dropout Early Warning", value: "14 days" },
-        { label: "White-label Apps", value: "iOS + Android" },
-        { label: "Fee Collection", value: "Automated" },
-      ],
-    },
+    published: true,
+    pending: [...NEED_STORY],
   },
   {
     id: "scottish-home-bargains",
+    kind: "client",
     title: "Scottish Home Bargains",
-    client: "Paul & Mathew Group (UK)",
-    category: "E-Commerce",
-    duration: "4 months",
-    team: "Revzion team",
-    technologies: ["Next.js", "TypeScript", "Stripe", "Klarna", "Clearpay", "Tailwind CSS", "Vercel", "Tawk.to"],
+    category: "Retail & E-Commerce",
+    region: "United Kingdom",
+    service: "E-Commerce Storefront",
+    features: ["Household retail catalog", "Promotions engine", "Secure shopping cart"],
+    summary: "An e-commerce storefront for Scottish Home Bargains, a household retailer in the United Kingdom.",
+    liveUrl: "https://www.scottishhomebargains.uk/",
+    serviceLines: ["ecommerce"],
     heroImage: "/screenshots/scottish-home-bargains.jpg",
     gallery: [
       { src: "/screenshots/gallery/scottish-home-bargains-desktop-2.jpg", alt: "Scottish Home Bargains brand and delivery sections", device: "desktop" },
       { src: "/screenshots/gallery/scottish-home-bargains-mobile-1.jpg", alt: "Scottish Home Bargains storefront on mobile", device: "mobile" },
       { src: "/screenshots/gallery/scottish-home-bargains-mobile-2.jpg", alt: "Scottish Home Bargains category tiles on mobile", device: "mobile" },
     ],
-    summary: "Full-stack e-commerce platform for a UK home goods & DIY retailer with BNPL integration",
-    liveUrl: "https://www.scottishhomebargains.uk/",
     featured: true,
-    problem: {
-      title: "The Challenge",
-      description:
-        "The client needed a modern e-commerce storefront to handle a wide, diverse product catalogue — from Bosch power tools to Dulux paint to party supplies — with flexible payment options to reduce cart abandonment on higher-ticket items and a frictionless mobile browsing experience.",
-      challenges: [
-        "Diverse product catalogue spanning power tools, home décor, paint, and party supplies",
-        "High cart abandonment on larger home improvement purchases without BNPL options",
-        "UK consumers expecting Klarna and Clearpay as standard checkout options",
-        "Mobile browsing experience critical for the UK retail audience",
-      ],
-    },
-    solution: {
-      title: "Our Approach",
-      description:
-        "We built a Next.js e-commerce site with image-optimised product carousels, category-driven navigation, and a multi-step checkout supporting Stripe, Klarna, and Clearpay. Trustpilot review integration and live chat via Tawk.to were embedded to build buyer confidence.",
-      features: [
-        "Multi-category catalogue managed from a single admin interface",
-        "Klarna and Clearpay BNPL integrated alongside Stripe for flexible payments",
-        "Live Trustpilot review integration at product and checkout level",
-        "Tawk.to live chat with pre-chat qualification routing",
-        "Free delivery over £20 with 14-day returns and UK-wide fulfilment",
-      ],
-    },
-    results: {
-      title: "The Impact",
-      description:
-        "The platform went live with a full product catalogue, BNPL checkout reducing price-driven drop-off on larger home improvement purchases.",
-      metrics: [
-        { label: "Payment Methods", value: "4" },
-        { label: "Product Categories", value: "10+" },
-        { label: "Delivery Threshold", value: "£20" },
-        { label: "Returns Window", value: "14 days" },
-      ],
-    },
+    published: true,
+    pending: [...NEED_STORY],
   },
   {
+    id: "primex",
+    kind: "client",
+    title: "Primex",
+    category: "Health & Fitness",
+    region: "Saudi Arabia (KSA)",
+    service: "Ladies Fitness & Wellness Web Platform",
+    features: [
+      "Women's fitness programs",
+      "Class schedule bookings",
+      "Bilingual Arabic / English UI",
+      "Trainer consultation inquiries",
+    ],
+    summary: "A bilingual ladies' fitness and wellness web platform for Primex in Saudi Arabia.",
+    liveUrl: "https://www.primex.sa/",
+    serviceLines: ["websites"],
+    heroImage: "/screenshots/primex.jpg",
+    gallery: [{ src: "/screenshots/gallery/primex-mobile-1.jpg", alt: "Primex website on mobile (Arabic)", device: "mobile" }],
+    featured: false,
+    published: true,
+    pending: [...NEED_STORY],
+  },
+  {
+    // Revzion's own product (confirmed by owner, 30 Nov 2026). Facts below are taken from the live
+    // product site; its "200+ institutions", SOC 2 / ISO 27001 and 99.9% SLA badges are NOT repeated
+    // here because they are unverified.
+    id: "cognivia",
+    kind: "product",
+    title: "Cognivia",
+    category: "EdTech — Institution Management (SaaS)",
+    region: "India",
+    service: "Institution management platform for schools, colleges & coaching institutes",
+    features: [
+      "Learning management — hybrid classrooms, course builder, attendance and assignments",
+      "Analytics & reporting, including AI-assisted at-risk student detection",
+      "Fee & finance management — collection, instalments, reminders and reconciliation",
+      "Admissions CRM — enquiries, lead sources, referrals and notifications",
+      "Role-based apps for students, teachers, parents and admins with a single login",
+    ],
+    summary: "Cognivia is Revzion's own institution management platform for schools, colleges and coaching institutes in India.",
+    liveUrl: "https://cognivia-visit.vercel.app/",
+    serviceLines: ["saas", "ai"],
+    heroImage: "/screenshots/cognivia.jpg",
+    gallery: [{ src: "/screenshots/gallery/cognivia-mobile-1.jpg", alt: "Cognivia product site on mobile", device: "mobile" }],
+    featured: false,
+    published: true,
+    pending: [
+      "Sheet row 'Cognivia' says AI study assistant at cognivia-ai.vercel.app — owner confirmed Cognivia is Revzion's product at cognivia-visit.vercel.app. Update the sheet, or confirm whether cognivia-ai is a separate project to list",
+      "Customer results / institutions using Cognivia that can be named",
+    ],
+  },
+
+  {
     id: "mazencito",
+    kind: "client",
     title: "Mazencito",
-    client: "Mazencito Pizzeria (Jeddah, KSA)",
-    category: "Websites",
-    duration: "6 weeks",
-    team: "Revzion team",
-    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Vercel", "Arabic RTL"],
+    category: "Restaurant & Italian Pizzeria",
+    region: "Saudi Arabia",
+    service: "Artisan Pizzeria & Dining Showcase",
+    features: ["Artisan pizza menu", "Table reservation booking", "Chef specials", "Mobile-responsive dining showcase"],
+    summary: "An artisan pizzeria and dining showcase website for Mazencito, an Italian pizzeria in Saudi Arabia.",
+    liveUrl: "https://mazencito.vercel.app/",
+    serviceLines: ["websites"],
     heroImage: "/screenshots/mazencito.jpg",
     gallery: [
       { src: "/screenshots/gallery/mazencito-desktop-2.jpg", alt: "Mazencito delivery partners section", device: "desktop" },
       { src: "/screenshots/gallery/mazencito-mobile-1.jpg", alt: "Mazencito home screen on mobile", device: "mobile" },
       { src: "/screenshots/gallery/mazencito-mobile-2.jpg", alt: "Mazencito delivery links on mobile", device: "mobile" },
     ],
-    summary: "Premium digital presence for a Neapolitan wood-fired pizza restaurant in Jeddah",
-    liveUrl: "https://mazencito.vercel.app/",
     featured: false,
-    problem: {
-      title: "The Challenge",
-      description:
-        "Mazencito had exceptional food and a loyal following of 46.9K on Instagram but no website that matched the quality of the in-restaurant experience. Customers couldn't find delivery links, weekly promotions, or reservation details in one place — leading to lost orders.",
-      challenges: [
-        "46.9K Instagram following but no website to convert that audience",
-        "Customers couldn't find delivery links, promotions, or contact in one place",
-        "Fragmented digital presence leading to lost orders and a diluted brand impression",
-        "No foundation for upcoming QR table ordering and proprietary mobile app",
-      ],
-    },
-    solution: {
-      title: "Our Approach",
-      description:
-        "We built a bilingual EN/AR restaurant website on Next.js with animated menu showcases, embedded delivery platform links (HungerStation, Keeta, Jahez, Lugmety), a promotions section for weekly deals, and architecture ready for QR ordering integration.",
-      features: [
-        "Full Arabic RTL layout with seamless EN/AR toggle for all audiences",
-        "Numbered pizza showcase matching the in-restaurant menu identity",
-        "One-click access to all four delivery platforms from the hero section",
-        "Weekly promotions engine with BOGO and lunch offers",
-        "Animated Google Review carousel for social proof at decision points",
-      ],
-    },
-    results: {
-      title: "The Impact",
-      description:
-        "The site was shortlisted for Time Out Jeddah 2026 accolades. All four delivery partners are accessible from a single click. The numbered pizza showcase creates visual coherence between the physical menu and digital experience.",
-      metrics: [
-        { label: "Delivery Platforms", value: "4" },
-        { label: "Instagram Following", value: "46.9K" },
-        { label: "Recognition", value: "Time Out Jeddah" },
-        { label: "Languages", value: "2" },
-      ],
-    },
+    published: true,
+    pending: [...NEED_STORY],
+  },
+  {
+    id: "beit-al-laymoun",
+    kind: "client",
+    title: "Beit Al Laymoun",
+    category: "Restaurant & Food Hospitality",
+    region: "Saudi Arabia (Jeddah)",
+    service: "Lebanese Dining & Hospitality Showcase",
+    features: ["Authentic Lebanese mezze menu", "Digital table reservations", "Ambient dining photography"],
+    summary: "A Lebanese dining and hospitality showcase website for Beit Al Laymoun in Jeddah, Saudi Arabia.",
+    liveUrl: "https://beit-al-laymoun.vercel.app/",
+    serviceLines: ["websites"],
+    heroImage: "/screenshots/beit-al-laymoun.jpg",
+    gallery: [{ src: "/screenshots/gallery/beit-al-laymoun-mobile-1.jpg", alt: "Beit Al Laymoun website on mobile", device: "mobile" }],
+    featured: false,
+    published: true,
+    pending: [...NEED_STORY],
   },
   {
     id: "everyday-fitness",
+    kind: "client",
     title: "Everyday Fitness",
-    client: "Everyday Fitness (India)",
-    category: "Websites",
-    duration: "6 weeks",
-    team: "Revzion team",
-    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Vercel"],
+    category: "Health & Fitness",
+    region: "India",
+    service: "Gym & Wellness Web Platform",
+    features: ["Membership plans", "Fitness class schedules", "Trainer profiles"],
+    summary: "A gym and wellness web platform for Everyday Fitness in India.",
+    liveUrl: "https://www.everydayfitness.in/",
+    serviceLines: ["websites"],
     heroImage: "/screenshots/everyday-fitness.jpg",
     gallery: [
       { src: "/screenshots/gallery/everyday-fitness-desktop-2.jpg", alt: "Everyday Fitness about section", device: "desktop" },
       { src: "/screenshots/gallery/everyday-fitness-mobile-1.jpg", alt: "Everyday Fitness home screen on mobile", device: "mobile" },
       { src: "/screenshots/gallery/everyday-fitness-mobile-2.jpg", alt: "Everyday Fitness about section on mobile", device: "mobile" },
     ],
-    summary: "High-performance fitness studio website with membership flows and class scheduling",
-    liveUrl: "https://www.everydayfitness.in/",
     featured: false,
-    problem: {
-      title: "The Challenge",
-      description:
-        "Fitness studios in India rely heavily on walk-ins and word-of-mouth, but increasingly, potential members research online before visiting. Without a strong digital presence, Everyday Fitness was losing prospective members to competitors with more polished websites and clear membership purchase journeys.",
-      challenges: [
-        "Prospective members lost to competitors with stronger digital presence",
-        "No clear online membership purchase or inquiry journey",
-        "Heavy reliance on walk-ins with zero digital lead generation",
-        "Majority of Indian users discover fitness studios on smartphones",
-      ],
-    },
-    solution: {
-      title: "Our Approach",
-      description:
-        "We built a fast, mobile-first website with strong visual hierarchy — class schedule display, trainer showcase, membership plan comparison, and a lead capture form routing enquiries directly to the sales team via WhatsApp and email.",
-      features: [
-        "Weekly class timetable with trainer, intensity, and capacity details",
-        "Trainer profiles with certifications and direct booking pathways",
-        "Tiered membership cards with feature comparison and prominent CTAs",
-        "WhatsApp lead capture routing directly to the studio's team",
-        "Next.js static generation for fast load times on mobile connections",
-      ],
-    },
-    results: {
-      title: "The Impact",
-      description:
-        "The website established Everyday Fitness as a credible, premium brand in the local market. Clear CTAs on every section reduce friction between interest and inquiry for the majority of users on mobile.",
-      metrics: [
-        { label: "Lead Channels", value: "WhatsApp + email" },
-        { label: "Rendering", value: "Static (Next.js)" },
-      ],
-    },
+    published: true,
+    pending: [...NEED_STORY],
+  },
+  {
+    id: "rukn-al-tatriz",
+    kind: "client",
+    title: "Rukn Al Tatriz",
+    category: "Fashion & Traditional Embroidery",
+    region: "India",
+    service: "E-Commerce & Atelier Brand Site",
+    features: ["Luxury bespoke embroidery catalog", "Online product inquiries", "Localized checkout"],
+    summary: "An e-commerce and atelier brand site for Rukn Al Tatriz, an embroidery brand in India.",
+    liveUrl: "https://www.ruknaltatriz.com/",
+    serviceLines: ["ecommerce"],
+    heroImage: "/screenshots/rukn-al-tatriz.jpg",
+    gallery: [{ src: "/screenshots/gallery/rukn-al-tatriz-mobile-1.jpg", alt: "Rukn Al Tatriz website on mobile", device: "mobile" }],
+    featured: false,
+    published: true,
+    pending: [...NEED_STORY],
+  },
+  {
+    id: "jaisalmer-taxi",
+    kind: "client",
+    title: "Jaisalmer Taxi",
+    category: "Travel & Tourism",
+    region: "India (Rajasthan)",
+    service: "Tour & Cab Booking Platform",
+    features: ["Desert safari packages", "Fleet pricing table", "WhatsApp & call booking integration"],
+    summary: "A tour and cab booking platform for Jaisalmer Taxi in Rajasthan, India.",
+    liveUrl: "https://jaisalmer-taxi.vercel.app/",
+    serviceLines: ["websites"],
+    heroImage: "/screenshots/jaisalmer-taxi.jpg",
+    gallery: [{ src: "/screenshots/gallery/jaisalmer-taxi-mobile-1.jpg", alt: "Jaisalmer Taxi website on mobile", device: "mobile" }],
+    featured: false,
+    published: true,
+    pending: [...NEED_STORY],
+  },
+  {
+    id: "blooms-and-petals",
+    kind: "client",
+    title: "Blooms & Petals",
+    category: "Florist & Gifts E-Commerce",
+    region: "MENA / UAE",
+    service: "Online Floral Boutique",
+    features: ["Fresh floral arrangements", "Gift delivery scheduling", "Bilingual checkout"],
+    summary: "An online floral boutique for Blooms & Petals, a florist and gifts brand in the UAE.",
+    liveUrl: "https://blooms-and-petals.vercel.app/",
+    serviceLines: ["ecommerce"],
+    heroImage: "/screenshots/blooms-and-petals.jpg",
+    gallery: [{ src: "/screenshots/gallery/blooms-and-petals-mobile-1.jpg", alt: "Blooms & Petals website on mobile", device: "mobile" }],
+    featured: false,
+    published: true,
+    pending: [
+      ...NEED_STORY,
+      "A newer deployment exists at blooms-and-petals-three.vercel.app — confirm which URL is the client's live site",
+    ],
+  },
+  {
+    id: "beautane",
+    kind: "client",
+    title: "Beautane",
+    category: "Cosmetics & Skincare",
+    region: "Global",
+    service: "Beauty Brand E-Commerce",
+    features: ["Organic skincare lineup", "Ingredient transparency guide", "Customer reviews"],
+    summary: "A beauty brand e-commerce store for Beautane, a cosmetics and skincare brand.",
+    // Sheet lists beautane.app, which does not resolve. beautane.com is the live site served by Revzion's Vercel project.
+    liveUrl: "https://beautane.com/",
+    serviceLines: ["ecommerce"],
+    heroImage: "/screenshots/beautane.jpg",
+    gallery: [{ src: "/screenshots/gallery/beautane-mobile-1.jpg", alt: "Beautane store on mobile", device: "mobile" }],
+    featured: false,
+    published: true,
+    pending: [
+      ...NEED_STORY,
+      "Sheet URL beautane.app does not resolve; site links to beautane.com (live) — correct the sheet or confirm",
+    ],
+  },
+  {
+    id: "basateen-villa",
+    kind: "client",
+    title: "Basateen Villa",
+    category: "Luxury Real Estate & Hospitality",
+    region: "Saudi Arabia (Jeddah)",
+    service: "Residential Compound Villa Leasing & Inquiry",
+    // "360° virtual villa tours" from the sheet is omitted: not found on the live site.
+    features: ["Compound amenities guide", "Residential leasing inquiry system"],
+    summary: "A villa leasing and inquiry website for Basateen Villa in Jeddah, Saudi Arabia.",
+    // Sheet lists albasateenvillage.com, which is a different (WordPress) compound site.
+    // basateen-villa.com is the site served by Revzion's Vercel project.
+    liveUrl: "https://www.basateen-villa.com/",
+    serviceLines: ["websites"],
+    heroImage: "/screenshots/basateen-villa.jpg",
+    gallery: [{ src: "/screenshots/gallery/basateen-villa-mobile-1.jpg", alt: "Basateen Villa website on mobile", device: "mobile" }],
+    featured: false,
+    published: true,
+    pending: [
+      ...NEED_STORY,
+      "Sheet URL albasateenvillage.com is a different compound's WordPress site; site links to basateen-villa.com — confirm",
+      "Sheet lists '360° virtual villa tours' but none found on basateen-villa.com — confirm or correct",
+    ],
+  },
+  {
+    id: "cashmere-world",
+    kind: "client",
+    title: "Cashmere World",
+    category: "Luxury Fashion & Textiles",
+    region: "Nepal / Global",
+    service: "Luxury Pashmina & Apparel E-Commerce",
+    features: [
+      "Himalayan cashmere catalog",
+      "Authentic craftsmanship story",
+      "International multi-currency checkout",
+    ],
+    summary: "A luxury pashmina and apparel e-commerce store for Cashmere World.",
+    liveUrl: "https://cashmere-world.vercel.app/",
+    serviceLines: ["ecommerce"],
+    featured: false,
+    // HELD: the live site is "Cashmere — a house of Kashmiri hospitality in Jeddah" (restaurant, menu, reservations),
+    // which contradicts the sheet (pashmina e-commerce, Nepal). Not published until confirmed.
+    published: false,
+    pending: [
+      "Sheet says pashmina e-commerce (Nepal/Global); live site is a Kashmiri hospitality/dining house in Jeddah — confirm which is correct",
+      ...NEED_STORY,
+    ],
   },
 ]
+
+export const CASE_STUDIES: CaseStudy[] = ALL_STUDIES.filter((c) => c.published)
+/** Delivered client projects only (excludes Revzion's own products). */
+export const CLIENT_PROJECTS: CaseStudy[] = CASE_STUDIES.filter((c) => c.kind === "client")
+export const PRODUCTS: CaseStudy[] = CASE_STUDIES.filter((c) => c.kind === "product")
+
+/** Every record, including held ones — for docs/tooling only, never render. */
+export const ALL_CASE_STUDY_RECORDS = ALL_STUDIES
 
 export function getCaseStudyById(id: string): CaseStudy | undefined {
   return CASE_STUDIES.find((c) => c.id === id)
 }
+
+export const SERVICE_LINE_LABELS: Record<ServiceLine, string> = {
+  websites: "Websites & web platforms",
+  ecommerce: "E-commerce",
+  mobile: "Mobile & wearable apps",
+  ai: "AI products",
+  saas: "SaaS & software products",
+}
+
+export const studiesFor = (line: ServiceLine) => CASE_STUDIES.filter((c) => c.serviceLines.includes(line))
+
+/** Countries clients are based in (published projects). */
+export const CLIENT_COUNTRIES = ["India", "Saudi Arabia", "the UAE", "the United Kingdom"]

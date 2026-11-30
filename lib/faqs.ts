@@ -9,7 +9,7 @@ export const faqJsonLd = (items: Faq[]) => createFAQSchema(items.map(({ q, a }) 
 export const HOME_FAQ: Faq[] = [
     {
         q: "What services does Revzion offer?",
-        a: "Six disciplines: SaaS platforms, AI & automation, mobile & cross-platform apps (React Native, Kotlin Multiplatform), cloud & DevOps, data & intelligence, and custom enterprise software (ERP, CRM, HRMS).",
+        a: "Six service lines: websites and web platforms, e-commerce stores, mobile and wearable apps, AI products and automation, SaaS and custom software, and cloud & DevOps. Delivered examples for each are linked on the Services and Portfolio pages.",
     },
     {
         q: "How long does it take to build a software product?",
@@ -29,14 +29,14 @@ export const HOME_FAQ: Faq[] = [
     },
     {
         q: "Where is Revzion based?",
-        a: "Jhansi, Uttar Pradesh, India. We work remotely with clients in India, the Middle East and the UK, with overlap windows for live calls.",
+        a: "Jhansi, Uttar Pradesh, India. We work remotely with clients in India, Saudi Arabia, the UAE and the United Kingdom, with overlap windows for live calls.",
     },
 ]
 
 export const SERVICES_FAQ: Faq[] = [
     {
         q: "What software development services does Revzion offer?",
-        a: "Six disciplines: SaaS platforms, AI & automation, cross-platform mobile apps (Kotlin Multiplatform, React Native), cloud & DevOps, data & intelligence, and custom enterprise software (ERP, CRM, HRMS).",
+        a: "Six service lines: websites and web platforms, e-commerce stores, mobile and wearable apps, AI products and automation, SaaS and custom software, and cloud & DevOps. Delivered examples for each are linked on the Services and Portfolio pages.",
     },
     {
         q: "Does Revzion build iOS and Android apps?",
@@ -117,7 +117,7 @@ export const ABOUT_FAQ: Faq[] = [
     },
     {
         q: "Where is Revzion based?",
-        a: "Jhansi, Uttar Pradesh, India. We work remotely with clients in India, Saudi Arabia and the UK.",
+        a: "Jhansi, Uttar Pradesh, India. We work remotely with clients in India, Saudi Arabia, the UAE and the United Kingdom.",
     },
     {
         q: "How big is the team?",
@@ -128,7 +128,7 @@ export const ABOUT_FAQ: Faq[] = [
 export const PORTFOLIO_FAQ: Faq[] = [
     {
         q: "What kind of projects has Revzion built?",
-        a: "An AI-first LMS (Cognivia), a smart ring companion app and product site (Evolwe), an e-commerce store (Scottish Home Bargains) and websites (Mazencito, Everyday Fitness).",
+        a: "Websites and web platforms for restaurants, fitness studios, a training academy, a taxi and tour operator and a villa-leasing business; e-commerce stores for retail, embroidery, flowers and cosmetics brands; and a smart health ring platform (Evolwe Ring). We also build our own products, such as Cognivia, an institution management platform. Every project is listed with its live site on the portfolio page.",
     },
     {
         q: "Do you share source code from client projects?",
