@@ -1,3 +1,5 @@
+import { ORG_DESCRIPTION } from "@/lib/site";
+import { SERVICES } from "@/lib/services";
 /**
  * Advanced Schema Markup Library for Revzion
  * SEO · GEO · AEO — Structured data for search engines and AI models
@@ -84,9 +86,9 @@ export const organizationSchema = {
         }
     ],
 
-    "description": "Revzion is a global software engineering company delivering scalable SaaS platforms, AI-powered systems, and cross-platform mobile applications. We build enterprise-grade software for startups and organisations that can't afford to compromise on reliability.",
-    "slogan": "Enterprise platforms, engineered to last.",
-    "tagline": "We design and build mission-critical software, AI systems, and cloud infrastructure.",
+    "description": ORG_DESCRIPTION,
+    "slogan": "Intelligence that drives growth.",
+    "tagline": "Websites, e-commerce, mobile and AI products — engineered to last.",
 
     "knowsAbout": [
         "SaaS Development",
@@ -127,64 +129,23 @@ export const organizationSchema = {
     "areaServed": [
         { "@type": "Country", "name": "India" },
         { "@type": "Country", "name": "Saudi Arabia" },
+        { "@type": "Country", "name": "United Arab Emirates" },
         { "@type": "Country", "name": "United Kingdom" }
     ],
 
     "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": "Revzion Engineering Services",
-        "itemListElement": [
-            {
-                "@type": "Offer",
-                "itemOffered": {
-                    "@type": "Service",
-                    "name": "Mobile App Development",
-                    "description": "Cross-platform mobile application development using Kotlin Multiplatform, React Native, and native iOS/Android. Share 60–80% of code while maintaining native UI and performance.",
-                    "provider": { "@id": "https://www.revzion.in/#organization" },
-                    "url": "https://www.revzion.in/services"
-                }
+        "name": "Revzion services",
+        "itemListElement": SERVICES.map((sv) => ({
+            "@type": "Offer",
+            "itemOffered": {
+                "@type": "Service",
+                "name": sv.title,
+                "description": sv.summary,
+                "provider": { "@id": "https://www.revzion.in/#organization" },
+                "url": `https://www.revzion.in/services#${sv.id}`,
             },
-            {
-                "@type": "Offer",
-                "itemOffered": {
-                    "@type": "Service",
-                    "name": "SaaS Platform Development",
-                    "description": "Scalable software-as-a-service platforms with multi-tenant architecture, Stripe billing integration, role-based access control, and real-time analytics dashboards.",
-                    "provider": { "@id": "https://www.revzion.in/#organization" },
-                    "url": "https://www.revzion.in/services"
-                }
-            },
-            {
-                "@type": "Offer",
-                "itemOffered": {
-                    "@type": "Service",
-                    "name": "AI & Automation Solutions",
-                    "description": "Intelligent systems powered by LLMs, vector databases, and custom ML models. LLM copilots, RAG pipelines, embeddings search, and workflow automation.",
-                    "provider": { "@id": "https://www.revzion.in/#organization" },
-                    "url": "https://www.revzion.in/services"
-                }
-            },
-            {
-                "@type": "Offer",
-                "itemOffered": {
-                    "@type": "Service",
-                    "name": "Web Development",
-                    "description": "High-performance web applications built with Next.js, React, and TypeScript. Optimised for Core Web Vitals, SEO, and conversion.",
-                    "provider": { "@id": "https://www.revzion.in/#organization" },
-                    "url": "https://www.revzion.in/services"
-                }
-            },
-            {
-                "@type": "Offer",
-                "itemOffered": {
-                    "@type": "Service",
-                    "name": "Cloud & DevOps",
-                    "description": "Secure cloud infrastructure on AWS, GCP, and Vercel. CI/CD pipelines, container orchestration and monitoring.",
-                    "provider": { "@id": "https://www.revzion.in/#organization" },
-                    "url": "https://www.revzion.in/services"
-                }
-            }
-        ]
+        })),
     },
 
     "sameAs": [
@@ -217,7 +178,7 @@ export const websiteSchema = {
     "name": "Revzion",
     "url": "https://www.revzion.in",
     "alternateName": ["Revzion Technologies", "Next Level Programmers"],
-    "description": "Revzion builds enterprise-grade SaaS platforms, AI-powered systems, and cross-platform mobile applications for startups and organisations worldwide.",
+    "description": ORG_DESCRIPTION,
     "publisher": { "@id": "https://www.revzion.in/#organization" },
     "inLanguage": "en-US",
     "speakable": {

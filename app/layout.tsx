@@ -7,7 +7,7 @@ import { Suspense } from "react"
 import GtmPageview from "@/app/_components/GtmPageview"
 import ConsentManager from "@/components/ConsentManager"
 import { organizationSchema, websiteSchema } from "@/lib/schemas"
-import { SITE_URL } from "@/lib/site"
+import { SITE_URL, ORG_META_DESCRIPTION } from "@/lib/site"
 
 const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" })
 
@@ -26,8 +26,7 @@ export const metadata: Metadata = {
         default: "Revzion — Intelligence That Drives Growth",
         template: "%s | Revzion",
     },
-    description:
-        "Revzion designs and builds SaaS platforms, AI-powered systems and cross-platform mobile apps for startups and growing businesses.",
+    description: ORG_META_DESCRIPTION,
     keywords: [
         "Revzion",
         "SaaS development",
@@ -46,7 +45,7 @@ export const metadata: Metadata = {
         locale: "en_US",
         siteName: "Revzion",
         title: "Revzion — Intelligence That Drives Growth",
-        description: "SaaS platforms, AI-powered systems and cross-platform mobile apps, engineered to last.",
+        description: ORG_META_DESCRIPTION,
         images: [{ url: "/api/og", width: 1200, height: 630, alt: "Revzion", type: "image/png" }],
     },
     twitter: {
@@ -54,7 +53,7 @@ export const metadata: Metadata = {
         site: "@revzion",
         creator: "@arqam365",
         title: "Revzion — Intelligence That Drives Growth",
-        description: "SaaS platforms, AI-powered systems and cross-platform mobile apps, engineered to last.",
+        description: ORG_META_DESCRIPTION,
         images: ["/api/og"],
     },
     robots: {
@@ -70,7 +69,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     const gtmId = process.env.NEXT_PUBLIC_GTM_ID || "GTM-M8ZCMGDZ"
 
     return (
-        <html lang="en" className="scroll-smooth">
+        <html lang="en" className="scroll-smooth" suppressHydrationWarning>
             <head>
                 <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
                 <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }} />

@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { Logo } from "@/components/brand/Logo"
 import BackToTopFab from "@/components/BackToTopFab"
+import { CLIENT_PROJECTS } from "@/lib/case-studies"
 
 const COLUMNS = [
     {
@@ -31,14 +32,10 @@ const COLUMNS = [
     },
 ]
 
-const CLIENTS = [
-    "Packagefy", "Evolwe", "Techxellent", "Hello Cloud", "Bee Social", "Everyday Fitness",
-    "Mazencito", "Beit Al Laymoun", "Cashmere World", "EHP Academy",
-]
 
 export function Footer() {
     return (
-        <footer id="site-footer" className="bg-[#0B1220] text-white">
+        <footer id="site-footer" className="bg-[#0B1220] text-white border-t border-[#1D2A48]">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-16 pb-10 grid gap-12 lg:grid-cols-12">
                 <div className="lg:col-span-5">
                     <Link href="/" aria-label="Revzion home" className="inline-block">
@@ -48,15 +45,9 @@ export function Footer() {
                         Intelligence that drives growth.
                     </p>
                     <p className="mt-3 max-w-md text-[#C2CBDC]">
-                        We design and build SaaS platforms, AI-powered systems and cross-platform mobile apps.
+                        We design and build websites, e-commerce stores, mobile apps and AI products.
                     </p>
                     <div className="mt-6 flex flex-wrap gap-3">
-                        <Link
-                            href="/contact"
-                            className="inline-flex h-11 items-center rounded-full bg-white px-5 text-sm font-semibold text-[#0B1220] hover:bg-[#EEF1F6]"
-                        >
-                            Start a conversation
-                        </Link>
                         <a
                             href="mailto:connect@revzion.in"
                             className="inline-flex h-11 items-center rounded-full border border-[#364A75] px-5 text-sm font-medium text-white hover:bg-[#131C33]"
@@ -88,7 +79,13 @@ export function Footer() {
 
             <div className="border-t border-[#1D2A48]">
                 <p className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 text-sm text-[#A5B1C9]">
-                    <span className="text-[#E4E9F1]">Selected clients:</span> {CLIENTS.join(" · ")}
+                    <span className="text-[#E4E9F1]">Clients:</span>{" "}
+                    {CLIENT_PROJECTS.map((c, i) => (
+                        <span key={c.id}>
+                            {i > 0 && " · "}
+                            <Link href={`/portfolio/${c.id}`} className="hover:text-white">{c.title}</Link>
+                        </span>
+                    ))}
                 </p>
             </div>
 

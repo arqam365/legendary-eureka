@@ -4,8 +4,8 @@ import { servicesBreadcrumb, servicesPageSchema } from "@/lib/schemas/pages"
 
 
 export const metadata: Metadata = {
-    title: "Services — SaaS, AI, mobile & cloud",
-    description: "SaaS platforms, AI and automation, cross-platform mobile apps, cloud and custom enterprise software — designed and built by Revzion.",
+    title: "Services — websites, e-commerce, mobile & AI",
+    description: "Websites, e-commerce stores, mobile and wearable apps, AI products, SaaS and cloud — designed and built by Revzion, with live client examples.",
     keywords: [
         "SaaS development company", "AI software development", "Kotlin Multiplatform development",
         "cross-platform mobile app development", "cloud infrastructure services", "enterprise software engineering",
@@ -18,13 +18,13 @@ export const metadata: Metadata = {
         type: "website",
         url: "https://www.revzion.in/services",
         title: "Software Engineering Services | Revzion",
-        description: "SaaS platforms, AI systems, cross-platform mobile apps, and cloud infrastructure — engineered to last.",
+        description: "Websites, e-commerce, mobile and AI products — with live client examples.",
         images: [{ url: "/api/og?page=services", width: 1200, height: 630, alt: "Revzion Services" }],
     },
     twitter: {
         card: "summary_large_image",
         title: "Software Engineering Services | Revzion",
-        description: "SaaS platforms, AI systems, cross-platform mobile apps, and cloud infrastructure — engineered to last.",
+        description: "Websites, e-commerce, mobile and AI products — with live client examples.",
         images: ["/api/og?page=services"],
     },
 }
