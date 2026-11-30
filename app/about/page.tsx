@@ -19,27 +19,6 @@ const TEAM: Member[] = [
             { label: "GitHub", href: "https://github.com/arqam365" },
         ],
     },
-    {
-        name: "Raj Dwivedi",
-        role: "Backend Engineer & DevOps",
-        bio: "APIs, CI/CD and cloud-native reliability across Node/Ktor and modern infrastructure.",
-        links: [
-            { label: "Website", href: "https://rajdwivedi.vercel.app/" },
-            { label: "LinkedIn", href: "https://www.linkedin.com/in/badenforcer/" },
-            { label: "GitHub", href: "https://github.com/BadEnforcer" },
-        ],
-    },
-    {
-        name: "Bilal Sheikh",
-        role: "Full Stack Engineer",
-        bio: "Bridges frontend and backend to ship robust, user-centred features.",
-        links: [{ label: "Website", href: "https://stunning-waffle-2001.vercel.app/" }],
-    },
-    { name: "Sneha Sahu", role: "Head of Business Development", bio: "Partnerships and growth aligned with product value." },
-    { name: "Saniya Khan", role: "UI/UX Developer", bio: "Designs accessible interfaces and owns their implementation." },
-    { name: "Gagandeep Singh", role: "Engineer", bio: "Full-stack and integrations." },
-    { name: "Pulkit Shukla", role: "Engineer", bio: "Cloud and backend." },
-    { name: "Bharat Agarwal", role: "Engineer", bio: "Architecture and data." },
 ]
 
 const TIMELINE = [
@@ -171,9 +150,9 @@ export default function AboutPage() {
 
             <section className="py-20 bg-[#F7F9FB]">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <p className="eyebrow mb-3">The team</p>
-                    <h2 className="text-3xl sm:text-4xl text-[#0B1220] mb-12">The people behind the work</h2>
-                    <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <p className="eyebrow mb-3">Leadership</p>
+                    <h2 className="text-3xl sm:text-4xl text-[#0B1220] mb-12">Founder</h2>
+                    <ul className="grid grid-cols-1 max-w-md gap-5">
                         {TEAM.map((m) => (
                             <li key={m.name} className="rounded-xl border border-[#E4E9F1] bg-white p-6">
                                 <div
