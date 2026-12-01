@@ -7,7 +7,7 @@ const PAGES: Record<string, { eyebrow: string; title: string }> = {
     default: { eyebrow: "Software engineering partner", title: "Platforms engineered to last." },
     services: { eyebrow: "Services", title: "SaaS, AI, mobile and cloud — delivered end to end." },
     portfolio: { eyebrow: "Portfolio", title: "Problems solved. Products shipped." },
-    about: { eyebrow: "About", title: "The team behind Revzion." },
+    about: { eyebrow: "About", title: "Meet the founder behind Revzion." },
     contact: { eyebrow: "Contact", title: "Let's talk about your project." },
     careers: { eyebrow: "Careers", title: "Not hiring right now — check back soon." },
     process: { eyebrow: "Process", title: "A process that ships outcomes." },

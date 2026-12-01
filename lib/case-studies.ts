@@ -7,8 +7,13 @@
  * Rules:
  * - name, category, region, service and features are copied from the sheet.
  * - Never add client outcomes, metrics, durations, stacks or testimonials that the
- *   sheet (or the client) hasn't confirmed. Leave `challenge` / `outcome` undefined
- *   and list what's missing in `pending` — the page simply omits those sections.
+ *   sheet (or the client) hasn't confirmed. Leave the story fields undefined and list
+ *   what's missing in `pending` — the page simply omits those sections.
+ * - Evidence gate: every story field (context, challenge, objectives, scope, stack,
+ *   deliveryChallenges, outcome, testimonial) needs a matching `evidence` entry with a
+ *   source and approval date, or the build fails (see the check at the bottom).
+ *   Stacks may come from Revzion's private project repository (never name it here — this repo is public); everything else needs the owner's or
+ *   client's written approval. Testimonials need the client's approval of the exact text.
  * - Rynox has stopped and must not be added back.
  * - Projects whose sheet data conflicts with the live site stay `published: false`
  *   until confirmed (see `pending`).
@@ -23,6 +28,24 @@ export interface GalleryImage {
 
 /** Revzion service line a project is evidence for (drives "Related work" on Services). */
 export type ServiceLine = "websites" | "ecommerce" | "mobile" | "ai" | "saas" | "whatsapp"
+
+/** Where a fact came from and who approved it. `date` is ISO (YYYY-MM-DD). */
+export interface Approval {
+  source: string
+  approvedBy: string
+  date: string
+}
+
+export interface Testimonial {
+  quote: string
+  name: string
+  role: string
+  company: string
+  country: string
+}
+
+const GATED = ["context", "challenge", "objectives", "scope", "stack", "deliveryChallenges", "outcome", "testimonial"] as const
+type Gated = (typeof GATED)[number]
 
 export interface CaseStudy {
   id: string
@@ -43,14 +66,29 @@ export interface CaseStudy {
   /** Live URL (sheet, unless flagged in `pending`) */
   liveUrl?: string
   serviceLines: ServiceLine[]
+  /** schema.org applicationCategory, products only */
+  appCategory?: string
   heroImage?: string
   gallery?: GalleryImage[]
   featured: boolean
   published: boolean
+  /** Business context, 1–2 sentences (owner-approved) */
+  context?: string
   /** Client's problem — only when confirmed by the client/owner */
   challenge?: string
-  /** Verified outcome — only when confirmed by the client/owner */
+  /** Project objectives, 2–4 bullets */
+  objectives?: string[]
+  /** What Revzion did (versus the client or other vendors) */
+  scope?: string[]
+  /** Verified technology, website-level only (what's visible on the live site) — no backend/infrastructure details without client approval */
+  stack?: string[]
+  /** Delivery challenges addressed (e.g. bilingual RTL, integrations) */
+  deliveryChallenges?: string[]
+  /** Verified outcome — needs a source, a measurement period and permission */
   outcome?: string
+  testimonial?: Testimonial
+  /** Required for every story field that is set */
+  evidence?: Partial<Record<Gated, Approval>>
   /** Facts still needed / conflicts to resolve before this case study is complete */
   pending: string[]
 }
@@ -84,6 +122,14 @@ const ALL_STUDIES: CaseStudy[] = [
     ],
     featured: true,
     published: true,
+    stack: [
+      "Next.js and React website",
+      "Razorpay payments",
+      "3D product views (Three.js)",
+    ],
+    evidence: {
+      stack: { source: "Revzion project repository (private)", approvedBy: "Repository check by Revzion", date: "2026-12-01" },
+    },
     pending: [
       ...NEED_STORY,
       "Sheet region is 'Global' but the live site prices in ₹ (India) — confirm target region",
@@ -98,17 +144,29 @@ const ALL_STUDIES: CaseStudy[] = [
     region: "Saudi Arabia (Riyadh) / MENA",
     service: "Hospitality & Protocol Training Academy",
     features: [
-      "Diplomatic protocol courses",
-      "Butler & executive service curriculum",
-      "Bilingual enrollment (EN / AR)",
+      "Bilingual English / Arabic institutional website",
+      "Programme catalogue with enquiry forms",
+      "Consultation requests for institutions",
+      "Faculty, case study and insights sections",
     ],
     summary: "A bilingual hospitality and protocol training academy website for EHP Academy in Riyadh, Saudi Arabia.",
-    liveUrl: "https://www.ehpacademy.com/",
+    liveUrl: "https://www.ehpacademy.com/en",
     serviceLines: ["websites"],
     heroImage: "/screenshots/ehp-academy.jpg",
     gallery: [{ src: "/screenshots/gallery/ehp-academy-mobile-1.jpg", alt: "EHP Academy website on mobile", device: "mobile" }],
     featured: true,
     published: true,
+    context: "EHP Academy develops protocol, hospitality and executive-presence capability for Saudi government bodies, defence institutions and enterprises.",
+    scope: [
+      "Design and build of the bilingual English / Arabic website",
+      "Full handover: the codebase was transferred to EHP Academy, and the site runs on their own servers",
+    ],
+    stack: ["Next.js and React"],
+    evidence: {
+      context: { source: "Client's live website (read 1 Dec 2026, at the owner's request)", approvedBy: "Arqam Ahmad Siddiqui", date: "2026-12-01" },
+      scope: { source: "Owner confirmation: codebase handed over, site runs on the client's servers", approvedBy: "Arqam Ahmad Siddiqui", date: "2026-12-01" },
+      stack: { source: "Live site response headers (x-powered-by: Next.js)", approvedBy: "Website check by Revzion", date: "2026-12-01" },
+    },
     pending: [...NEED_STORY],
   },
   {
@@ -118,7 +176,14 @@ const ALL_STUDIES: CaseStudy[] = [
     category: "Retail & E-Commerce",
     region: "United Kingdom",
     service: "E-Commerce Storefront",
-    features: ["Household retail catalog", "Promotions engine", "Secure shopping cart"],
+    // Features read from the live site; owner confirmed all were built by Revzion (1 Dec 2026).
+    features: [
+      "Product catalogue across 13 departments with search",
+      "Wishlist, cart and customer accounts",
+      "Klarna and Clearpay instalment payments",
+      "Promotions and seasonal campaigns",
+      "UK-wide delivery and an online returns form",
+    ],
     summary: "An e-commerce storefront for Scottish Home Bargains, a household retailer in the United Kingdom.",
     liveUrl: "https://www.scottishhomebargains.uk/",
     serviceLines: ["ecommerce"],
@@ -130,6 +195,15 @@ const ALL_STUDIES: CaseStudy[] = [
     ],
     featured: true,
     published: true,
+    scope: [
+      "Design and build of the e-commerce storefront",
+      "Full handover: the codebase was transferred to Scottish Home Bargains, and the store runs on their own servers",
+    ],
+    stack: ["Next.js and React"],
+    evidence: {
+      scope: { source: "Owner confirmation: codebase handed over, site runs on the client's servers", approvedBy: "Arqam Ahmad Siddiqui", date: "2026-12-01" },
+      stack: { source: "Live site response headers (x-powered-by: Next.js)", approvedBy: "Website check by Revzion", date: "2026-12-01" },
+    },
     pending: [...NEED_STORY],
   },
   {
@@ -152,6 +226,13 @@ const ALL_STUDIES: CaseStudy[] = [
     gallery: [{ src: "/screenshots/gallery/primex-mobile-1.jpg", alt: "Primex website on mobile (Arabic)", device: "mobile" }],
     featured: false,
     published: true,
+    stack: [
+      "Next.js and React",
+      "Tailwind CSS",
+    ],
+    evidence: {
+      stack: { source: "Revzion project repository (private)", approvedBy: "Repository check by Revzion", date: "2026-12-01" },
+    },
     pending: [...NEED_STORY],
   },
   {
@@ -170,11 +251,19 @@ const ALL_STUDIES: CaseStudy[] = [
     ],
     summary: "RevEngage is Revzion's shared WhatsApp inbox for gyms and studios, so every member enquiry gets an owner.",
     liveUrl: "https://www.revengage.in/",
+    appCategory: "BusinessApplication",
     serviceLines: ["whatsapp", "saas"],
     heroImage: "/screenshots/revengage.jpg",
     gallery: [{ src: "/screenshots/gallery/revengage-mobile-1.jpg", alt: "RevEngage website on mobile", device: "mobile" }],
     featured: false,
     published: true,
+    stack: [
+      "Next.js and React",
+      "Meta WhatsApp Business Platform",
+    ],
+    evidence: {
+      stack: { source: "Revzion project repository (private)", approvedBy: "Repository check by Revzion", date: "2026-12-01" },
+    },
     pending: ["Customer results that can be named (with permission)"],
   },
   {
@@ -196,6 +285,7 @@ const ALL_STUDIES: CaseStudy[] = [
     ],
     summary: "Cognivia is Revzion's own institution management platform for schools, colleges and coaching institutes in India.",
     liveUrl: "https://cognivia-visit.vercel.app/",
+    appCategory: "EducationalApplication",
     serviceLines: ["saas", "ai"],
     heroImage: "/screenshots/cognivia.jpg",
     gallery: [{ src: "/screenshots/gallery/cognivia-mobile-1.jpg", alt: "Cognivia product site on mobile", device: "mobile" }],
@@ -213,11 +303,16 @@ const ALL_STUDIES: CaseStudy[] = [
     title: "Mazencito",
     category: "Restaurant & Italian Pizzeria",
     region: "Saudi Arabia",
-    service: "Artisan Pizzeria & Dining Showcase",
-    features: ["Artisan pizza menu", "Table reservation booking", "Chef specials", "Mobile-responsive dining showcase"],
-    summary: "An artisan pizzeria and dining showcase website for Mazencito, an Italian pizzeria in Saudi Arabia.",
+    service: "Restaurant Website with QR Table Ordering",
+    features: [
+      "QR table ordering with live order tracking",
+      "Table reservations",
+      "Kitchen display and order management",
+      "Menu and table admin",
+    ],
+    summary: "A restaurant website and QR table-ordering system for Mazencito, an Italian pizzeria in Saudi Arabia.",
     liveUrl: "https://mazencito.vercel.app/",
-    serviceLines: ["websites"],
+    serviceLines: ["websites", "saas"],
     heroImage: "/screenshots/mazencito.jpg",
     gallery: [
       { src: "/screenshots/gallery/mazencito-desktop-2.jpg", alt: "Mazencito delivery partners section", device: "desktop" },
@@ -226,6 +321,19 @@ const ALL_STUDIES: CaseStudy[] = [
     ],
     featured: false,
     published: true,
+    scope: [
+      "Design and build of the customer website and ordering flow",
+      "Restaurant admin: kitchen display, menu, orders, reservations and tables",
+      "Real-time ordering API with support for multiple outlets",
+    ],
+    deliveryChallenges: [
+      "Real-time order updates between the table, the kitchen and staff",
+      "A data model that supports more than one outlet",
+    ],
+    evidence: {
+      scope: { source: "Revzion project repository (private); description approved by owner", approvedBy: "Arqam Ahmad Siddiqui", date: "2026-12-01" },
+      deliveryChallenges: { source: "Revzion project repository (private); description approved by owner", approvedBy: "Arqam Ahmad Siddiqui", date: "2026-12-01" },
+    },
     pending: [...NEED_STORY],
   },
   {
@@ -264,6 +372,14 @@ const ALL_STUDIES: CaseStudy[] = [
     ],
     featured: false,
     published: true,
+    stack: [
+      "Next.js and React",
+      "Tailwind CSS",
+      "Vercel Analytics",
+    ],
+    evidence: {
+      stack: { source: "Revzion project repository (private)", approvedBy: "Repository check by Revzion", date: "2026-12-01" },
+    },
     pending: [...NEED_STORY],
   },
   {
@@ -281,6 +397,15 @@ const ALL_STUDIES: CaseStudy[] = [
     gallery: [{ src: "/screenshots/gallery/rukn-al-tatriz-mobile-1.jpg", alt: "Rukn Al Tatriz website on mobile", device: "mobile" }],
     featured: false,
     published: true,
+    stack: [
+      "Next.js and React",
+      "Stripe payments",
+      "Tailwind CSS",
+      "Vercel Analytics",
+    ],
+    evidence: {
+      stack: { source: "Revzion project repository (private)", approvedBy: "Repository check by Revzion", date: "2026-12-01" },
+    },
     pending: [...NEED_STORY],
   },
   {
@@ -298,6 +423,13 @@ const ALL_STUDIES: CaseStudy[] = [
     gallery: [{ src: "/screenshots/gallery/jaisalmer-taxi-mobile-1.jpg", alt: "Jaisalmer Taxi website on mobile", device: "mobile" }],
     featured: false,
     published: true,
+    stack: [
+      "Next.js and React",
+      "Tailwind CSS",
+    ],
+    evidence: {
+      stack: { source: "Revzion project repository (private)", approvedBy: "Repository check by Revzion", date: "2026-12-01" },
+    },
     pending: [...NEED_STORY],
   },
   {
@@ -305,19 +437,29 @@ const ALL_STUDIES: CaseStudy[] = [
     kind: "client",
     title: "Blooms & Petals",
     category: "Florist & Gifts E-Commerce",
-    region: "MENA / UAE",
+    region: "Saudi Arabia",
     service: "Online Floral Boutique",
     features: ["Fresh floral arrangements", "Gift delivery scheduling", "Bilingual checkout"],
-    summary: "An online floral boutique for Blooms & Petals, a florist and gifts brand in the UAE.",
-    liveUrl: "https://blooms-and-petals.vercel.app/",
+    summary: "An online floral boutique for Blooms & Petals, a florist and gifts brand in Saudi Arabia.",
+    // Production deployment of Revzion's Vercel project (checked 1 Dec 2026).
+    liveUrl: "https://blooms-and-petals-three.vercel.app/",
     serviceLines: ["ecommerce"],
     heroImage: "/screenshots/blooms-and-petals.jpg",
     gallery: [{ src: "/screenshots/gallery/blooms-and-petals-mobile-1.jpg", alt: "Blooms & Petals website on mobile", device: "mobile" }],
     featured: false,
     published: true,
+    stack: [
+      "Next.js and React",
+      "3D visuals (Three.js)",
+      "Tailwind CSS",
+      "Vercel Analytics",
+    ],
+    evidence: {
+      stack: { source: "Revzion project repository (private)", approvedBy: "Repository check by Revzion", date: "2026-12-01" },
+    },
     pending: [
       ...NEED_STORY,
-      "A newer deployment exists at blooms-and-petals-three.vercel.app — confirm which URL is the client's live site",
+      "Update the sheet: region is Saudi Arabia (owner, 1 Dec 2026), not UAE",
     ],
   },
   {
@@ -336,9 +478,17 @@ const ALL_STUDIES: CaseStudy[] = [
     gallery: [{ src: "/screenshots/gallery/beautane-mobile-1.jpg", alt: "Beautane store on mobile", device: "mobile" }],
     featured: false,
     published: true,
+    stack: [
+      "Next.js and React",
+      "Tailwind CSS",
+      "Vercel Analytics",
+    ],
+    evidence: {
+      stack: { source: "Revzion project repository (private)", approvedBy: "Repository check by Revzion", date: "2026-12-01" },
+    },
     pending: [
       ...NEED_STORY,
-      "Sheet URL beautane.app does not resolve; site links to beautane.com (live) — correct the sheet or confirm",
+      "Update the sheet: URL is beautane.com (production domain of Revzion's Vercel project), not beautane.app",
     ],
   },
   {
@@ -347,49 +497,81 @@ const ALL_STUDIES: CaseStudy[] = [
     title: "Basateen Villa",
     category: "Luxury Real Estate & Hospitality",
     region: "Saudi Arabia (Jeddah)",
-    service: "Residential Compound Villa Leasing & Inquiry",
-    // "360° virtual villa tours" from the sheet is omitted: not found on the live site.
-    features: ["Compound amenities guide", "Residential leasing inquiry system"],
-    summary: "A villa leasing and inquiry website for Basateen Villa in Jeddah, Saudi Arabia.",
+    service: "Property Website & Leasing Management Portal",
+    // "360° virtual villa tours" from the sheet is dropped: not found on the live site.
+    features: [
+      "Bilingual property website with leasing enquiries",
+      "Leasing portal: tenants, Ejar contracts, payments and invoices",
+      "Maintenance requests and work orders",
+      "Leads, viewings and broker management",
+    ],
+    summary: "A property website and leasing management portal for Basateen Villa, a residential compound in Jeddah, Saudi Arabia.",
     // Sheet lists albasateenvillage.com, which is a different (WordPress) compound site.
     // basateen-villa.com is the site served by Revzion's Vercel project.
     liveUrl: "https://www.basateen-villa.com/",
-    serviceLines: ["websites"],
+    serviceLines: ["websites", "saas"],
     heroImage: "/screenshots/basateen-villa.jpg",
     gallery: [{ src: "/screenshots/gallery/basateen-villa-mobile-1.jpg", alt: "Basateen Villa website on mobile", device: "mobile" }],
     featured: false,
     published: true,
+    scope: [
+      "Design and build of the bilingual English / Arabic property website",
+      "Leasing management portal: properties, tenants, Ejar contracts, title deeds, payments and VAT invoices",
+      "Maintenance requests and work orders, leads, viewings and broker contracts",
+      "Reports on sales, costs and VAT",
+    ],
+    deliveryChallenges: [
+      "Saudi leasing workflow, including Ejar contracts and VAT invoicing",
+      "Bilingual English / Arabic content and right-to-left layout",
+    ],
+    evidence: {
+      scope: { source: "Revzion project repository (private); description approved by owner", approvedBy: "Arqam Ahmad Siddiqui", date: "2026-12-01" },
+      deliveryChallenges: { source: "Revzion project repository (private); description approved by owner", approvedBy: "Arqam Ahmad Siddiqui", date: "2026-12-01" },
+    },
     pending: [
       ...NEED_STORY,
-      "Sheet URL albasateenvillage.com is a different compound's WordPress site; site links to basateen-villa.com — confirm",
-      "Sheet lists '360° virtual villa tours' but none found on basateen-villa.com — confirm or correct",
+      "Update the sheet: URL is basateen-villa.com (production domain of Revzion's Vercel project), not albasateenvillage.com",
+      "Update the sheet: drop '360° virtual villa tours' (not on the live site)",
     ],
   },
   {
     id: "cashmere-world",
     kind: "client",
-    title: "Cashmere World",
-    category: "Luxury Fashion & Textiles",
-    region: "Nepal / Global",
-    service: "Luxury Pashmina & Apparel E-Commerce",
+    title: "Cashmere",
+    category: "Restaurant & Hospitality",
+    region: "Saudi Arabia (Jeddah)",
+    service: "Kashmiri Restaurant Website",
+    // Facts read from the live site at the owner's request (1 Dec 2026); the sheet's
+    // "pashmina e-commerce, Nepal" description was wrong.
     features: [
-      "Himalayan cashmere catalog",
-      "Authentic craftsmanship story",
-      "International multi-currency checkout",
+      "Bilingual English / Arabic website",
+      "Full menu with signature dishes",
+      "Table reservation form and WhatsApp booking",
+      "Brand story pages",
     ],
-    summary: "A luxury pashmina and apparel e-commerce store for Cashmere World.",
+    summary: "A bilingual restaurant website for Cashmere, a house of Kashmiri hospitality in Jeddah, Saudi Arabia.",
     liveUrl: "https://cashmere-world.vercel.app/",
-    serviceLines: ["ecommerce"],
+    serviceLines: ["websites"],
+    heroImage: "/screenshots/cashmere-world.jpg",
+    gallery: [{ src: "/screenshots/gallery/cashmere-world-mobile-1.jpg", alt: "Cashmere restaurant website on mobile", device: "mobile" }],
     featured: false,
-    // HELD: the live site is "Cashmere — a house of Kashmiri hospitality in Jeddah" (restaurant, menu, reservations),
-    // which contradicts the sheet (pashmina e-commerce, Nepal). Not published until confirmed.
-    published: false,
+    published: true,
     pending: [
-      "Sheet says pashmina e-commerce (Nepal/Global); live site is a Kashmiri hospitality/dining house in Jeddah — confirm which is correct",
       ...NEED_STORY,
+      "Update the sheet: Cashmere is a Kashmiri restaurant in Jeddah (from the live site), not pashmina e-commerce",
     ],
   },
 ]
+
+// Evidence gate: runs at import, so `next build` fails if a story field lacks an approval.
+for (const c of ALL_STUDIES) {
+  for (const k of GATED) {
+    const a = c.evidence?.[k]
+    if (c[k] !== undefined && !(a?.source && a.approvedBy && /^\d{4}-\d{2}-\d{2}$/.test(a.date))) {
+      throw new Error(`Case study "${c.id}": "${k}" has no evidence approval (source, approvedBy, YYYY-MM-DD date).`)
+    }
+  }
+}
 
 export const CASE_STUDIES: CaseStudy[] = ALL_STUDIES.filter((c) => c.published)
 /** Delivered client projects only (excludes Revzion's own products). */
@@ -415,4 +597,4 @@ export const SERVICE_LINE_LABELS: Record<ServiceLine, string> = {
 export const studiesFor = (line: ServiceLine) => CASE_STUDIES.filter((c) => c.serviceLines.includes(line))
 
 /** Countries clients are based in (published projects). */
-export const CLIENT_COUNTRIES = ["India", "Saudi Arabia", "the UAE", "the United Kingdom"]
+export const CLIENT_COUNTRIES = ["India", "Saudi Arabia", "the United Kingdom"]

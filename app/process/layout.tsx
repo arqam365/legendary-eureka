@@ -52,7 +52,7 @@ const processHowTo = createHowToSchema({
         },
         {
             name: "Operate & Scale",
-            text: "SLOs, roadmap, and experiments to keep pushing outcomes after launch. Outputs: SLOs/SLAs, roadmap, analytics dashboards, and experiment backlog."
+            text: "A care plan, roadmap and analytics to keep improving results after launch. Outputs: care plan, roadmap, analytics dashboards, and improvement backlog."
         },
     ]
 })

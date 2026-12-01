@@ -62,9 +62,9 @@ const steps = [
     },
     {
         title: "6) Operate & Scale",
-        copy: "SLOs, roadmap and experiments to keep pushing outcomes after launch.",
+        copy: "A care plan, roadmap and analytics to keep improving results after launch.",
         icon: <Gauge className="h-7 w-7" />,
-        outputs: ["SLOs/SLA", "Roadmap", "Analytics dashboards", "Experiment backlog"],
+        outputs: ["Care plan", "Roadmap", "Analytics dashboards", "Improvement backlog"],
     },
 ]
 

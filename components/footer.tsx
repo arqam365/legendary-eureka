@@ -46,7 +46,7 @@ export function Footer() {
                         Intelligence that drives growth.
                     </p>
                     <p className="mt-3 max-w-md text-[#C2CBDC]">
-                        We design and build websites, e-commerce stores, mobile apps and AI products.
+                        We design and build websites, WhatsApp and CRM systems, e-commerce stores and custom software.
                     </p>
                     <div className="mt-6 flex flex-wrap gap-3">
                         <a

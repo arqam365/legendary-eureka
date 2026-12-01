@@ -9,8 +9,23 @@ import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react"
 import { BrowserFrame, PhoneFrame } from "@/components/brand/DeviceFrame"
 import { createBreadcrumbSchema } from "@/lib/schemas"
 import { SITE_URL } from "@/lib/site"
+import { SERVICES, serviceHref } from "@/lib/services"
+import { WhatsAppLink } from "@/components/WhatsAppLink"
 
 type PageProps = { params: Promise<{ id: string }> }
+
+function Bullets({ items, divided = false }: { items: string[]; divided?: boolean }) {
+    return (
+        <ul className={divided ? "divide-y divide-[#E4E9F1] border-y border-[#E4E9F1]" : "space-y-3"}>
+            {items.map((f) => (
+                <li key={f} className={`${divided ? "py-4" : ""} text-[#1F2937] flex items-start`}>
+                    <span className="mt-2.5 mr-4 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0B1220]" aria-hidden />
+                    {f}
+                </li>
+            ))}
+        </ul>
+    )
+}
 
 export const dynamicParams = false
 
@@ -43,6 +58,9 @@ export default async function CaseStudyPage({ params }: PageProps) {
     const prev = CASE_STUDIES[(i - 1 + CASE_STUDIES.length) % CASE_STUDIES.length]
     const related = CASE_STUDIES.filter((c) => c.id !== study.id && c.serviceLines.some((l) => study.serviceLines.includes(l))).slice(0, 3)
 
+    // Offers first (they have pages), then capabilities this project is proof for.
+    const services = SERVICES.filter((s) => s.proof && study.serviceLines.includes(s.proof)).sort((a, b) => Number(!a.offer) - Number(!b.offer))
+    const primaryOffer = services.find((s) => s.offer)
     const url = `${SITE_URL}/portfolio/${study.id}`
     const schemas = [
         createBreadcrumbSchema([
@@ -58,7 +76,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                   name: study.title,
                   description: study.summary,
                   url: study.liveUrl ?? url,
-                  applicationCategory: "EducationalApplication",
+                  applicationCategory: study.appCategory ?? "BusinessApplication",
                   operatingSystem: "Web",
                   featureList: study.features,
                   ...(study.heroImage && { screenshot: `${SITE_URL}${study.heroImage}` }),
@@ -150,31 +168,63 @@ export default async function CaseStudyPage({ params }: PageProps) {
                     </div>
                 </header>
 
+                {(study.context || study.challenge || study.objectives) && (
+                    <section aria-labelledby="context-heading" className="py-16 border-b border-[#E4E9F1]">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
+                            <h2 id="context-heading" className="lg:col-span-4 text-3xl text-[#0B1220]">The brief</h2>
+                            <div className="lg:col-span-8 space-y-8 max-w-prose">
+                                {study.context && <p className="text-lg text-[#1F2937]">{study.context}</p>}
+                                {study.challenge && (
+                                    <div>
+                                        <h3 className="text-xl text-[#0B1220] mb-2">The challenge</h3>
+                                        <p className="text-lg text-[#1F2937]">{study.challenge}</p>
+                                    </div>
+                                )}
+                                {study.objectives && (
+                                    <div>
+                                        <h3 className="text-xl text-[#0B1220] mb-3">Objectives</h3>
+                                        <Bullets items={study.objectives} />
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    </section>
+                )}
+
                 <section aria-labelledby="delivered-heading" className="py-16">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
-                        {study.challenge && (
-                            <div className="lg:col-span-12">
-                                <h2 className="text-3xl text-[#0B1220] mb-4">The challenge</h2>
-                                <p className="text-lg text-[#1F2937] max-w-prose">{study.challenge}</p>
+                        <div className="lg:col-span-7 space-y-12">
+                            <div>
+                                <h2 id="delivered-heading" className="text-3xl text-[#0B1220] mb-6">{isProduct ? "What\u2019s in the platform" : "What Revzion delivered"}</h2>
+                                <Bullets items={study.features} divided />
                             </div>
-                        )}
-                        <div className="lg:col-span-7">
-                            <h2 id="delivered-heading" className="text-3xl text-[#0B1220] mb-6">{isProduct ? "What\u2019s in the platform" : "What Revzion delivered"}</h2>
-                            <ul className="divide-y divide-[#E4E9F1] border-y border-[#E4E9F1]">
-                                {study.features.map((f) => (
-                                    <li key={f} className="py-4 text-[#1F2937] flex items-start">
-                                        <span className="mt-2.5 mr-4 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0B1220]" aria-hidden />
-                                        {f}
-                                    </li>
-                                ))}
-                            </ul>
+                            {study.scope && (
+                                <div>
+                                    <h3 className="text-xl text-[#0B1220] mb-4">Scope of work</h3>
+                                    <Bullets items={study.scope} />
+                                </div>
+                            )}
+                            {study.deliveryChallenges && (
+                                <div>
+                                    <h3 className="text-xl text-[#0B1220] mb-4">Challenges addressed</h3>
+                                    <Bullets items={study.deliveryChallenges} />
+                                </div>
+                            )}
                         </div>
-                        {study.outcome && (
-                            <div className="lg:col-span-5">
-                                <h2 className="text-3xl text-[#0B1220] mb-6">Outcome</h2>
-                                <p className="text-lg text-[#1F2937]">{study.outcome}</p>
-                            </div>
-                        )}
+                        <div className="lg:col-span-5 space-y-12">
+                            {study.stack && (
+                                <div className="rounded-2xl border border-[#E4E9F1] p-7">
+                                    <h2 className="text-xl text-[#0B1220] mb-4">Technology</h2>
+                                    <Bullets items={study.stack} />
+                                </div>
+                            )}
+                            {study.outcome && (
+                                <div>
+                                    <h2 className="text-3xl text-[#0B1220] mb-6">Outcome</h2>
+                                    <p className="text-lg text-[#1F2937]">{study.outcome}</p>
+                                </div>
+                            )}
+                        </div>
                     </div>
                 </section>
 
@@ -205,7 +255,36 @@ export default async function CaseStudyPage({ params }: PageProps) {
                         </div>
                     </section>
                 ) : null}
+
+                {study.testimonial && (
+                    <section aria-label="Client testimonial" className="py-16 bg-[#EEF1F6]">
+                        <figure className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <blockquote className="text-2xl sm:text-3xl leading-snug text-[#0B1220]">&ldquo;{study.testimonial.quote}&rdquo;</blockquote>
+                            <figcaption className="mt-6 text-[#1F2937]">
+                                {study.testimonial.name}, {study.testimonial.role}, {study.testimonial.company} ({study.testimonial.country})
+                            </figcaption>
+                        </figure>
+                    </section>
+                )}
             </article>
+
+            {services.length > 0 && (
+                <section aria-labelledby="services-heading" className="py-16 border-t border-[#E4E9F1]">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <h2 id="services-heading" className="text-3xl text-[#0B1220] mb-8">Related services</h2>
+                        <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            {services.slice(0, 3).map((sv) => (
+                                <li key={sv.id} className="relative rounded-xl border border-[#D5DCE8] p-6 hover:border-[#0B1220]">
+                                    <h3 className="text-lg text-[#0B1220]">
+                                        <Link href={serviceHref(sv)} className="after:absolute after:inset-0 hover:underline underline-offset-4">{sv.title}</Link>
+                                    </h3>
+                                    <p className="mt-2 text-sm text-[#1F2937]">{sv.summary}</p>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </section>
+            )}
 
             {related.length > 0 && (
                 <section aria-labelledby="related-heading" className="py-16 bg-[#F7F9FB]">
@@ -231,15 +310,16 @@ export default async function CaseStudyPage({ params }: PageProps) {
                     <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
                         <div className="text-white">
                             <h2 className="text-3xl">Planning something similar?</h2>
-                            <p className="mt-2 text-[#C2CBDC]">Tell us what you're building. We reply within one business day.</p>
+                            <p className="mt-2 text-[#C2CBDC]">Tell us what you&apos;d like to improve. We reply within one business day.</p>
                         </div>
                         <div className="flex flex-col sm:flex-row gap-3">
                             <Button asChild size="lg" className="bg-white text-[#0B1220] hover:bg-[#EEF1F6]">
-                                <Link href="/contact">Start a conversation</Link>
+                                <Link href={primaryOffer ? `/contact?offer=${primaryOffer.id}` : "/contact"}>Discuss a similar project</Link>
                             </Button>
-                            <Button asChild size="lg" variant="outline" className="border-[#364A75] bg-transparent text-white hover:bg-[#131C33] hover:text-white">
-                                <Link href="/estimate">Get an estimate</Link>
-                            </Button>
+                            <WhatsAppLink
+                                location="cta"
+                                className="inline-flex h-10 items-center justify-center rounded-md border border-[#364A75] px-6 text-sm font-medium text-white hover:bg-[#131C33]"
+                            />
                         </div>
                     </div>
 

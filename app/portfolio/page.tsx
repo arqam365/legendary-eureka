@@ -53,7 +53,7 @@ export default function PortfolioPage() {
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
                     <p className="eyebrow mb-4">Portfolio</p>
                     <h1 className="text-4xl sm:text-5xl text-[#0B1220] leading-tight max-w-3xl">
-                        {CLIENT_PROJECTS.length} live client projects in India, Saudi Arabia, the UAE and the UK
+                        {CLIENT_PROJECTS.length} live client projects in India, Saudi Arabia and the UK
                     </h1>
                     <p className="mt-5 text-lg text-[#1F2937] leading-relaxed max-w-2xl">
                         Websites, e-commerce stores and a smart-wearable platform — each one live today — plus our own

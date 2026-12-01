@@ -29,7 +29,7 @@ export const HOME_FAQ: Faq[] = [
     },
     {
         q: "Where is Revzion based?",
-        a: "Jhansi, Uttar Pradesh, India. We work remotely with clients in India, Saudi Arabia, the UAE and the United Kingdom, with overlap windows for live calls.",
+        a: "Jhansi, Uttar Pradesh, India. We work remotely with clients in India, Saudi Arabia and the United Kingdom, with overlap windows for live calls.",
     },
 ]
 
@@ -83,7 +83,7 @@ export const PROCESS_FAQ: Faq[] = [
     },
     {
         q: "What happens after launch?",
-        a: "We move into Operate & Scale: monitoring, maintenance, experiments and roadmap work, usually on a monthly retainer.",
+        a: "We move into Operate & Scale: monitoring, maintenance and improvements through one of our care plans (Essential, Growth or Dedicated Technical Partnership).",
     },
 ]
 
@@ -117,7 +117,7 @@ export const ABOUT_FAQ: Faq[] = [
     },
     {
         q: "Where is Revzion based?",
-        a: "Jhansi, Uttar Pradesh, India. We work remotely with clients in India, Saudi Arabia, the UAE and the United Kingdom.",
+        a: "Jhansi, Uttar Pradesh, India. We work remotely with clients in India, Saudi Arabia and the United Kingdom.",
     },
     {
         q: "Who will I work with?",

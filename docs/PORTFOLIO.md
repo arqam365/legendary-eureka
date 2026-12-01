@@ -22,19 +22,19 @@ portfolio page, case-study pages, Services "Recent work", sitemap, structured da
 | Project | Published | Live URL on site | Notes |
 |---|---|---|---|
 | Evolwe Ring | ✅ | evolwering.com | Sheet region "Global", live site prices in ₹ — confirm. Confirm companion app is Revzion's build. |
-| EHP Academy | ✅ | ehpacademy.com | — |
-| Scottish Home Bargains | ✅ | scottishhomebargains.uk | — |
+| EHP Academy | ✅ | ehpacademy.com/en | Built by Revzion; codebase handed over and runs on the client's server (owner, 1 Dec 2026). Features updated from the live site |
+| Scottish Home Bargains | ✅ | scottishhomebargains.uk | Built by Revzion; codebase handed over and runs on the client's server (owner, 1 Dec 2026) |
 | Primex | ✅ | primex.sa | — |
 | Cognivia | ✅ (Revzion product) | cognivia-visit.vercel.app | Owner confirmed (30 Nov 2026): Cognivia is Revzion's own institution-management product. Sheet row still says AI study assistant at cognivia-ai.vercel.app — update the sheet, or confirm if cognivia-ai is a separate project. The product site's '200+ institutions', SOC 2 / ISO 27001 and 99.9% SLA badges are not repeated on revzion.in until verified. |
-| Mazencito | ✅ | mazencito.vercel.app | — |
+| Mazencito | ✅ | mazencito.vercel.app | Restaurant website + QR table-ordering system (owner-approved 1 Dec 2026). **Sheet:** update the service from "showcase" |
 | Beit Al Laymoun | ✅ | beit-al-laymoun.vercel.app | — |
 | Everyday Fitness | ✅ | everydayfitness.in | — |
 | Rukn Al Tatriz | ✅ | ruknaltatriz.com | — |
 | Jaisalmer Taxi | ✅ | jaisalmer-taxi.vercel.app | — |
-| Blooms & Petals | ✅ | blooms-and-petals.vercel.app | A newer deployment exists at blooms-and-petals-three.vercel.app — confirm which is the client's live site. |
-| Beautane | ✅ | beautane.com | **Conflict:** sheet lists beautane.app, which doesn't resolve. beautane.com is live and served by Revzion's Vercel project. Fix the sheet or confirm. |
-| Basateen Villa | ✅ | basateen-villa.com | **Conflict:** sheet lists albasateenvillage.com, a different compound's WordPress site. basateen-villa.com is Revzion's deployment. Sheet's "360° virtual villa tours" not found on the live site, so it's omitted. |
-| Cashmere World | ❌ held | — | **Conflict:** sheet says luxury pashmina e-commerce (Nepal/Global); cashmere-world.vercel.app is "a house of Kashmiri hospitality in Jeddah" (menu, table reservations). Confirm before publishing. |
+| Blooms & Petals | ✅ | blooms-and-petals-three.vercel.app | ✅ Resolved: production deployment of Revzion's Vercel project. Region is **Saudi Arabia** (owner). **Sheet:** update region and URL |
+| Beautane | ✅ | beautane.com | ✅ Resolved: production domain of Revzion's Vercel project. **Sheet:** replace beautane.app |
+| Basateen Villa | ✅ | basateen-villa.com | ✅ Resolved: production domain of Revzion's Vercel project. Website + leasing management portal (owner-approved). **Sheet:** fix the URL, drop "360° tours" |
+| Cashmere | ✅ published | cashmere-world.vercel.app | ✅ Resolved from the live site (owner, 1 Dec 2026): Kashmiri restaurant in Jeddah, not pashmina e-commerce. **Sheet:** update |
 
 ## Needed for every published project (to complete the case studies)
 
