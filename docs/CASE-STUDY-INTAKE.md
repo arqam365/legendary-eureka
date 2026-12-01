@@ -11,7 +11,7 @@
 **Already verified, so no need to answer again:**
 - Name, category, region, URL and features (from the sheet).
 - Screenshots.
-- Tech stack, where Revzion's own repository was available (checked 1 Dec 2026).
+- Website-level tech stack, where it could be verified (checked 1 Dec 2026). Backend details are never published without client approval.
 
 ---
 
@@ -69,7 +69,7 @@
 
 ### 6. Evolwe Ring: evolwering.com
 - **Known:** smart health ring; product site and companion app.
-- **Stack:** ✅ Next.js website with Razorpay and Three.js; Express APIs with PostgreSQL and MongoDB; Firebase push; OpenAI; PubNub real-time; S3.
+- **Stack:** ✅ website-level: Next.js and React, Razorpay payments, 3D product views (Three.js).
 - **Specific questions:**
   - Did Revzion build the companion app itself?
   - The sheet says "Global", but the site prices in ₹. Which region should we show?
@@ -78,9 +78,9 @@
 | Project | Stack verified | Specific question |
 |---|---|---|
 | Jaisalmer Taxi | ✅ | How do WhatsApp and call bookings flow to the owner? |
-| Rukn Al Tatriz | ✅ (Stripe, Neon Postgres) | Is Stripe checkout live for customers? |
+| Rukn Al Tatriz | ✅ | Is Stripe checkout live for customers? |
 | Everyday Fitness | ✅ | Are memberships sold online or only enquired about? |
-| Basateen Villa | ❓ | **D8:** the sheet URL is a different compound. Confirm basateen-villa.com, and whether 360° tours exist |
-| Beautane | ✅ | **D8:** beautane.app doesn't resolve; beautane.com does (re-checked 1 Dec 2026). Correct the sheet? |
-| Blooms & Petals | ✅ | **D8:** both `blooms-and-petals` and `blooms-and-petals-three` (.vercel.app) return 200. Which is the client's live site? |
+| Basateen Villa | ✅ | URL confirmed from Revzion's hosting (basateen-villa.com). Do 360° tours exist? |
+| Beautane | ✅ | URL confirmed from Revzion's hosting (beautane.com). Update the sheet |
+| Blooms & Petals | ✅ | URL switched to the production deployment. **The site prices in SAR but the sheet says UAE: which region?** |
 | Cashmere World (held) | ✅ repo exists | **D8:** the sheet says pashmina e-commerce (Nepal); the live site is a Kashmiri dining house in Jeddah. Which is right? |

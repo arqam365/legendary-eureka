@@ -80,7 +80,7 @@ export interface CaseStudy {
   objectives?: string[]
   /** What Revzion did (versus the client or other vendors) */
   scope?: string[]
-  /** Verified technology, in plain language (repository or client) */
+  /** Verified technology, website-level only (what's visible on the live site) — no backend/infrastructure details without client approval */
   stack?: string[]
   /** Delivery challenges addressed (e.g. bilingual RTL, integrations) */
   deliveryChallenges?: string[]
@@ -123,11 +123,9 @@ const ALL_STUDIES: CaseStudy[] = [
     featured: true,
     published: true,
     stack: [
-      "Next.js website with Razorpay payments and 3D product views (Three.js)",
-      "Node.js (Express) APIs with PostgreSQL and MongoDB",
-      "Firebase push notifications and OpenAI-powered features",
-      "PubNub real-time messaging",
-      "File storage on Amazon S3",
+      "Next.js and React website",
+      "Razorpay payments",
+      "3D product views (Three.js)",
     ],
     evidence: {
       stack: { source: "Revzion project repository (private)", approvedBy: "Repository check by Revzion", date: "2026-12-01" },
@@ -233,9 +231,6 @@ const ALL_STUDIES: CaseStudy[] = [
     published: true,
     stack: [
       "Next.js and React",
-      "PostgreSQL (Drizzle ORM)",
-      "Upstash Redis",
-      "Resend email",
       "Meta WhatsApp Business Platform",
     ],
     evidence: {
@@ -333,7 +328,6 @@ const ALL_STUDIES: CaseStudy[] = [
     published: true,
     stack: [
       "Next.js and React",
-      "Validated forms (React Hook Form and Zod)",
       "Tailwind CSS",
       "Vercel Analytics",
     ],
@@ -360,7 +354,6 @@ const ALL_STUDIES: CaseStudy[] = [
     stack: [
       "Next.js and React",
       "Stripe payments",
-      "Neon Postgres (Drizzle ORM)",
       "Tailwind CSS",
       "Vercel Analytics",
     ],
@@ -386,7 +379,6 @@ const ALL_STUDIES: CaseStudy[] = [
     published: true,
     stack: [
       "Next.js and React",
-      "Neon Postgres",
       "Tailwind CSS",
     ],
     evidence: {
@@ -403,7 +395,8 @@ const ALL_STUDIES: CaseStudy[] = [
     service: "Online Floral Boutique",
     features: ["Fresh floral arrangements", "Gift delivery scheduling", "Bilingual checkout"],
     summary: "An online floral boutique for Blooms & Petals, a florist and gifts brand in the UAE.",
-    liveUrl: "https://blooms-and-petals.vercel.app/",
+    // Production deployment of Revzion's Vercel project (checked 1 Dec 2026).
+    liveUrl: "https://blooms-and-petals-three.vercel.app/",
     serviceLines: ["ecommerce"],
     heroImage: "/screenshots/blooms-and-petals.jpg",
     gallery: [{ src: "/screenshots/gallery/blooms-and-petals-mobile-1.jpg", alt: "Blooms & Petals website on mobile", device: "mobile" }],
@@ -420,7 +413,6 @@ const ALL_STUDIES: CaseStudy[] = [
     },
     pending: [
       ...NEED_STORY,
-      "A newer deployment exists at blooms-and-petals-three.vercel.app — confirm which URL is the client's live site",
     ],
   },
   {
@@ -441,17 +433,15 @@ const ALL_STUDIES: CaseStudy[] = [
     published: true,
     stack: [
       "Next.js and React",
-      "Neon Postgres (Drizzle ORM)",
-      "Customer accounts (Better Auth)",
-      "Transactional email (Resend)",
-      "Amazon S3 storage",
+      "Tailwind CSS",
+      "Vercel Analytics",
     ],
     evidence: {
       stack: { source: "Revzion project repository (private)", approvedBy: "Repository check by Revzion", date: "2026-12-01" },
     },
     pending: [
       ...NEED_STORY,
-      "Sheet URL beautane.app does not resolve; site links to beautane.com (live) — correct the sheet or confirm",
+      "Update the sheet: URL is beautane.com (production domain of Revzion's Vercel project), not beautane.app",
     ],
   },
   {
@@ -474,7 +464,7 @@ const ALL_STUDIES: CaseStudy[] = [
     published: true,
     pending: [
       ...NEED_STORY,
-      "Sheet URL albasateenvillage.com is a different compound's WordPress site; site links to basateen-villa.com — confirm",
+      "Update the sheet: URL is basateen-villa.com (production domain of Revzion's Vercel project), not albasateenvillage.com",
       "Sheet lists '360° virtual villa tours' but none found on basateen-villa.com — confirm or correct",
     ],
   },
