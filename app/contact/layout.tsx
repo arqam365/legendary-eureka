@@ -4,25 +4,20 @@ import { contactBreadcrumb, contactPageSchema } from "@/lib/schemas/pages"
 import { localBusinessSchema } from "@/lib/schemas"
 
 export const metadata: Metadata = {
-    title: "Contact — Start a project",
-    description: "Tell us what you're building. Revzion replies to every project inquiry within one business day.",
-    keywords: [
-        "contact Revzion", "hire software development company", "software development inquiry",
-        "SaaS development quote", "mobile app development quote", "start a project Revzion",
-        "Revzion contact", "software engineering partner", "outsource software development India"
-    ],
+    title: { absolute: "Contact Revzion | Discuss Your Business Goals" },
+    description: "Tell Revzion what you want to improve in customer acquisition, enquiry follow-up, or business operations. Start a conversation by form or WhatsApp.",
     alternates: { canonical: "/contact" },
     openGraph: {
         type: "website",
         url: "https://www.revzion.in/contact",
-        title: "Contact Revzion | Start Your Project",
-        description: "Tell us what you need to build. We reply within one business day.",
+        title: "Contact Revzion | Discuss Your Business Goals",
+        description: "Tell Revzion what you want to improve in customer acquisition, enquiry follow-up, or business operations. Start a conversation by form or WhatsApp.",
         images: [{ url: "/api/og?page=contact", width: 1200, height: 630, alt: "Contact Revzion" }],
     },
     twitter: {
         card: "summary_large_image",
-        title: "Contact Revzion | Start Your Project",
-        description: "Tell us what you need to build. We reply within one business day.",
+        title: "Contact Revzion | Discuss Your Business Goals",
+        description: "Tell Revzion what you want to improve in customer acquisition, enquiry follow-up, or business operations. Start a conversation by form or WhatsApp.",
         images: ["/api/og?page=contact"],
     },
 }

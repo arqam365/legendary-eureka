@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { Logo } from "@/components/brand/Logo"
 import BackToTopFab from "@/components/BackToTopFab"
+import { WhatsAppLink } from "@/components/WhatsAppLink"
 import { CLIENT_PROJECTS } from "@/lib/case-studies"
 
 const COLUMNS = [
@@ -54,6 +55,10 @@ export function Footer() {
                         >
                             connect@revzion.in
                         </a>
+                        <WhatsAppLink
+                            location="footer"
+                            className="inline-flex h-11 items-center rounded-full border border-[#364A75] px-5 text-sm font-medium text-white hover:bg-[#131C33]"
+                        />
                     </div>
                 </div>
 

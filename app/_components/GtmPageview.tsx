@@ -17,6 +17,8 @@ export default function GtmPageview() {
             event: "page_view",
             page_location: url,
         })
+        const project = pathname.match(/^\/portfolio\/([^/]+)$/)?.[1]
+        if (project) window.dataLayer.push({ event: "project_view", project_slug: project })
     }, [pathname, searchParams])
 
     return null

@@ -3,25 +3,20 @@ import { ABOUT_FAQ, faqJsonLd } from "@/lib/faqs"
 import { createBreadcrumbSchema } from "@/lib/schemas"
 
 export const metadata: Metadata = {
-    title: "About us",
-    description: "Revzion is a small senior software team in Jhansi, India. Founded as Next Level Programmers in 2019, we build SaaS, AI and mobile products.",
-    keywords: [
-        "Revzion about", "Arqam Ahmad Siddiqui", "arqam365", "Revzion founder",
-        "software engineering company India", "Revzion team", "Revzion Technologies",
-        "Kotlin Multiplatform company", "SaaS development company India", "AI company India"
-    ],
+    title: { absolute: "About Revzion | Founder-Led Digital Systems Studio" },
+    description: "Meet the founder behind Revzion, a founder-led studio building practical digital systems for customer acquisition, enquiry management, and business automation.",
     alternates: { canonical: "/about" },
     openGraph: {
         type: "profile",
         url: "https://www.revzion.in/about",
-        title: "About Revzion | Founded by Arqam Ahmad Siddiqui",
-        description: "A small senior software team building SaaS, AI and cross-platform products.",
+        title: "About Revzion | Founder-Led Digital Systems Studio",
+        description: "Meet the founder behind Revzion, a founder-led studio building practical digital systems for customer acquisition, enquiry management, and business automation.",
         images: [{ url: "/api/og?page=about", width: 1200, height: 630, alt: "About Revzion" }],
     },
     twitter: {
         card: "summary_large_image",
-        title: "About Revzion | Founded by Arqam Ahmad Siddiqui",
-        description: "A small senior software team building SaaS, AI and cross-platform products.",
+        title: "About Revzion | Founder-Led Digital Systems Studio",
+        description: "Meet the founder behind Revzion, a founder-led studio building practical digital systems for customer acquisition, enquiry management, and business automation.",
         images: ["/api/og?page=about"],
     },
 }
@@ -38,6 +33,7 @@ const founderPersonSchema = {
     "name": "Arqam Ahmad Siddiqui",
     "alternateName": ["Arqam Ahmed Siddiqui"],
     "url": "https://arqam365.com",
+    "image": "https://www.revzion.in/brand/arqam-ahmad-siddiqui.jpg",
     "jobTitle": "Founder & CEO",
     "worksFor": { "@id": "https://www.revzion.in/#organization" },
     "description": "Founder and CEO of Revzion. Full-stack engineer specialising in SaaS architecture, AI-powered products, and Kotlin Multiplatform mobile development.",

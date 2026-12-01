@@ -4,7 +4,7 @@ import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 
 const REASONS = [
-    { title: "Small, senior team", desc: "Open communication, direct access to the people making decisions." },
+    { title: "Founder-led", desc: "Open communication, direct access to the people making decisions." },
     { title: "Real products", desc: "SaaS, AI and cross-platform work that ships to production." },
     { title: "Room to grow", desc: "Challenging projects, mentorship and clear feedback." },
 ]

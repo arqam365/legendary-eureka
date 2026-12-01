@@ -5,6 +5,8 @@ import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { FaqSection } from "@/components/FaqSection"
 import { ABOUT_FAQ } from "@/lib/faqs"
+import { FOUNDER } from "@/lib/site"
+import { WhatsAppLink } from "@/components/WhatsAppLink"
 
 type Member = { name: string; role: string; bio: string; links?: { label: string; href: string }[] }
 
@@ -35,12 +37,6 @@ const VALUES = [
     { title: "Accessible by rule", desc: "Accessibility is part of the definition of done." },
 ]
 
-const initials = (name: string) =>
-    name
-        .split(" ")
-        .map((p) => p[0])
-        .slice(0, 2)
-        .join("")
 
 export default function AboutPage() {
     return (
@@ -51,11 +47,11 @@ export default function AboutPage() {
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
                     <p className="eyebrow">About us</p>
                     <h1 className="mt-4 text-4xl sm:text-5xl lg:text-6xl leading-tight text-[#0B1220] max-w-3xl">
-                        The team behind Revzion
+                        Meet the founder behind Revzion
                     </h1>
                     <p className="mt-6 text-lg text-[#1F2937] leading-relaxed max-w-2xl">
-                        A small senior product and engineering team building SaaS, AI and cross-platform products. We keep
-                        cycles tight, decisions clear and outcomes visible.
+                        Revzion is a founder-led digital systems studio. You work directly with the founder to understand
+                        your goals, plan the right solution and deliver the agreed work.
                     </p>
                     <div className="mt-8 flex flex-col sm:flex-row gap-3">
                         <Button asChild size="lg" className="h-12 rounded-full bg-[#0B1220] px-7 text-white hover:bg-[#1F2937]">
@@ -155,12 +151,14 @@ export default function AboutPage() {
                     <ul className="grid grid-cols-1 max-w-md gap-5">
                         {TEAM.map((m) => (
                             <li key={m.name} className="rounded-xl border border-[#E4E9F1] bg-white p-6">
-                                <div
-                                    aria-hidden
-                                    className="mb-4 grid h-12 w-12 place-items-center rounded-full bg-[#0B1220] text-sm font-semibold text-white"
-                                >
-                                    {initials(m.name)}
-                                </div>
+                                <Image
+                                    src={FOUNDER.photo}
+                                    alt={`${m.name}, ${m.role} of Revzion`}
+                                    width={372}
+                                    height={372}
+                                    sizes="96px"
+                                    className="mb-4 h-24 w-24 rounded-2xl object-cover"
+                                />
                                 <h3 className="text-base text-[#0B1220]">{m.name}</h3>
                                 <p className="text-sm font-medium text-[#64748B]">{m.role}</p>
                                 <p className="mt-3 text-sm text-[#1F2937] leading-relaxed">{m.bio}</p>
@@ -194,9 +192,15 @@ export default function AboutPage() {
                     <p className="text-lg text-[#C2CBDC] mb-8 max-w-xl">
                         Tell us what you're building and we'll be straight about whether we're the right fit.
                     </p>
-                    <Button asChild size="lg" className="h-12 rounded-full bg-white px-7 text-[#0B1220] hover:bg-[#EEF1F6]">
-                        <Link href="/contact">Start a conversation</Link>
-                    </Button>
+                    <div className="flex flex-col sm:flex-row gap-3">
+                        <Button asChild size="lg" className="h-12 rounded-full bg-white px-7 text-[#0B1220] hover:bg-[#EEF1F6]">
+                            <Link href="/contact">Start a conversation</Link>
+                        </Button>
+                        <WhatsAppLink
+                            location="about_cta"
+                            className="inline-flex h-12 items-center justify-center rounded-full border border-[#364A75] px-7 text-base font-medium text-white hover:bg-[#131C33]"
+                        />
+                    </div>
                 </div>
             </section>
 
