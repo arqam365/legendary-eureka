@@ -66,7 +66,8 @@
 - **Stack:** ✅ website-level: Next.js and React (live site).
 - **Scope:** ✅ owner-confirmed 1 Dec 2026: built by Revzion, codebase handed over, runs on the client's servers.
 - **Specific questions:**
-  - Which parts can we name as ours (catalogue, promotions, checkout)? Is checkout live for UK customers?
+  - ✅ Owner confirmed (1 Dec 2026): everything on the live site was built by Revzion.
+  - Is there any result the client is happy to publish?
 
 ### 6. Evolwe Ring: evolwering.com
 - **Known:** smart health ring; product site and companion app.

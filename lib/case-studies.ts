@@ -176,7 +176,14 @@ const ALL_STUDIES: CaseStudy[] = [
     category: "Retail & E-Commerce",
     region: "United Kingdom",
     service: "E-Commerce Storefront",
-    features: ["Household retail catalog", "Promotions engine", "Secure shopping cart"],
+    // Features read from the live site; owner confirmed all were built by Revzion (1 Dec 2026).
+    features: [
+      "Product catalogue across 13 departments with search",
+      "Wishlist, cart and customer accounts",
+      "Klarna and Clearpay instalment payments",
+      "Promotions and seasonal campaigns",
+      "UK-wide delivery and an online returns form",
+    ],
     summary: "An e-commerce storefront for Scottish Home Bargains, a household retailer in the United Kingdom.",
     liveUrl: "https://www.scottishhomebargains.uk/",
     serviceLines: ["ecommerce"],
