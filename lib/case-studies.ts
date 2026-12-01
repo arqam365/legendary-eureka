@@ -149,12 +149,21 @@ const ALL_STUDIES: CaseStudy[] = [
       "Bilingual enrollment (EN / AR)",
     ],
     summary: "A bilingual hospitality and protocol training academy website for EHP Academy in Riyadh, Saudi Arabia.",
-    liveUrl: "https://www.ehpacademy.com/",
+    liveUrl: "https://www.ehpacademy.com/en",
     serviceLines: ["websites"],
     heroImage: "/screenshots/ehp-academy.jpg",
     gallery: [{ src: "/screenshots/gallery/ehp-academy-mobile-1.jpg", alt: "EHP Academy website on mobile", device: "mobile" }],
     featured: true,
     published: true,
+    scope: [
+      "Design and build of the bilingual English / Arabic website",
+      "Full handover: the codebase was transferred to EHP Academy, and the site runs on their own servers",
+    ],
+    stack: ["Next.js and React"],
+    evidence: {
+      scope: { source: "Owner confirmation: codebase handed over, site runs on the client's servers", approvedBy: "Arqam Ahmad Siddiqui", date: "2026-12-01" },
+      stack: { source: "Live site response headers (x-powered-by: Next.js)", approvedBy: "Website check by Revzion", date: "2026-12-01" },
+    },
     pending: [...NEED_STORY],
   },
   {
@@ -176,6 +185,15 @@ const ALL_STUDIES: CaseStudy[] = [
     ],
     featured: true,
     published: true,
+    scope: [
+      "Design and build of the e-commerce storefront",
+      "Full handover: the codebase was transferred to Scottish Home Bargains, and the store runs on their own servers",
+    ],
+    stack: ["Next.js and React"],
+    evidence: {
+      scope: { source: "Owner confirmation: codebase handed over, site runs on the client's servers", approvedBy: "Arqam Ahmad Siddiqui", date: "2026-12-01" },
+      stack: { source: "Live site response headers (x-powered-by: Next.js)", approvedBy: "Website check by Revzion", date: "2026-12-01" },
+    },
     pending: [...NEED_STORY],
   },
   {

@@ -34,7 +34,8 @@
 
 ### 1. EHP Academy (Riyadh, KSA): ehpacademy.com
 - **Known:** hospitality and protocol training; bilingual EN/AR enrolment; diplomatic protocol and butler curricula.
-- **Stack:** ❓ not verified yet. Which platform or repository is it?
+- **Stack:** ✅ website-level: Next.js and React (live site).
+- **Scope:** ✅ owner-confirmed 1 Dec 2026: built by Revzion, codebase handed over, runs on the client's servers.
 - **Specific questions:**
   - Is the audience B2G, B2B or individuals?
   - How do enrolments reach them today (form, WhatsApp, email)?
@@ -62,10 +63,10 @@
 
 ### 5. Scottish Home Bargains (UK): scottishhomebargains.uk
 - **Known:** household retail e-commerce; promotions; cart.
-- **Stack:** ❓ not verified yet.
+- **Stack:** ✅ website-level: Next.js and React (live site).
+- **Scope:** ✅ owner-confirmed 1 Dec 2026: built by Revzion, codebase handed over, runs on the client's servers.
 - **Specific questions:**
-  - Is it a custom build or a platform (Shopify, WooCommerce)?
-  - What did Revzion do on it?
+  - Which parts can we name as ours (catalogue, promotions, checkout)? Is checkout live for UK customers?
 
 ### 6. Evolwe Ring: evolwering.com
 - **Known:** smart health ring; product site and companion app.
