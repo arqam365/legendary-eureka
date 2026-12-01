@@ -37,8 +37,8 @@
 - **Stack:** ✅ website-level: Next.js and React (live site).
 - **Scope:** ✅ owner-confirmed 1 Dec 2026: built by Revzion, codebase handed over, runs on the client's servers.
 - **Specific questions:**
-  - Is the audience B2G, B2B or individuals?
-  - How do enrolments reach them today (form, WhatsApp, email)?
+  - ✅ Answered from the live site: the audience is institutions (government, defence, enterprises), and enquiries come through consultation and programme forms.
+  - Is there any result the client is happy to publish (for example enquiries since launch)?
 
 ### 2. Primex (KSA): primex.sa
 - **Known:** women's fitness; Arabic-first bilingual; trainer consultation enquiries.
@@ -83,5 +83,5 @@
 | Everyday Fitness | ✅ | Are memberships sold online or only enquired about? |
 | Basateen Villa | ✅ | URL confirmed from Revzion's hosting (basateen-villa.com). Do 360° tours exist? |
 | Beautane | ✅ | URL confirmed from Revzion's hosting (beautane.com). Update the sheet |
-| Blooms & Petals | ✅ | URL switched to the production deployment. **The site prices in SAR but the sheet says UAE: which region?** |
-| Cashmere World (held) | ✅ repo exists | **D8:** the sheet says pashmina e-commerce (Nepal); the live site is a Kashmiri dining house in Jeddah. Which is right? |
+| Blooms & Petals | ✅ | ✅ Region is KSA, URL is the production deployment. Update the sheet |
+| Cashmere | ✅ | ✅ Published from the live site: Kashmiri restaurant, Jeddah. Update the sheet |

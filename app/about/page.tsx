@@ -87,7 +87,7 @@ export default function AboutPage() {
                             <p>
                                 What started as hands-on consulting has grown into end-to-end delivery of websites,
                                 WhatsApp and CRM systems, e-commerce stores, and custom software — for clients in India,
-                                Saudi Arabia, the UAE and the United Kingdom — alongside our own products. See them all in our <Link href="/portfolio" className="text-[#2563EB] underline underline-offset-2">portfolio</Link>.
+                                Saudi Arabia and the United Kingdom — alongside our own products. See them all in our <Link href="/portfolio" className="text-[#2563EB] underline underline-offset-2">portfolio</Link>.
                             </p>
                         </div>
                         <blockquote className="mt-8 border-l-2 border-[#C9A227] pl-5">

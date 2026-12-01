@@ -144,9 +144,10 @@ const ALL_STUDIES: CaseStudy[] = [
     region: "Saudi Arabia (Riyadh) / MENA",
     service: "Hospitality & Protocol Training Academy",
     features: [
-      "Diplomatic protocol courses",
-      "Butler & executive service curriculum",
-      "Bilingual enrollment (EN / AR)",
+      "Bilingual English / Arabic institutional website",
+      "Programme catalogue with enquiry forms",
+      "Consultation requests for institutions",
+      "Faculty, case study and insights sections",
     ],
     summary: "A bilingual hospitality and protocol training academy website for EHP Academy in Riyadh, Saudi Arabia.",
     liveUrl: "https://www.ehpacademy.com/en",
@@ -155,12 +156,14 @@ const ALL_STUDIES: CaseStudy[] = [
     gallery: [{ src: "/screenshots/gallery/ehp-academy-mobile-1.jpg", alt: "EHP Academy website on mobile", device: "mobile" }],
     featured: true,
     published: true,
+    context: "EHP Academy develops protocol, hospitality and executive-presence capability for Saudi government bodies, defence institutions and enterprises.",
     scope: [
       "Design and build of the bilingual English / Arabic website",
       "Full handover: the codebase was transferred to EHP Academy, and the site runs on their own servers",
     ],
     stack: ["Next.js and React"],
     evidence: {
+      context: { source: "Client's live website (read 1 Dec 2026, at the owner's request)", approvedBy: "Arqam Ahmad Siddiqui", date: "2026-12-01" },
       scope: { source: "Owner confirmation: codebase handed over, site runs on the client's servers", approvedBy: "Arqam Ahmad Siddiqui", date: "2026-12-01" },
       stack: { source: "Live site response headers (x-powered-by: Next.js)", approvedBy: "Website check by Revzion", date: "2026-12-01" },
     },
@@ -293,11 +296,16 @@ const ALL_STUDIES: CaseStudy[] = [
     title: "Mazencito",
     category: "Restaurant & Italian Pizzeria",
     region: "Saudi Arabia",
-    service: "Artisan Pizzeria & Dining Showcase",
-    features: ["Artisan pizza menu", "Table reservation booking", "Chef specials", "Mobile-responsive dining showcase"],
-    summary: "An artisan pizzeria and dining showcase website for Mazencito, an Italian pizzeria in Saudi Arabia.",
+    service: "Restaurant Website with QR Table Ordering",
+    features: [
+      "QR table ordering with live order tracking",
+      "Table reservations",
+      "Kitchen display and order management",
+      "Menu and table admin",
+    ],
+    summary: "A restaurant website and QR table-ordering system for Mazencito, an Italian pizzeria in Saudi Arabia.",
     liveUrl: "https://mazencito.vercel.app/",
-    serviceLines: ["websites"],
+    serviceLines: ["websites", "saas"],
     heroImage: "/screenshots/mazencito.jpg",
     gallery: [
       { src: "/screenshots/gallery/mazencito-desktop-2.jpg", alt: "Mazencito delivery partners section", device: "desktop" },
@@ -306,6 +314,19 @@ const ALL_STUDIES: CaseStudy[] = [
     ],
     featured: false,
     published: true,
+    scope: [
+      "Design and build of the customer website and ordering flow",
+      "Restaurant admin: kitchen display, menu, orders, reservations and tables",
+      "Real-time ordering API with support for multiple outlets",
+    ],
+    deliveryChallenges: [
+      "Real-time order updates between the table, the kitchen and staff",
+      "A data model that supports more than one outlet",
+    ],
+    evidence: {
+      scope: { source: "Revzion project repository (private); description approved by owner", approvedBy: "Arqam Ahmad Siddiqui", date: "2026-12-01" },
+      deliveryChallenges: { source: "Revzion project repository (private); description approved by owner", approvedBy: "Arqam Ahmad Siddiqui", date: "2026-12-01" },
+    },
     pending: [...NEED_STORY],
   },
   {
@@ -409,10 +430,10 @@ const ALL_STUDIES: CaseStudy[] = [
     kind: "client",
     title: "Blooms & Petals",
     category: "Florist & Gifts E-Commerce",
-    region: "MENA / UAE",
+    region: "Saudi Arabia",
     service: "Online Floral Boutique",
     features: ["Fresh floral arrangements", "Gift delivery scheduling", "Bilingual checkout"],
-    summary: "An online floral boutique for Blooms & Petals, a florist and gifts brand in the UAE.",
+    summary: "An online floral boutique for Blooms & Petals, a florist and gifts brand in Saudi Arabia.",
     // Production deployment of Revzion's Vercel project (checked 1 Dec 2026).
     liveUrl: "https://blooms-and-petals-three.vercel.app/",
     serviceLines: ["ecommerce"],
@@ -431,6 +452,7 @@ const ALL_STUDIES: CaseStudy[] = [
     },
     pending: [
       ...NEED_STORY,
+      "Update the sheet: region is Saudi Arabia (owner, 1 Dec 2026), not UAE",
     ],
   },
   {
@@ -468,46 +490,68 @@ const ALL_STUDIES: CaseStudy[] = [
     title: "Basateen Villa",
     category: "Luxury Real Estate & Hospitality",
     region: "Saudi Arabia (Jeddah)",
-    service: "Residential Compound Villa Leasing & Inquiry",
-    // "360° virtual villa tours" from the sheet is omitted: not found on the live site.
-    features: ["Compound amenities guide", "Residential leasing inquiry system"],
-    summary: "A villa leasing and inquiry website for Basateen Villa in Jeddah, Saudi Arabia.",
+    service: "Property Website & Leasing Management Portal",
+    // "360° virtual villa tours" from the sheet is dropped: not found on the live site.
+    features: [
+      "Bilingual property website with leasing enquiries",
+      "Leasing portal: tenants, Ejar contracts, payments and invoices",
+      "Maintenance requests and work orders",
+      "Leads, viewings and broker management",
+    ],
+    summary: "A property website and leasing management portal for Basateen Villa, a residential compound in Jeddah, Saudi Arabia.",
     // Sheet lists albasateenvillage.com, which is a different (WordPress) compound site.
     // basateen-villa.com is the site served by Revzion's Vercel project.
     liveUrl: "https://www.basateen-villa.com/",
-    serviceLines: ["websites"],
+    serviceLines: ["websites", "saas"],
     heroImage: "/screenshots/basateen-villa.jpg",
     gallery: [{ src: "/screenshots/gallery/basateen-villa-mobile-1.jpg", alt: "Basateen Villa website on mobile", device: "mobile" }],
     featured: false,
     published: true,
+    scope: [
+      "Design and build of the bilingual English / Arabic property website",
+      "Leasing management portal: properties, tenants, Ejar contracts, title deeds, payments and VAT invoices",
+      "Maintenance requests and work orders, leads, viewings and broker contracts",
+      "Reports on sales, costs and VAT",
+    ],
+    deliveryChallenges: [
+      "Saudi leasing workflow, including Ejar contracts and VAT invoicing",
+      "Bilingual English / Arabic content and right-to-left layout",
+    ],
+    evidence: {
+      scope: { source: "Revzion project repository (private); description approved by owner", approvedBy: "Arqam Ahmad Siddiqui", date: "2026-12-01" },
+      deliveryChallenges: { source: "Revzion project repository (private); description approved by owner", approvedBy: "Arqam Ahmad Siddiqui", date: "2026-12-01" },
+    },
     pending: [
       ...NEED_STORY,
       "Update the sheet: URL is basateen-villa.com (production domain of Revzion's Vercel project), not albasateenvillage.com",
-      "Sheet lists '360° virtual villa tours' but none found on basateen-villa.com — confirm or correct",
+      "Update the sheet: drop '360° virtual villa tours' (not on the live site)",
     ],
   },
   {
     id: "cashmere-world",
     kind: "client",
-    title: "Cashmere World",
-    category: "Luxury Fashion & Textiles",
-    region: "Nepal / Global",
-    service: "Luxury Pashmina & Apparel E-Commerce",
+    title: "Cashmere",
+    category: "Restaurant & Hospitality",
+    region: "Saudi Arabia (Jeddah)",
+    service: "Kashmiri Restaurant Website",
+    // Facts read from the live site at the owner's request (1 Dec 2026); the sheet's
+    // "pashmina e-commerce, Nepal" description was wrong.
     features: [
-      "Himalayan cashmere catalog",
-      "Authentic craftsmanship story",
-      "International multi-currency checkout",
+      "Bilingual English / Arabic website",
+      "Full menu with signature dishes",
+      "Table reservation form and WhatsApp booking",
+      "Brand story pages",
     ],
-    summary: "A luxury pashmina and apparel e-commerce store for Cashmere World.",
+    summary: "A bilingual restaurant website for Cashmere, a house of Kashmiri hospitality in Jeddah, Saudi Arabia.",
     liveUrl: "https://cashmere-world.vercel.app/",
-    serviceLines: ["ecommerce"],
+    serviceLines: ["websites"],
+    heroImage: "/screenshots/cashmere-world.jpg",
+    gallery: [{ src: "/screenshots/gallery/cashmere-world-mobile-1.jpg", alt: "Cashmere restaurant website on mobile", device: "mobile" }],
     featured: false,
-    // HELD: the live site is "Cashmere — a house of Kashmiri hospitality in Jeddah" (restaurant, menu, reservations),
-    // which contradicts the sheet (pashmina e-commerce, Nepal). Not published until confirmed.
-    published: false,
+    published: true,
     pending: [
-      "Sheet says pashmina e-commerce (Nepal/Global); live site is a Kashmiri hospitality/dining house in Jeddah — confirm which is correct",
       ...NEED_STORY,
+      "Update the sheet: Cashmere is a Kashmiri restaurant in Jeddah (from the live site), not pashmina e-commerce",
     ],
   },
 ]
@@ -546,4 +590,4 @@ export const SERVICE_LINE_LABELS: Record<ServiceLine, string> = {
 export const studiesFor = (line: ServiceLine) => CASE_STUDIES.filter((c) => c.serviceLines.includes(line))
 
 /** Countries clients are based in (published projects). */
-export const CLIENT_COUNTRIES = ["India", "Saudi Arabia", "the UAE", "the United Kingdom"]
+export const CLIENT_COUNTRIES = ["India", "Saudi Arabia", "the United Kingdom"]

@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 
 export const metadata: Metadata = {
     title: "Portfolio — delivered client projects",
-    description: "Live websites, e-commerce stores and a smart-wearable platform built by Revzion for clients in India, Saudi Arabia, the UAE and the UK — plus our own SaaS.",
+    description: "Live websites, e-commerce stores and a smart-wearable platform built by Revzion for clients in India, Saudi Arabia and the UK — plus our own SaaS.",
     alternates: { canonical: "/portfolio" },
     openGraph: {
         type: "website",

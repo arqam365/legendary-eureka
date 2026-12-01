@@ -158,11 +158,11 @@ Most of Week 3 needs owner or client input. Everything that didn't was built, an
 | W3-1 Case study data model, evidence gate and build check | ✅ | New optional fields: `context`, `objectives`, `scope`, `stack`, `deliveryChallenges`, `testimonial`, `evidence`. **The build fails** if any story field has no `evidence` entry (source, approvedBy, YYYY-MM-DD). The gate was tested: a valid record loads, a missing approval fails, a bad date fails |
 | Case study template | ✅ | Order: brief (context, challenge, objectives) → delivered → scope → challenges addressed → technology → outcome → screens → testimonial → **related services** (offer pages) → related work. Empty sections are omitted, never shown as "coming soon". The CTA is "Discuss a similar project" (`/contact?offer=…`) + WhatsApp |
 | Verified stacks, website-level only (owner decision 1 Dec 2026) | ✅ 8 projects | Taken from Revzion's own private repositories (dependency lists, checked 1 Dec 2026; repository names deliberately not recorded here because this repo is public): Evolwe, Primex, RevEngage, Everyday Fitness, Rukn Al Tatriz, Jaisalmer Taxi, Blooms & Petals, Beautane. Not verified for EHP Academy, Beit Al Laymoun, Mazencito, Scottish Home Bargains or Basateen Villa |
-| W3-2 Tier A case study stories | ⏳ blocked on D7 | `docs/CASE-STUDY-INTAKE.md` has the questions for each project, pre-filled with what's already known |
+| W3-2 Tier A case study stories | ⏳ partly | Mazencito and Basateen rewritten from Revzion's repos (owner-approved): scope and delivery challenges. EHP updated from its live site, and EHP and SHB have a handover scope. Business context and outcomes still need the client's input | `docs/CASE-STUDY-INTAKE.md` has the questions for each project, pre-filled with what's already known |
 | W3-3 Testimonial outreach | ⏳ Arqam to send | `docs/TESTIMONIALS.md` has the request message, the approval follow-up and a tracker for 9 clients |
 | W3-4 Testimonials on the site | ⏳ blocked on W3-3 | The case study template already renders an approved `testimonial`. Offer page, Home and Contact placements come once the first quote is approved |
 | W3-5 Logo strip | ⏳ needs logo permissions | Client names stay as text |
-| W3-6 Portfolio conflicts | ⏳ blocked on D8 | Re-checked 1 Dec 2026: beautane.app is still down and beautane.com is up; both Blooms & Petals deployments return 200; Basateen and Cashmere are unchanged |
+| W3-6 Portfolio conflicts | ✅ | Basateen, Beautane and Blooms URLs confirmed from Revzion's hosting. Blooms region is KSA (so no UAE client: the "UAE" client claims are removed sitewide). Cashmere published from its live site (Kashmiri restaurant, Jeddah). The sheet still needs the same corrections |
 | W3-7 About | ✅ partly | Added: delivery approach, core capabilities (3 offers + Also), and products (Cognivia, RevEngage). The story now mentions WhatsApp/CRM and products. **Founder bio (D2) and TechXellent / revzionarabia.com wording (D11) are unchanged** |
 | W3-8 Trust placement | ✅ partly | **Contact:** founder-accurate next steps and "Recent clients" (count, countries, 3 featured case studies linked). **Case studies:** related services + offer CTA. **Home:** featured case studies already cover KSA, UK and global. Testimonial slots wait for W3-3 |
 
@@ -232,7 +232,6 @@ Most of Week 3 needs owner or client input. Everything that didn't was built, an
 | D4 | Approve, adjust or reject the pricing ranges in the Weeks 2–4 spec, section 3 | Pricing |
 | D6 | Care plan tiers, response windows and capacity cap | Care plans |
 | D7 | Intake answers for EHP Academy, Primex, Beit Al Laymoun, Mazencito, Scottish Home Bargains and Evolwe | Case studies |
-| D8 | Portfolio conflicts: Basateen, Beautane, Blooms & Petals, Cashmere, the Cognivia sheet row, Evolwe | Accuracy |
 | D9 | Send the testimonial requests (template in spec section 7) | Social proof |
 | D10 | GTM/GA4 access, or confirmation that GA4 is set up; Cloudflare DNS for Search Console | Analytics |
 | D11 | Wording for TechXellent and the revzionarabia.com cross-link | Footer, About |

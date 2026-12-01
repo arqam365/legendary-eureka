@@ -29,7 +29,7 @@ export const HOME_FAQ: Faq[] = [
     },
     {
         q: "Where is Revzion based?",
-        a: "Jhansi, Uttar Pradesh, India. We work remotely with clients in India, Saudi Arabia, the UAE and the United Kingdom, with overlap windows for live calls.",
+        a: "Jhansi, Uttar Pradesh, India. We work remotely with clients in India, Saudi Arabia and the United Kingdom, with overlap windows for live calls.",
     },
 ]
 
@@ -117,7 +117,7 @@ export const ABOUT_FAQ: Faq[] = [
     },
     {
         q: "Where is Revzion based?",
-        a: "Jhansi, Uttar Pradesh, India. We work remotely with clients in India, Saudi Arabia, the UAE and the United Kingdom.",
+        a: "Jhansi, Uttar Pradesh, India. We work remotely with clients in India, Saudi Arabia and the United Kingdom.",
     },
     {
         q: "Who will I work with?",
