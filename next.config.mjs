@@ -15,6 +15,7 @@ const csp = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+    images: { formats: ["image/avif", "image/webp"] },
     async headers() {
         return [
             {

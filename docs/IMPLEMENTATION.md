@@ -203,18 +203,54 @@ Most of Week 3 needs owner or client input. Everything that didn't was built, an
 
 ---
 
-## 5. Remaining plan
-| Phase | Scope | Unblocked by |
+## 5. Week 4: implemented (branch `arqam365/week-4-seo-analytics-conversion`, not deployed)
+
+| Task | Status | Notes |
 |---|---|---|
-| 2c (later) | Publish prices, care plan hours and response tiers | D4, D6 |
-| 3 (rest) | Tier A stories, testimonials, logos, portfolio conflicts, founder bio | D7, D9, D8, D2 |
-| 4a | OG images per offer page; Saudi cross-link; footer legal entity | D11 |
-| 4b | GA4 configuration in GTM (including `offer_view`), key events, Search Console | D10 |
-| 4c | First 2 articles; Lighthouse budget in CI | Content approval |
+| W4-S1 Titles and descriptions | ✅ | Every page: title ≤ 60 characters, description 50–160, no duplicates (crawl of 31 pages). Home title shortened. Case study titles drop detail until they fit |
+| W4-S2 `Service` + FAQPage schema per offer | ✅ (Week 2) | No `offers` until prices are approved |
+| W4-S3 Internal links | ✅ | Footer gets an **Offers** column, so every page links to all 3 offers (31 inbound pages each). Home → offers (9 links), offers ↔ case studies, case study → related services |
+| W4-S4 Sitemap | ✅ (Week 2) | Offer pages included. `lastModified` skipped: the data has no reliable dates |
+| W4-S5 Images | ✅ | `next/image` everywhere, now serving AVIF first (then WebP). Source JPGs up to 320 KB are resized at request time |
+| W4-S6 OG images per offer | ✅ | `/api/og?page=<offer>` uses the offer headline. The stale default ("Platforms engineered to last.") and Services OG text are updated |
+| W4-S7 Lighthouse budget in CI | ✅ | `.github/workflows/lighthouse.yml` + `lighthouserc.json`: Home, Contact, 1 offer, 1 case study, 3 runs each. **Errors** on accessibility < 100, SEO < 100, best practices < 90, CLS > 0.1. **Warns** on performance < 90 until production numbers are confirmed (local Contact is 87). No public report upload |
+| W4-S8 Blog | ✅ | Kept out of search until it has ≥ 3 articles |
+| W4-C6 Saudi cross-link | ✅ (proposed wording) | Footer: "© REVZION GLOBAL TECHNOLOGIES LLP. Based in Saudi Arabia? Visit revzionarabia.com". **D11: confirm the wording.** No hreflang and no `sameAs` change |
+| §11 events | ✅ in code | Added `offer_scroll_pricing` (pricing ≥ 50% visible, once) and `outbound_live_site` ("Visit [project]"). Full list and GTM/GA4/Search Console steps in `docs/TRACKING.md`. **GA4 still not configured (D10)** |
+| §12 Offer CTAs | ✅ | Top, after proof ("Discuss a project like these"), after pricing ("Get your fixed quote") and bottom, all with `?offer=` |
+| §12 Thank-you panel | ✅ | Says "within one business day" and links 2 case studies, the portfolio and WhatsApp |
+| §12 Confirmation email | ✅ | Names the offer (only if it matches a known service) and lists what happens next. **No visitor-supplied text is echoed**: the greeting no longer includes the typed name, so the form can't be used to send spam through Revzion's mailbox. Tested |
+| §14 Lint (D14) | ✅ | The broken `next lint` script is removed. `tsc` + build + Lighthouse CI are the checks |
+| §10.2 First 2 articles | ✅ drafted | `docs/articles/`: "WhatsApp Business App vs Platform" (facts checked against Meta docs on 1 Dec 2026, no rate figures) and "What a business website needs to generate enquiries". **Not published.** They need review, and the author bio is deferred |
+| Navigation dropdown, mobile sticky bar | ⏭ skipped (P2) | Offers are already one click from every page via the footer, Home and Services. The sticky bar risks covering content and the cookie banner |
+
+### Test results (local production build, 1 Dec 2026)
+| Check | Result |
+|---|---|
+| `tsc` and `next build` | ✅ |
+| Crawl of 31 pages: status, one H1, title ≤ 60, description 50–160, no duplicates, JSON-LD, FAQ parity, alt text, links, console | ✅ 0 issues |
+| New events fire once, no PII | ✅ `offer_view`, `offer_scroll_pricing`, `project_view`, `outbound_live_site` |
+| Footer at 320 px: no overflow | ✅ |
+| OG image per offer | ✅ 200, image/png |
+| Auto-reply email: offer named, next steps, no echo of name or message (assert test) | ✅ |
+| Lighthouse mobile (local) | Home 92 · Contact 87 · Offer A 92 · Evolwe 91. All 100/100/100 on the other categories, CLS 0 |
 
 ---
 
-## 6. Decisions
+## 6. Remaining (all blocked on owner input or access)
+| Item | Needs |
+|---|---|
+| Testimonials on case studies, offers, Home, Contact | D9 (deferred by owner) |
+| Founder bio (About, article author) | D2 (deferred by owner) |
+| Prices, care plan hours and response tiers | D4, D6 |
+| GA4 in GTM, key events, Search Console | D10 (see `docs/TRACKING.md`) |
+| Saudi cross-link wording, TechXellent wording | D11 |
+| Publish the 2 articles; unhide the blog at ≥ 3 | Article review + author bio |
+| Client outcomes / business context for remaining case studies | Client input |
+
+---
+
+## 7. Decisions
 
 ### Answered (1 Dec 2026)
 - **D1:** push approved, as a preview branch. The production deploy still needs approval.
@@ -223,6 +259,8 @@ Most of Week 3 needs owner or client input. Everything that didn't was built, an
 - **D13:** there's no booking link. The Calendly link is removed from the auto-reply emails and replaced with WhatsApp.
 - **D16:** there's no specialist staff. The FAQ now uses founder-only wording, aimed at small businesses.
 - **D17:** "reply within one business day" is confirmed.
+- **D14:** the broken `next lint` script is removed (Week 4). Checks are `tsc`, the build and Lighthouse CI.
+- **D2 / D9:** the founder bio and testimonials are deferred by the owner (1 Dec 2026).
 - **D4 / D6:** there are no prices yet, so no pricing or care plan prices get published. Week 2 offer pages ship without prices ("quoted after discovery").
 
 ### Still open
@@ -236,5 +274,4 @@ Most of Week 3 needs owner or client input. Everything that didn't was built, an
 | D10 | GTM/GA4 access, or confirmation that GA4 is set up; Cloudflare DNS for Search Console | Analytics |
 | D11 | Wording for TechXellent and the revzionarabia.com cross-link | Footer, About |
 | D12 | A CRM integration pilot client | Full Offer B claims |
-| D14 | Lint: add ESLint 9 flat config (one devDependency set) or delete the script | CI hygiene |
 | D15 | Bun: recommend staying on npm (Vercel and the lockfile are already npm) | — |

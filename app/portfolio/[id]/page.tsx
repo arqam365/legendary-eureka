@@ -37,7 +37,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const { id } = await params
     const study = getCaseStudyById(id)
     if (!study) return {}
-    const title = `${study.title} — ${study.service} | Revzion`
+    // Titles stay within 60 characters (spec W4-S1): drop detail until it fits.
+    const title = [
+        `${study.title} — ${study.service} | Revzion`,
+        `${study.title} — ${study.service}`,
+        `${study.title} | Revzion ${study.kind === "product" ? "product" : "case study"}`,
+    ].find((t) => t.length <= 60)!
     const description = `${study.summary} Designed and built by Revzion.`
     return {
         title: { absolute: title },
@@ -149,6 +154,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                                 {study.liveUrl && (
                                     <a
                                         href={study.liveUrl}
+                                        data-project={study.id}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="mt-8 inline-flex items-center text-sm font-medium text-[#2563EB] underline underline-offset-4"

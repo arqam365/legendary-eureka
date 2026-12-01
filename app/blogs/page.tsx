@@ -56,7 +56,8 @@ export async function generateMetadata(): Promise<Metadata> {
         alternates: { canonical: "/blogs" },
         description:
             "Notes from the Revzion team on software, AI and product engineering.",
-        robots: posts.length ? undefined : { index: false, follow: true },
+        // Spec W4-S8: keep the blog out of search until it has at least 3 articles.
+        robots: posts.length >= 3 ? undefined : { index: false, follow: true },
     };
 }
 

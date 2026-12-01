@@ -1,11 +1,13 @@
 import { ImageResponse } from "next/og"
 import { LOCKUP, MARK } from "@/components/brand/Logo"
+import { OFFERS } from "@/lib/services"
 
 export const runtime = "edge"
 
 const PAGES: Record<string, { eyebrow: string; title: string }> = {
-    default: { eyebrow: "Software engineering partner", title: "Platforms engineered to last." },
-    services: { eyebrow: "Services", title: "SaaS, AI, mobile and cloud — delivered end to end." },
+    default: { eyebrow: "Digital systems for business growth", title: "Turn more opportunities into customers." },
+    services: { eyebrow: "Services", title: "Websites, WhatsApp & CRM, and online stores that win customers." },
+    ...Object.fromEntries(OFFERS.map((o) => [o.id, { eyebrow: o.title, title: o.offer.headline }])),
     portfolio: { eyebrow: "Portfolio", title: "Problems solved. Products shipped." },
     about: { eyebrow: "About", title: "Meet the founder behind Revzion." },
     contact: { eyebrow: "Contact", title: "Let's talk about your project." },

@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import HomePage from "@/app/_home/HomePage"
 
-const title = "Revzion | Customer Acquisition and Business Automation Systems"
+const title = "Revzion | Customer Acquisition & Business Automation"
 const description =
     "Revzion builds digital systems to help businesses attract customers, manage enquiries, automate operations, and connect the tools they rely on."
 
