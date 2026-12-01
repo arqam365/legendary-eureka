@@ -121,7 +121,7 @@ export const ABOUT_FAQ: Faq[] = [
     },
     {
         q: "Who will I work with?",
-        a: "You will work directly with Revzion's founder. If a project needs additional specialist support, we will explain who is involved and what they will do before work begins.",
+        a: "You work directly with Revzion's founder, from the first conversation to delivery and support. Revzion is built for small and growing businesses that want one accountable point of contact.",
     },
 ]
 

@@ -34,7 +34,7 @@
 
 | Requirement | Done | Notes |
 |---|---|---|
-| Hero: eyebrow, H1, supporting copy, primary "Discuss your growth goals" → `/contact`, secondary "Chat on WhatsApp" | ✅ | **"CRM" was removed from the supporting copy** until the capability is confirmed (D3). The project count moved to a factual line under the CTAs |
+| Hero: eyebrow, H1, supporting copy, primary "Discuss your growth goals" → `/contact`, secondary "Chat on WhatsApp" | ✅ | The full spec copy is used, including CRM (confirmed deliverable). The project count is a factual line under the CTAs |
 | Intro after hero: "Make the path from enquiry to customer work better." | ✅ | New section |
 | Capability summary heading: "Systems built around how your business works." | ✅ | Existing service cards reused |
 | Project proof intro: "Real projects. Practical digital work." | ✅ | No metrics added |
@@ -42,7 +42,7 @@
 | Closing CTA: "Have a growth or operations challenge to solve?" + WhatsApp | ✅ | |
 | WhatsApp on all pages through shared components | ✅ | Footer (all pages), mobile menu, Home hero and CTA, About CTA, Contact hero, contact details and success panel. **No prefilled message** (not approved). No floating widget |
 | About: H1 "Meet the founder behind Revzion", founder-led intro, photo, WhatsApp CTA | ✅ | |
-| About FAQ: "Who will I work with?" replaces team size | ✅ | Uses the spec's specialist-support wording. **Confirm it's accurate** (D16) |
+| About FAQ: "Who will I work with?" replaces team size | ✅ | Founder-only wording: there's no specialist team (D16 answered) |
 | Remove "small senior team" claims | ✅ | Removed from the About hero, FAQ, About metadata and the Careers "Small, senior team" item |
 | Contact: consultation CTA + WhatsApp, "What would you like to improve?" prompt, persistent success panel | ✅ | The success panel is focused and announced (`role="status"`) and links to Portfolio and WhatsApp. It no longer auto-resets after 2.5 seconds |
 | Metadata for Home, About and Contact (title, description, OG, Twitter) | ✅ | Exact spec drafts; titles use `absolute` so the brand isn't duplicated |
@@ -108,7 +108,18 @@ Screenshots are in `.context/audit/` (`w1_*`).
 
 ---
 
-## 4. Decisions and inputs needed from Arqam
+## 4. Decisions
+
+### Answered (1 Dec 2026)
+- **D1:** push approved, as a preview branch. The production deploy still needs approval.
+- **D3:** CRM is delivered, so it's restored in the hero.
+- **D5:** RevEngage is ready to use, so Offer B can be built on it in Week 2.
+- **D13:** there's no booking link. The Calendly link is removed from the auto-reply emails and replaced with WhatsApp.
+- **D16:** there's no specialist staff. The FAQ now uses founder-only wording, aimed at small businesses.
+- **D17:** "reply within one business day" is confirmed.
+- **D4 / D6:** there are no prices yet, so no pricing or care plan prices get published. Week 2 offer pages ship without prices ("quoted after discovery").
+
+### Still open
 | # | Decision or input | Blocks |
 |---|---|---|
 | D1 | Approve the Week 1 copy and push a **preview** of this branch (no production deploy) | Week 1 release |

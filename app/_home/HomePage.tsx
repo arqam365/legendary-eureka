@@ -51,7 +51,7 @@ export default function HomePage() {
                         <div aria-hidden className="mt-7 h-[2px] w-12 bg-[#C9A227]" />
                         <p className="mt-7 max-w-xl text-lg sm:text-xl leading-relaxed text-[#1F2937]">
                             Revzion helps growing businesses attract and manage enquiries, improve customer journeys and
-                            automate repetitive work — with websites, WhatsApp workflows, integrations, analytics and
+                            automate repetitive work — with websites, CRM, WhatsApp workflows, integrations, analytics and
                             custom software.
                         </p>
                         <div className="mt-10 flex flex-col sm:flex-row gap-3">

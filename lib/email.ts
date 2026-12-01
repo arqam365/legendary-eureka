@@ -133,7 +133,6 @@ export function renderAdminHtml(p: ContactPayload) {
         `Re: Your inquiry to Revzion`
     )}`)}
     ${p.phone ? btn("Call", `tel:${encodeURIComponent(p.phone)}`) : ""}
-    ${btn("Schedule", "https://calendly.com/arqam365/30min")}
   `;
 
     const messageBlock = p.message
@@ -206,7 +205,7 @@ export function renderSenderHtml(p: ContactPayload) {
         Thanks for contacting <strong>Revzion</strong>. We’ve received your request and will reply within one business day.
       </p>
       <div style="margin-top:18px">
-        <a href="https://calendly.com/arqam365/30min" style="
+        <a href="https://wa.me/916387161020" style="
           display:inline-block;
           padding:11px 16px;
           background:#0b1220;
@@ -215,7 +214,7 @@ export function renderSenderHtml(p: ContactPayload) {
           border-radius:10px;
           font-size:14px;
           font-weight:600;
-        ">Schedule a 30-min intro call →</a>
+        ">Chat with us on WhatsApp →</a>
       </div>
       <p style="color:#64748b;font-size:12px;margin-top:18px">
         If you didn’t submit this request, you can safely ignore this email.
@@ -244,7 +243,7 @@ export function renderSenderText(p: ContactPayload) {
 
 Thanks for contacting Revzion. We've received your request and will reply within one business day.
 
-Schedule a 30-min intro call: https://calendly.com/arqam365/30min
+Prefer WhatsApp? Message us at +91 63871 61020: https://wa.me/916387161020
 
 If you didn't submit this request, you can ignore this email.
 `
