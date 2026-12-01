@@ -16,7 +16,7 @@ import { FOUNDER } from "@/lib/site"
 
 
 const APPROACH = [
-    { title: "Engineering-led from day one", desc: "Every engagement runs under senior engineering oversight, so architecture is decided up front, not reviewed after the fact." },
+    { title: "Engineering-led from day one", desc: "Every engagement is led by the founder, so architecture is decided up front, not reviewed after the fact." },
     { title: "Built for years, not quarters", desc: "Security, scalability and extensibility are designed in from the start rather than bolted on later." },
     { title: "AI where it earns its place", desc: "We add intelligence at the system level when it measurably improves a workflow — not as a feature checkbox." },
     { title: "Security in the delivery process", desc: "Access control, audit logging and dependency hygiene are part of every sprint, not a final-week audit." },

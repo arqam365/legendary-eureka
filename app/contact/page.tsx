@@ -8,6 +8,10 @@ import { track } from "@/lib/analytics"
 import { WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/lib/site"
 import { WhatsAppLink } from "@/components/WhatsAppLink"
 import { CAPABILITIES, OFFERS, SERVICES, getOffer } from "@/lib/services"
+import { CASE_STUDIES, CLIENT_COUNTRIES, CLIENT_PROJECTS } from "@/lib/case-studies"
+import Link from "next/link"
+
+const FEATURED = CASE_STUDIES.filter((c) => c.featured && c.kind === "client")
 import axios from "axios"
 import { motion, Variants } from "framer-motion"
 import { Button } from "@/components/ui/button"
@@ -556,22 +560,22 @@ export default function ContactPage() {
                     {
                       step: "1",
                       title: "We review your submission",
-                      desc: "A senior member of the team reads every message and replies within one business day.",
+                      desc: "Revzion's founder reads every message and replies within one business day.",
                     },
                     {
                       step: "2",
-                      title: "Discovery call (30 min)",
-                      desc: "We align on goals, scope, constraints, and ideal timeline.",
+                      title: "Short discovery call",
+                      desc: "We talk through your goals, scope, constraints and timeline.",
                     },
                     {
                       step: "3",
-                      title: "Proposal",
-                      desc: "You receive a clear scope, team structure, milestone plan, and pricing.",
+                      title: "Written scope and fixed quote",
+                      desc: "You receive a clear scope, milestones, timeline and a fixed quote before any work starts.",
                     },
                     {
                       step: "4",
                       title: "Kick off",
-                      desc: "Once aligned, we start with a structured discovery sprint — no wasted time.",
+                      desc: "Once you approve, work starts with previews you can review along the way.",
                     },
                   ].map((item) => (
                     <div key={item.step} className="flex items-start gap-4">
@@ -590,16 +594,22 @@ export default function ContactPage() {
               {/* Divider */}
               <div className="border-t border-gray-100" />
 
-              {/* Global presence */}
+              {/* Proof near the decision */}
               <div className="flex items-start gap-3">
                 <div className="mt-0.5 p-2 rounded-lg bg-gray-50 text-gray-500 flex-shrink-0">
-                  <Globe className="h-4 w-4" />
+                  <Globe className="h-4 w-4" aria-hidden />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-gray-900 mb-1">Global reach</p>
-                  <p className="text-xs text-gray-500 leading-relaxed">
-                    Remote-first across India, Middle East, and APAC. We cover overlapping
-                    time zones and have regional partners for local delivery when needed.
+                  <p className="text-sm font-semibold text-gray-900 mb-1">Recent clients</p>
+                  <p className="text-xs text-gray-600 leading-relaxed">
+                    {CLIENT_PROJECTS.length} client projects live in {CLIENT_COUNTRIES.join(", ").replace(/, ([^,]*)$/, " and $1")}, including{" "}
+                    {FEATURED.map((c, n) => (
+                      <span key={c.id}>
+                        {n > 0 && (n === FEATURED.length - 1 ? " and " : ", ")}
+                        <Link href={`/portfolio/${c.id}`} className="text-primary underline underline-offset-2">{c.title}</Link>
+                      </span>
+                    ))}
+                    .
                   </p>
                 </div>
               </div>

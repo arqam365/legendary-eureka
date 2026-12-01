@@ -7,6 +7,8 @@ import { FaqSection } from "@/components/FaqSection"
 import { ABOUT_FAQ } from "@/lib/faqs"
 import { FOUNDER } from "@/lib/site"
 import { WhatsAppLink } from "@/components/WhatsAppLink"
+import { CAPABILITIES, OFFERS, serviceHref } from "@/lib/services"
+import { PRODUCTS } from "@/lib/case-studies"
 
 type Member = { name: string; role: string; bio: string; links?: { label: string; href: string }[] }
 
@@ -28,6 +30,14 @@ const TIMELINE = [
     { year: "2020", event: "First AI pilot shipped" },
     { year: "2021", event: "Kotlin Multiplatform and cross-platform work" },
     { year: "2024", event: "Operating as Revzion" },
+]
+
+// Same steps as the offer pages and /process — keep them in sync.
+const DELIVERY = [
+    { title: "Founder-led discovery", desc: "A conversation with the founder about your customers, goals and constraints." },
+    { title: "Written scope and fixed quote", desc: "You know what will be built, by when and for how much before work starts." },
+    { title: "Build with previews", desc: "Work is shared in short iterations, so you can review and adjust early." },
+    { title: "Launch checks and care", desc: "Speed, accessibility, forms and tracking are checked before go-live, with an optional care plan after." },
 ]
 
 const VALUES = [
@@ -55,7 +65,7 @@ export default function AboutPage() {
                     </p>
                     <div className="mt-8 flex flex-col sm:flex-row gap-3">
                         <Button asChild size="lg" className="h-12 rounded-full bg-[#0B1220] px-7 text-white hover:bg-[#1F2937]">
-                            <Link href="/contact">Start a conversation</Link>
+                            <Link href="/contact">Discuss your growth goals</Link>
                         </Button>
                         <Button asChild size="lg" variant="outline" className="h-12 rounded-full border-[#D5DCE8] px-7">
                             <Link href="/portfolio">See our work</Link>
@@ -76,8 +86,8 @@ export default function AboutPage() {
                             </p>
                             <p>
                                 What started as hands-on consulting has grown into end-to-end delivery of websites,
-                                e-commerce stores, mobile and AI products — for clients in India, Saudi Arabia, the UAE and
-                                the United Kingdom. See them all in our <Link href="/portfolio" className="text-[#2563EB] underline underline-offset-2">portfolio</Link>.
+                                WhatsApp and CRM systems, e-commerce stores, and custom software — for clients in India,
+                                Saudi Arabia, the UAE and the United Kingdom — alongside our own products. See them all in our <Link href="/portfolio" className="text-[#2563EB] underline underline-offset-2">portfolio</Link>.
                             </p>
                         </div>
                         <blockquote className="mt-8 border-l-2 border-[#C9A227] pl-5">
@@ -100,7 +110,64 @@ export default function AboutPage() {
                 </div>
             </section>
 
-            <section className="py-20 bg-[#F7F9FB]">
+            <section aria-labelledby="delivery-heading" className="py-20 border-t border-[#E4E9F1]">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <p className="eyebrow mb-3">Delivery approach</p>
+                    <h2 id="delivery-heading" className="text-3xl sm:text-4xl text-[#0B1220] mb-12">How a project runs</h2>
+                    <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                        {DELIVERY.map((d, i) => (
+                            <li key={d.title} className="border-t-2 border-[#0B1220] pt-5">
+                                <span className="text-xs font-mono text-[#64748B]">{String(i + 1).padStart(2, "0")}</span>
+                                <h3 className="mt-2 text-lg text-[#0B1220]">{d.title}</h3>
+                                <p className="mt-2 text-[#64748B]">{d.desc}</p>
+                            </li>
+                        ))}
+                    </ol>
+                    <p className="mt-10 text-[#1F2937]">
+                        More detail in <Link href="/process" className="text-[#2563EB] underline underline-offset-2">our process</Link>.
+                    </p>
+                </div>
+            </section>
+
+            <section aria-labelledby="capabilities-heading" className="py-20 bg-[#F7F9FB]">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
+                    <div className="lg:col-span-7">
+                        <p className="eyebrow mb-3">What we do</p>
+                        <h2 id="capabilities-heading" className="text-3xl sm:text-4xl text-[#0B1220] mb-8">Core capabilities</h2>
+                        <ul className="space-y-4">
+                            {OFFERS.map((o) => (
+                                <li key={o.id} className="rounded-xl border border-[#E4E9F1] bg-white p-6">
+                                    <h3 className="text-lg text-[#0B1220]">
+                                        <Link href={serviceHref(o)} className="hover:underline underline-offset-4">{o.title}</Link>
+                                    </h3>
+                                    <p className="mt-1 text-[#1F2937]">{o.summary}</p>
+                                </li>
+                            ))}
+                        </ul>
+                        <p className="mt-6 text-[#1F2937]">
+                            <span className="font-semibold text-[#0B1220]">Also: </span>
+                            {CAPABILITIES.map((c) => c.title).join(" · ")}.{" "}
+                            <Link href="/services" className="text-[#2563EB] underline underline-offset-2">All services</Link>
+                        </p>
+                    </div>
+                    <div className="lg:col-span-5">
+                        <p className="eyebrow mb-3">Our products</p>
+                        <h2 className="text-3xl sm:text-4xl text-[#0B1220] mb-8">Software we run ourselves</h2>
+                        <ul className="space-y-4">
+                            {PRODUCTS.map((p) => (
+                                <li key={p.id} className="rounded-xl border border-[#E4E9F1] bg-white p-6">
+                                    <h3 className="text-lg text-[#0B1220]">
+                                        <Link href={`/portfolio/${p.id}`} className="hover:underline underline-offset-4">{p.title}</Link>
+                                    </h3>
+                                    <p className="mt-1 text-[#1F2937]">{p.summary}</p>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section className="py-20">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                     <div>
                         <p className="eyebrow mb-3">Partnerships</p>
@@ -129,7 +196,7 @@ export default function AboutPage() {
                 </div>
             </section>
 
-            <section className="py-20">
+            <section className="py-20 border-t border-[#E4E9F1]">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <p className="eyebrow mb-3">Values</p>
                     <h2 className="text-3xl sm:text-4xl text-[#0B1220] mb-12">How we think and work</h2>

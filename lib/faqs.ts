@@ -83,7 +83,7 @@ export const PROCESS_FAQ: Faq[] = [
     },
     {
         q: "What happens after launch?",
-        a: "We move into Operate & Scale: monitoring, maintenance, experiments and roadmap work, usually on a monthly retainer.",
+        a: "We move into Operate & Scale: monitoring, maintenance and improvements through one of our care plans (Essential, Growth or Dedicated Technical Partnership).",
     },
 ]
 

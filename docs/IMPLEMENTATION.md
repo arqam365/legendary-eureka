@@ -149,19 +149,72 @@ Screenshots are in `.context/audit/` (`w2_*`).
 
 ---
 
-## 4. Weeks 3–4: remaining plan
+## 4. Week 3: implemented (branch `arqam365/week-3-proof-and-trust`, not deployed)
+
+Most of Week 3 needs owner or client input. Everything that didn't was built, and the rest is prepared as fill-in packs.
+
+| Task | Status | Notes |
+|---|---|---|
+| W3-1 Case study data model, evidence gate and build check | ✅ | New optional fields: `context`, `objectives`, `scope`, `stack`, `deliveryChallenges`, `testimonial`, `evidence`. **The build fails** if any story field has no `evidence` entry (source, approvedBy, YYYY-MM-DD). The gate was tested: a valid record loads, a missing approval fails, a bad date fails |
+| Case study template | ✅ | Order: brief (context, challenge, objectives) → delivered → scope → challenges addressed → technology → outcome → screens → testimonial → **related services** (offer pages) → related work. Empty sections are omitted, never shown as "coming soon". The CTA is "Discuss a similar project" (`/contact?offer=…`) + WhatsApp |
+| Verified stacks (no owner input needed) | ✅ 8 projects | Taken from Revzion's own private repositories (dependency lists, checked 1 Dec 2026; repository names deliberately not recorded here because this repo is public): Evolwe, Primex, RevEngage, Everyday Fitness, Rukn Al Tatriz, Jaisalmer Taxi, Blooms & Petals, Beautane. Not verified for EHP Academy, Beit Al Laymoun, Mazencito, Scottish Home Bargains or Basateen Villa |
+| W3-2 Tier A case study stories | ⏳ blocked on D7 | `docs/CASE-STUDY-INTAKE.md` has the questions for each project, pre-filled with what's already known |
+| W3-3 Testimonial outreach | ⏳ Arqam to send | `docs/TESTIMONIALS.md` has the request message, the approval follow-up and a tracker for 9 clients |
+| W3-4 Testimonials on the site | ⏳ blocked on W3-3 | The case study template already renders an approved `testimonial`. Offer page, Home and Contact placements come once the first quote is approved |
+| W3-5 Logo strip | ⏳ needs logo permissions | Client names stay as text |
+| W3-6 Portfolio conflicts | ⏳ blocked on D8 | Re-checked 1 Dec 2026: beautane.app is still down and beautane.com is up; both Blooms & Petals deployments return 200; Basateen and Cashmere are unchanged |
+| W3-7 About | ✅ partly | Added: delivery approach, core capabilities (3 offers + Also), and products (Cognivia, RevEngage). The story now mentions WhatsApp/CRM and products. **Founder bio (D2) and TechXellent / revzionarabia.com wording (D11) are unchanged** |
+| W3-8 Trust placement | ✅ partly | **Contact:** founder-accurate next steps and "Recent clients" (count, countries, 3 featured case studies linked). **Case studies:** related services + offer CTA. **Home:** featured case studies already cover KSA, UK and global. Testimonial slots wait for W3-3 |
+
+**Accuracy fixes (spec §8: no team or capacity claims):**
+- Contact said "a senior member of the team", "team structure" and "APAC / regional partners". It now says the founder, and lists real clients.
+- Home "senior engineering oversight" now reads "led by the founder".
+- `/process` and its HowTo schema no longer promise "SLOs/SLA". They now point to a care plan.
+- Process FAQ: "monthly retainer" now reads "care plans".
+- Careers link "Meet the team" now reads "Meet the founder", and the About OG title changed to match.
+- Org description, meta description and footer tagline now include WhatsApp and CRM systems.
+- **Bug (from Week 2):** RevEngage's `SoftwareApplication` schema said `EducationalApplication`. It's now `BusinessApplication`, set per product via `appCategory`.
+
+**Files:**
+- `lib/case-studies.ts`
+- `app/portfolio/[id]/page.tsx`
+- `app/about/page.tsx`
+- `app/contact/page.tsx`
+- `app/_home/HomePage.tsx`
+- `app/process/page.tsx`
+- `app/process/layout.tsx`
+- `lib/faqs.ts`
+- `app/careers/page.tsx`
+- `app/api/og/route.tsx`
+- `lib/site.ts`
+- `components/footer.tsx`
+- `docs/CASE-STUDY-INTAKE.md` (new)
+- `docs/TESTIMONIALS.md` (new)
+
+### Test results (local production build, 1 Dec 2026)
+| Check | Result |
+|---|---|
+| `tsc` and `next build` | ✅ |
+| Evidence gate: valid / missing approval / bad date | ✅ loads / fails / fails |
+| Crawl of 30 pages | ✅ 0 new issues (the About TechXellent mention is pre-existing, D11) |
+| No horizontal overflow at 375 / 1280 px on case studies, About and Contact | ✅ |
+| Week 2 offer flow regression: prefill, events, no PII | ✅ |
+| Lighthouse mobile (local) | About 92/100/100/100 · Evolwe 91/100/100/100 · EHP 91/100/100/100 · Contact 87/100/100/100 |
+
+---
+
+## 5. Remaining plan
 | Phase | Scope | Unblocked by |
 |---|---|---|
 | 2c (later) | Publish prices, care plan hours and response tiers | D4, D6 |
-| 3a | Evidence-gated case study fields + a build check; Tier A case studies | D7 |
-| 3b | Testimonials and logos (approved only); About founder bio; portfolio conflicts | D2, D8, D9 |
-| 4a | OG images per offer page; Saudi cross-link | D11 |
+| 3 (rest) | Tier A stories, testimonials, logos, portfolio conflicts, founder bio | D7, D9, D8, D2 |
+| 4a | OG images per offer page; Saudi cross-link; footer legal entity | D11 |
 | 4b | GA4 configuration in GTM (including `offer_view`), key events, Search Console | D10 |
 | 4c | First 2 articles; Lighthouse budget in CI | Content approval |
 
 ---
 
-## 5. Decisions
+## 6. Decisions
 
 ### Answered (1 Dec 2026)
 - **D1:** push approved, as a preview branch. The production deploy still needs approval.

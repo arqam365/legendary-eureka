@@ -29,7 +29,7 @@ export default function CareersPage() {
                             </a>
                         </Button>
                         <Button size="lg" variant="outline" asChild className="border-[#D5DCE8]">
-                            <Link href="/about">Meet the team</Link>
+                            <Link href="/about">Meet the founder</Link>
                         </Button>
                     </div>
                 </div>

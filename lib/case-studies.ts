@@ -7,8 +7,13 @@
  * Rules:
  * - name, category, region, service and features are copied from the sheet.
  * - Never add client outcomes, metrics, durations, stacks or testimonials that the
- *   sheet (or the client) hasn't confirmed. Leave `challenge` / `outcome` undefined
- *   and list what's missing in `pending` — the page simply omits those sections.
+ *   sheet (or the client) hasn't confirmed. Leave the story fields undefined and list
+ *   what's missing in `pending` — the page simply omits those sections.
+ * - Evidence gate: every story field (context, challenge, objectives, scope, stack,
+ *   deliveryChallenges, outcome, testimonial) needs a matching `evidence` entry with a
+ *   source and approval date, or the build fails (see the check at the bottom).
+ *   Stacks may come from Revzion's private project repository (never name it here — this repo is public); everything else needs the owner's or
+ *   client's written approval. Testimonials need the client's approval of the exact text.
  * - Rynox has stopped and must not be added back.
  * - Projects whose sheet data conflicts with the live site stay `published: false`
  *   until confirmed (see `pending`).
@@ -23,6 +28,24 @@ export interface GalleryImage {
 
 /** Revzion service line a project is evidence for (drives "Related work" on Services). */
 export type ServiceLine = "websites" | "ecommerce" | "mobile" | "ai" | "saas" | "whatsapp"
+
+/** Where a fact came from and who approved it. `date` is ISO (YYYY-MM-DD). */
+export interface Approval {
+  source: string
+  approvedBy: string
+  date: string
+}
+
+export interface Testimonial {
+  quote: string
+  name: string
+  role: string
+  company: string
+  country: string
+}
+
+const GATED = ["context", "challenge", "objectives", "scope", "stack", "deliveryChallenges", "outcome", "testimonial"] as const
+type Gated = (typeof GATED)[number]
 
 export interface CaseStudy {
   id: string
@@ -43,14 +66,29 @@ export interface CaseStudy {
   /** Live URL (sheet, unless flagged in `pending`) */
   liveUrl?: string
   serviceLines: ServiceLine[]
+  /** schema.org applicationCategory, products only */
+  appCategory?: string
   heroImage?: string
   gallery?: GalleryImage[]
   featured: boolean
   published: boolean
+  /** Business context, 1–2 sentences (owner-approved) */
+  context?: string
   /** Client's problem — only when confirmed by the client/owner */
   challenge?: string
-  /** Verified outcome — only when confirmed by the client/owner */
+  /** Project objectives, 2–4 bullets */
+  objectives?: string[]
+  /** What Revzion did (versus the client or other vendors) */
+  scope?: string[]
+  /** Verified technology, in plain language (repository or client) */
+  stack?: string[]
+  /** Delivery challenges addressed (e.g. bilingual RTL, integrations) */
+  deliveryChallenges?: string[]
+  /** Verified outcome — needs a source, a measurement period and permission */
   outcome?: string
+  testimonial?: Testimonial
+  /** Required for every story field that is set */
+  evidence?: Partial<Record<Gated, Approval>>
   /** Facts still needed / conflicts to resolve before this case study is complete */
   pending: string[]
 }
@@ -84,6 +122,16 @@ const ALL_STUDIES: CaseStudy[] = [
     ],
     featured: true,
     published: true,
+    stack: [
+      "Next.js website with Razorpay payments and 3D product views (Three.js)",
+      "Node.js (Express) APIs with PostgreSQL and MongoDB",
+      "Firebase push notifications and OpenAI-powered features",
+      "PubNub real-time messaging",
+      "File storage on Amazon S3",
+    ],
+    evidence: {
+      stack: { source: "Revzion project repository (private)", approvedBy: "Repository check by Revzion", date: "2026-12-01" },
+    },
     pending: [
       ...NEED_STORY,
       "Sheet region is 'Global' but the live site prices in ₹ (India) — confirm target region",
@@ -152,6 +200,13 @@ const ALL_STUDIES: CaseStudy[] = [
     gallery: [{ src: "/screenshots/gallery/primex-mobile-1.jpg", alt: "Primex website on mobile (Arabic)", device: "mobile" }],
     featured: false,
     published: true,
+    stack: [
+      "Next.js and React",
+      "Tailwind CSS",
+    ],
+    evidence: {
+      stack: { source: "Revzion project repository (private)", approvedBy: "Repository check by Revzion", date: "2026-12-01" },
+    },
     pending: [...NEED_STORY],
   },
   {
@@ -170,11 +225,22 @@ const ALL_STUDIES: CaseStudy[] = [
     ],
     summary: "RevEngage is Revzion's shared WhatsApp inbox for gyms and studios, so every member enquiry gets an owner.",
     liveUrl: "https://www.revengage.in/",
+    appCategory: "BusinessApplication",
     serviceLines: ["whatsapp", "saas"],
     heroImage: "/screenshots/revengage.jpg",
     gallery: [{ src: "/screenshots/gallery/revengage-mobile-1.jpg", alt: "RevEngage website on mobile", device: "mobile" }],
     featured: false,
     published: true,
+    stack: [
+      "Next.js and React",
+      "PostgreSQL (Drizzle ORM)",
+      "Upstash Redis",
+      "Resend email",
+      "Meta WhatsApp Business Platform",
+    ],
+    evidence: {
+      stack: { source: "Revzion project repository (private)", approvedBy: "Repository check by Revzion", date: "2026-12-01" },
+    },
     pending: ["Customer results that can be named (with permission)"],
   },
   {
@@ -196,6 +262,7 @@ const ALL_STUDIES: CaseStudy[] = [
     ],
     summary: "Cognivia is Revzion's own institution management platform for schools, colleges and coaching institutes in India.",
     liveUrl: "https://cognivia-visit.vercel.app/",
+    appCategory: "EducationalApplication",
     serviceLines: ["saas", "ai"],
     heroImage: "/screenshots/cognivia.jpg",
     gallery: [{ src: "/screenshots/gallery/cognivia-mobile-1.jpg", alt: "Cognivia product site on mobile", device: "mobile" }],
@@ -264,6 +331,15 @@ const ALL_STUDIES: CaseStudy[] = [
     ],
     featured: false,
     published: true,
+    stack: [
+      "Next.js and React",
+      "Validated forms (React Hook Form and Zod)",
+      "Tailwind CSS",
+      "Vercel Analytics",
+    ],
+    evidence: {
+      stack: { source: "Revzion project repository (private)", approvedBy: "Repository check by Revzion", date: "2026-12-01" },
+    },
     pending: [...NEED_STORY],
   },
   {
@@ -281,6 +357,16 @@ const ALL_STUDIES: CaseStudy[] = [
     gallery: [{ src: "/screenshots/gallery/rukn-al-tatriz-mobile-1.jpg", alt: "Rukn Al Tatriz website on mobile", device: "mobile" }],
     featured: false,
     published: true,
+    stack: [
+      "Next.js and React",
+      "Stripe payments",
+      "Neon Postgres (Drizzle ORM)",
+      "Tailwind CSS",
+      "Vercel Analytics",
+    ],
+    evidence: {
+      stack: { source: "Revzion project repository (private)", approvedBy: "Repository check by Revzion", date: "2026-12-01" },
+    },
     pending: [...NEED_STORY],
   },
   {
@@ -298,6 +384,14 @@ const ALL_STUDIES: CaseStudy[] = [
     gallery: [{ src: "/screenshots/gallery/jaisalmer-taxi-mobile-1.jpg", alt: "Jaisalmer Taxi website on mobile", device: "mobile" }],
     featured: false,
     published: true,
+    stack: [
+      "Next.js and React",
+      "Neon Postgres",
+      "Tailwind CSS",
+    ],
+    evidence: {
+      stack: { source: "Revzion project repository (private)", approvedBy: "Repository check by Revzion", date: "2026-12-01" },
+    },
     pending: [...NEED_STORY],
   },
   {
@@ -315,6 +409,15 @@ const ALL_STUDIES: CaseStudy[] = [
     gallery: [{ src: "/screenshots/gallery/blooms-and-petals-mobile-1.jpg", alt: "Blooms & Petals website on mobile", device: "mobile" }],
     featured: false,
     published: true,
+    stack: [
+      "Next.js and React",
+      "3D visuals (Three.js)",
+      "Tailwind CSS",
+      "Vercel Analytics",
+    ],
+    evidence: {
+      stack: { source: "Revzion project repository (private)", approvedBy: "Repository check by Revzion", date: "2026-12-01" },
+    },
     pending: [
       ...NEED_STORY,
       "A newer deployment exists at blooms-and-petals-three.vercel.app — confirm which URL is the client's live site",
@@ -336,6 +439,16 @@ const ALL_STUDIES: CaseStudy[] = [
     gallery: [{ src: "/screenshots/gallery/beautane-mobile-1.jpg", alt: "Beautane store on mobile", device: "mobile" }],
     featured: false,
     published: true,
+    stack: [
+      "Next.js and React",
+      "Neon Postgres (Drizzle ORM)",
+      "Customer accounts (Better Auth)",
+      "Transactional email (Resend)",
+      "Amazon S3 storage",
+    ],
+    evidence: {
+      stack: { source: "Revzion project repository (private)", approvedBy: "Repository check by Revzion", date: "2026-12-01" },
+    },
     pending: [
       ...NEED_STORY,
       "Sheet URL beautane.app does not resolve; site links to beautane.com (live) — correct the sheet or confirm",
@@ -390,6 +503,16 @@ const ALL_STUDIES: CaseStudy[] = [
     ],
   },
 ]
+
+// Evidence gate: runs at import, so `next build` fails if a story field lacks an approval.
+for (const c of ALL_STUDIES) {
+  for (const k of GATED) {
+    const a = c.evidence?.[k]
+    if (c[k] !== undefined && !(a?.source && a.approvedBy && /^\d{4}-\d{2}-\d{2}$/.test(a.date))) {
+      throw new Error(`Case study "${c.id}": "${k}" has no evidence approval (source, approvedBy, YYYY-MM-DD date).`)
+    }
+  }
+}
 
 export const CASE_STUDIES: CaseStudy[] = ALL_STUDIES.filter((c) => c.published)
 /** Delivered client projects only (excludes Revzion's own products). */
