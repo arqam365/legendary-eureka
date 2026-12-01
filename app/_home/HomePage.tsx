@@ -7,7 +7,7 @@ import { Footer } from "@/components/footer"
 import BuildarcSection from "@/components/BuildarcSection"
 import { BrowserFrame, PhoneFrame } from "@/components/brand/DeviceFrame"
 import { CASE_STUDIES, CLIENT_PROJECTS } from "@/lib/case-studies"
-import { SERVICES, proofFor } from "@/lib/services"
+import { CAPABILITIES, OFFERS, proofFor, serviceHref } from "@/lib/services"
 import { HOME_FAQ, faqJsonLd } from "@/lib/faqs"
 import { FaqSection } from "@/components/FaqSection"
 import { WhatsAppLink } from "@/components/WhatsAppLink"
@@ -124,20 +124,21 @@ export default function HomePage() {
                         </Link>
                     </div>
                     <ul className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                        {SERVICES.map((c, i) => {
+                        {OFFERS.map((c, i) => {
                             const dark = i === 0
-                            const wide = i === 0 || i === 3 || i === 5
                             const proof = proofFor(c)
                             return (
                                 <li
                                     key={c.id}
-                                    className={`rounded-2xl p-8 min-h-[200px] flex flex-col justify-between ${wide ? "md:col-span-2" : ""} ${
+                                    className={`relative rounded-2xl p-8 min-h-[200px] flex flex-col justify-between ${
                                         dark ? "bg-[#0B1220] text-white" : "bg-white border border-[#D5DCE8]"
                                     }`}
                                 >
                                     <span className={`text-xs font-mono ${dark ? "text-[#A5B1C9]" : "text-[#64748B]"}`}>{String(i + 1).padStart(2, "0")}</span>
                                     <div>
-                                        <h3 className={`text-xl mb-2 ${dark ? "text-white" : "text-[#0B1220]"}`}>{c.title}</h3>
+                                        <h3 className={`text-xl mb-2 ${dark ? "text-white" : "text-[#0B1220]"}`}>
+                                            <Link href={serviceHref(c)} className="hover:underline underline-offset-4">{c.title}</Link>
+                                        </h3>
                                         <p className={`max-w-lg ${dark ? "text-[#C2CBDC]" : "text-[#64748B]"}`}>{c.summary}</p>
                                         {proof.length > 0 && (
                                             <p className={`mt-4 text-sm ${dark ? "text-[#C2CBDC]" : "text-[#1F2937]"}`}>
@@ -150,11 +151,23 @@ export default function HomePage() {
                                                 ))}
                                             </p>
                                         )}
+                                        <Link href={serviceHref(c)} className={`mt-5 inline-flex items-center text-sm font-medium ${dark ? "text-white" : "text-[#2563EB]"}`}>
+                                            See what&apos;s included<span className="sr-only">: {c.title}</span> <ArrowRight className="ml-1 h-4 w-4" aria-hidden />
+                                        </Link>
                                     </div>
                                 </li>
                             )
                         })}
                     </ul>
+                    <p className="mt-6 text-[#1F2937]">
+                        <span className="font-semibold text-[#0B1220]">Also: </span>
+                        {CAPABILITIES.map((c, n) => (
+                            <span key={c.id}>
+                                {n > 0 && " · "}
+                                <Link href={serviceHref(c)} className="underline underline-offset-2 hover:text-[#0B1220]">{c.title}</Link>
+                            </span>
+                        ))}
+                    </p>
                 </div>
             </section>
 

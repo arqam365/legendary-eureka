@@ -1,5 +1,5 @@
 import { CLIENT_PROJECTS, PRODUCTS } from "@/lib/case-studies"
-import { SERVICES, proofFor } from "@/lib/services"
+import { CARE_PLANS, CARE_RESPONSE, SERVICES, proofFor, serviceHref } from "@/lib/services"
 import { ORG_DESCRIPTION, SITE_URL } from "@/lib/site"
 
 export const dynamic = "force-static"
@@ -19,8 +19,11 @@ export function GET() {
         "",
         ...SERVICES.map((s) => {
             const proof = proofFor(s).map((p) => p.title)
-            return `- [${s.title}](${SITE_URL}/services#${s.id}): ${s.summary}${proof.length ? ` Examples: ${proof.join(", ")}.` : ""}`
+            return `- [${s.title}](${SITE_URL}${serviceHref(s)}): ${s.summary}${proof.length ? ` Examples: ${proof.join(", ")}.` : ""}`
         }),
+        "",
+        "Pricing: every project is quoted after a short discovery conversation (written scope and fixed quote). No published prices.",
+        `Care plans: ${CARE_PLANS.map((p) => p.name).join(", ")}. ${CARE_RESPONSE}`,
         "",
         "## Delivered client projects (all live)",
         "",

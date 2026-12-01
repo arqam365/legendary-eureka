@@ -1,5 +1,5 @@
 import { ORG_DESCRIPTION } from "@/lib/site";
-import { SERVICES } from "@/lib/services";
+import { SERVICES, serviceHref } from "@/lib/services";
 /**
  * Advanced Schema Markup Library for Revzion
  * SEO · GEO · AEO — Structured data for search engines and AI models
@@ -143,7 +143,7 @@ export const organizationSchema = {
                 "name": sv.title,
                 "description": sv.summary,
                 "provider": { "@id": "https://www.revzion.in/#organization" },
-                "url": `https://www.revzion.in/services#${sv.id}`,
+                "url": `https://www.revzion.in${serviceHref(sv)}`,
             },
         })),
     },

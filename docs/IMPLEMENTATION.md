@@ -22,7 +22,7 @@
 | Responsive, accessible, fast | ✅ Lighthouse (live, mobile): Home 100/100/100/100, Contact 93/100/100/100 |
 
 **Other findings:**
-- **RevEngage** (revengage.in, shared WhatsApp inbox) is **not mentioned anywhere on revzion.in today**, so nothing on the site misrepresents it. It's proposed as the base for Offer B in Week 2, pending confirmation (D5).
+- **RevEngage** (revengage.in, shared WhatsApp inbox) wasn't mentioned on revzion.in. Since Week 2 it's the base for Offer B (D5 answered).
 - **Calendly** `https://calendly.com/arqam365/30min` **resolves (200)** and is already used in the enquiry auto-reply email. It's **not** used as a "Book a call" CTA, because the Week 1 spec requires verified availability first (decision D13).
 - **`npm run lint` is broken.** Next 16 removed `next lint`. Decide whether to add ESLint 9 flat config or drop the script (D14).
 - **Package manager.** The repo uses npm with `package-lock.json` and Vercel builds with npm. Switching to Bun isn't worth the risk now (D15).
@@ -94,26 +94,79 @@ Screenshots are in `.context/audit/` (`w1_*`).
 
 ---
 
-## 3. Weeks 2–4: execution plan (not started; waiting on decisions)
+## 3. Week 2: implemented (branch `arqam365/week-2-service-offers`, not deployed)
+
+| Task | Done | Notes |
+|---|---|---|
+| W2-1 `lib/services.ts`: 3 primary offers + "Also" capabilities | ✅ | One data source feeds Home, Services, offer pages, Contact, schema, sitemap and llms.txt |
+| W2-2 `/services/customer-acquisition-website` | ✅ | 3 case studies (Evolwe, EHP Academy, Primex) |
+| W2-3 `/services/ecommerce-growth-store` | ✅ | 3 case studies (Scottish Home Bargains, Rukn Al Tatriz, Blooms & Petals) |
+| W2-4 `/services/whatsapp-crm-lead-system`, powered by RevEngage | ✅ | Only capabilities on revengage.in are stated as delivered. Third-party CRM connection and custom automations are labelled "on request". The Meta policy notice covers opt-in, the 24-hour window, approved templates, opt-outs and "no guarantee against restriction". Proof: RevEngage and Jaisalmer Taxi |
+| W2-5 Pricing section | ✅ (no numbers) | "Quoted after discovery", plus what affects the quote and third-party costs. **No prices published (D4)** |
+| W2-6 Care plans on Services and every offer page | ✅ (scope only) | Essential, Growth and Dedicated Technical Partnership. Shows the confirmed "reply within one business day (IST)", business hours only, no 24/7, and exclusions. **No hours or prices (D6)** |
+| W2-7 Comparison table on `/services` | ✅ | Best for, You get, Typical timeline, Price ("Quoted after discovery"), After launch |
+| W2-8 Contact `?offer=` pre-selects the offer | ✅ | The select now lists offers plus "Also" items. The offer title reaches the notification email (`service`). `consultation_enquiry_start/submit` carry `offer` (a fixed id, never free text) |
+| W2-9 Sitemap and internal links | ✅ | 3 offer URLs added to the sitemap. Linked from Home, Services, the comparison table, "Pairs well with" cross-sell, llms.txt and Organization `hasOfferCatalog`. The 301 map isn't needed because no old URLs exist |
+| Analytics `offer_view` | ✅ in code | Fires from `GtmPageview` on `/services/<offer>` |
+
+**Also changed:**
+- RevEngage was added as a product (portfolio card and case study page, with screenshots), and a "WhatsApp & lead management" service line was added.
+- Services JSON-LD moved from `app/services/layout.tsx` to the page. The layout would otherwise have leaked a second FAQPage onto the offer pages.
+- Services copy no longer implies a team. "Product team / elastic capacity" engagement models and claims like "C-level comms cadence" and "SLOs" were removed. The FAQ now says founder-led and that small businesses are welcome, and the "4–6 week minimum" line is gone.
+- Contact select: Radix emitted `onValueChange("")` when the value was set from code. This is now guarded.
+
+**Files:**
+- `lib/services.ts`
+- `lib/case-studies.ts`
+- `lib/faqs.ts`
+- `lib/schemas/index.ts`
+- `lib/schemas/pages.ts`
+- `app/services/page.tsx` (server: metadata and JSON-LD)
+- `app/services/ServicesView.tsx` (was `page.tsx`)
+- `app/services/[slug]/page.tsx` (new, shared offer template)
+- `components/CarePlans.tsx` (new)
+- `app/contact/page.tsx`
+- `app/_home/HomePage.tsx`
+- `app/_components/GtmPageview.tsx`
+- `app/sitemap.ts`
+- `app/llms.txt/route.ts`
+- `app/portfolio/page.tsx`
+- `public/screenshots/revengage.jpg`
+- `public/screenshots/gallery/revengage-mobile-1.jpg`
+
+### Test results (local production build, 1 Dec 2026)
+| Check | Result |
+|---|---|
+| `tsc --noEmit` and `next build` | ✅ (42 static pages, including 3 offer pages) |
+| Crawl of 30 pages: status, one H1, description length, valid JSON-LD, FAQ parity, alt text, broken links, console | ✅ 0 new issues. The About "TechXellent" mention is pre-existing (D11) |
+| Offer pages: `Service` + `FAQPage` + `BreadcrumbList`, titles ≤ 60 characters | ✅ |
+| Responsive at 320 / 375 / 768 / 1280 px (Home, Services, 3 offers, Contact): no overflow, no clipping, tap targets ≥ 24 px | ✅ |
+| Keyboard: tab order and visible focus on offer pages | ✅ |
+| Events (API stubbed): `offer_view` → `whatsapp_click` / `cta_click` → Contact pre-selected → `consultation_enquiry_start/submit` with `offer`, each once, **no PII**. An unknown `?offer=` is ignored | ✅ |
+| Lighthouse mobile (local): offer pages 92/100/100/100, Services 88/100/100/100, Contact 87/100/100/100 | Accessibility, best practices and SEO are 100. A Slate-on-Mist contrast issue was fixed. **Recheck performance on the Vercel preview** |
+
+Screenshots are in `.context/audit/` (`w2_*`).
+
+---
+
+## 4. Weeks 3–4: remaining plan
 | Phase | Scope | Unblocked by |
 |---|---|---|
-| 2a | Restructure `lib/services.ts` into 3 offers + "Also"; shared `ServicePage` component; Offer A page | D3 capability sign-off |
-| 2b | Offer C page; Offer B page "powered by RevEngage" (available capabilities only) | D3, D5 |
-| 2c | Pricing and care plan sections (approved values only); `?offer=` on Contact | D4, D6 |
-| 3a | Evidence-gated case study fields + a build check; Tier A case studies | D7 answers |
+| 2c (later) | Publish prices, care plan hours and response tiers | D4, D6 |
+| 3a | Evidence-gated case study fields + a build check; Tier A case studies | D7 |
 | 3b | Testimonials and logos (approved only); About founder bio; portfolio conflicts | D2, D8, D9 |
-| 4a | Service schema, internal links, sitemap, OG images for offer pages; Saudi cross-link | 2a–2c, D11 |
-| 4b | GA4 configuration in GTM, key events, Search Console verification and sitemap | D10 |
+| 4a | OG images per offer page; Saudi cross-link | D11 |
+| 4b | GA4 configuration in GTM (including `offer_view`), key events, Search Console | D10 |
 | 4c | First 2 articles; Lighthouse budget in CI | Content approval |
 
 ---
 
-## 4. Decisions
+## 5. Decisions
 
 ### Answered (1 Dec 2026)
 - **D1:** push approved, as a preview branch. The production deploy still needs approval.
 - **D3:** CRM is delivered, so it's restored in the hero.
-- **D5:** RevEngage is ready to use, so Offer B can be built on it in Week 2.
+- **D5:** RevEngage is ready to use. Offer B is built on it in Week 2.
 - **D13:** there's no booking link. The Calendly link is removed from the auto-reply emails and replaced with WhatsApp.
 - **D16:** there's no specialist staff. The FAQ now uses founder-only wording, aimed at small businesses.
 - **D17:** "reply within one business day" is confirmed.
@@ -122,11 +175,8 @@ Screenshots are in `.context/audit/` (`w1_*`).
 ### Still open
 | # | Decision or input | Blocks |
 |---|---|---|
-| D1 | Approve the Week 1 copy and push a **preview** of this branch (no production deploy) | Week 1 release |
 | D2 | Approved founder bio (100–150 words) and any experience to list | About depth (Week 3) |
-| D3 | Which capabilities are deliverable today, specifically CRM | Hero wording, Week 2 offers |
 | D4 | Approve, adjust or reject the pricing ranges in the Weeks 2–4 spec, section 3 | Pricing |
-| D5 | RevEngage: Revzion-owned? Production-ready? Customers or pilots? OK to sell Offer B on it? | Offer B |
 | D6 | Care plan tiers, response windows and capacity cap | Care plans |
 | D7 | Intake answers for EHP Academy, Primex, Beit Al Laymoun, Mazencito, Scottish Home Bargains and Evolwe | Case studies |
 | D8 | Portfolio conflicts: Basateen, Beautane, Blooms & Petals, Cashmere, the Cognivia sheet row, Evolwe | Accuracy |
@@ -134,8 +184,5 @@ Screenshots are in `.context/audit/` (`w1_*`).
 | D10 | GTM/GA4 access, or confirmation that GA4 is set up; Cloudflare DNS for Search Console | Analytics |
 | D11 | Wording for TechXellent and the revzionarabia.com cross-link | Footer, About |
 | D12 | A CRM integration pilot client | Full Offer B claims |
-| D13 | Use the working Calendly link as "Book a 30-min call"? (Confirm availability is maintained) | Booking CTA |
 | D14 | Lint: add ESLint 9 flat config (one devDependency set) or delete the script | CI hygiene |
 | D15 | Bun: recommend staying on npm (Vercel and the lockfile are already npm) | — |
-| D16 | Is "If a project needs specialist support, we'll explain who's involved…" accurate? | About FAQ |
-| D17 | Keep "reply within one business day" and the Mon–Fri 09:00–19:00 IST hours? | Contact copy |

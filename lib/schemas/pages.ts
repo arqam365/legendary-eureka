@@ -1,4 +1,4 @@
-import { SERVICES } from "@/lib/services";
+import { SERVICES, serviceHref } from "@/lib/services";
 // ============================================
 // HELPER FUNCTIONS (Must be defined FIRST)
 // ============================================
@@ -75,7 +75,7 @@ export const servicesPageSchema = {
         "position": i + 1,
         "name": sv.title,
         "description": sv.summary,
-        "url": `https://www.revzion.in/services#${sv.id}`,
+        "url": `https://www.revzion.in${serviceHref(sv)}`,
         "provider": { "@id": "https://www.revzion.in/#organization" },
         "areaServed": ["IN", "SA", "AE", "GB"],
     })),
