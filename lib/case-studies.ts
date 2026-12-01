@@ -22,7 +22,7 @@ export interface GalleryImage {
 }
 
 /** Revzion service line a project is evidence for (drives "Related work" on Services). */
-export type ServiceLine = "websites" | "ecommerce" | "mobile" | "ai" | "saas"
+export type ServiceLine = "websites" | "ecommerce" | "mobile" | "ai" | "saas" | "whatsapp"
 
 export interface CaseStudy {
   id: string
@@ -155,6 +155,29 @@ const ALL_STUDIES: CaseStudy[] = [
     pending: [...NEED_STORY],
   },
   {
+    // Revzion's own product (owner confirmed ready to use, 1 Dec 2026). Facts from revengage.in.
+    id: "revengage",
+    kind: "product",
+    title: "RevEngage",
+    category: "Customer messaging (SaaS)",
+    region: "India",
+    service: "Shared WhatsApp inbox for gyms and fitness studios",
+    features: [
+      "One shared WhatsApp inbox for the front desk and trainers, on Meta's WhatsApp Business Platform",
+      "Every enquiry assigned to a teammate, with round-robin auto-assignment",
+      "Broadcasts and message sequences for follow-ups and renewals",
+      "Response-time alerts and customer satisfaction surveys for managers",
+    ],
+    summary: "RevEngage is Revzion's shared WhatsApp inbox for gyms and studios, so every member enquiry gets an owner.",
+    liveUrl: "https://www.revengage.in/",
+    serviceLines: ["whatsapp", "saas"],
+    heroImage: "/screenshots/revengage.jpg",
+    gallery: [{ src: "/screenshots/gallery/revengage-mobile-1.jpg", alt: "RevEngage website on mobile", device: "mobile" }],
+    featured: false,
+    published: true,
+    pending: ["Customer results that can be named (with permission)"],
+  },
+  {
     // Revzion's own product (confirmed by owner, 30 Nov 2026). Facts below are taken from the live
     // product site; its "200+ institutions", SOC 2 / ISO 27001 and 99.9% SLA badges are NOT repeated
     // here because they are unverified.
@@ -270,7 +293,7 @@ const ALL_STUDIES: CaseStudy[] = [
     features: ["Desert safari packages", "Fleet pricing table", "WhatsApp & call booking integration"],
     summary: "A tour and cab booking platform for Jaisalmer Taxi in Rajasthan, India.",
     liveUrl: "https://jaisalmer-taxi.vercel.app/",
-    serviceLines: ["websites"],
+    serviceLines: ["websites", "whatsapp"],
     heroImage: "/screenshots/jaisalmer-taxi.jpg",
     gallery: [{ src: "/screenshots/gallery/jaisalmer-taxi-mobile-1.jpg", alt: "Jaisalmer Taxi website on mobile", device: "mobile" }],
     featured: false,
@@ -386,6 +409,7 @@ export const SERVICE_LINE_LABELS: Record<ServiceLine, string> = {
   mobile: "Mobile & wearable apps",
   ai: "AI products",
   saas: "SaaS & software products",
+  whatsapp: "WhatsApp & lead management",
 }
 
 export const studiesFor = (line: ServiceLine) => CASE_STUDIES.filter((c) => c.serviceLines.includes(line))

@@ -9,7 +9,7 @@ export const faqJsonLd = (items: Faq[]) => createFAQSchema(items.map(({ q, a }) 
 export const HOME_FAQ: Faq[] = [
     {
         q: "What services does Revzion offer?",
-        a: "Six service lines: websites and web platforms, e-commerce stores, mobile and wearable apps, AI products and automation, SaaS and custom software, and cloud & DevOps. Delivered examples for each are linked on the Services and Portfolio pages.",
+        a: "Three main offers: Customer Acquisition Websites, WhatsApp & CRM Lead Management (powered by RevEngage, our own platform) and E-commerce Growth Stores. We also build custom software and SaaS, mobile and wearable apps, AI features, automation and integrations, and handle cloud & DevOps. Delivered examples are linked on the Services and Portfolio pages.",
     },
     {
         q: "How long does it take to build a software product?",
@@ -36,7 +36,7 @@ export const HOME_FAQ: Faq[] = [
 export const SERVICES_FAQ: Faq[] = [
     {
         q: "What software development services does Revzion offer?",
-        a: "Six service lines: websites and web platforms, e-commerce stores, mobile and wearable apps, AI products and automation, SaaS and custom software, and cloud & DevOps. Delivered examples for each are linked on the Services and Portfolio pages.",
+        a: "Three main offers: Customer Acquisition Websites, WhatsApp & CRM Lead Management (powered by RevEngage, our own platform) and E-commerce Growth Stores. We also build custom software and SaaS, mobile and wearable apps, AI features, automation and integrations, and handle cloud & DevOps. Delivered examples are linked on the Services and Portfolio pages.",
     },
     {
         q: "Does Revzion build iOS and Android apps?",
@@ -44,7 +44,7 @@ export const SERVICES_FAQ: Faq[] = [
     },
     {
         q: "How do you estimate timeline and cost?",
-        a: "We run a short discovery to map scope, risks and milestones, then give a conservative estimate with options (fixed scope or flexible capacity). For a quick range first, use the Estimate page.",
+        a: "Every project is quoted after a short discovery conversation. You get a written scope, timeline and fixed quote before any work starts. For a quick range first, use the Estimate page.",
     },
     {
         q: "Can you work with our in-house team?",
@@ -52,11 +52,11 @@ export const SERVICES_FAQ: Faq[] = [
     },
     {
         q: "Do you offer post-launch support?",
-        a: "Yes — monitoring, incident response, dependency upgrades and ongoing feature work, on a retainer or milestone basis.",
+        a: "Yes, through three care plans: Essential Care, Growth Care and a Dedicated Technical Partnership. They cover hosting, monitoring, security updates and ongoing changes. We reply to support requests within one business day (IST).",
     },
     {
-        q: "What's your minimum engagement size?",
-        a: "Our smallest engagements are typically fixed-scope projects of 4–6 weeks. If your need is smaller, we'll point you to someone better suited.",
+        q: "Do you work with small businesses?",
+        a: "Yes. Revzion is founder-led and built for small and growing businesses. If your need is very small or outside what we do well, we'll say so and point you to a better option.",
     },
 ]
 

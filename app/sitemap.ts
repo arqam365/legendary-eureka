@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next"
 import { CASE_STUDIES } from "@/lib/case-studies"
 import { SITE_URL } from "@/lib/site"
+import { OFFERS } from "@/lib/services"
 
 const ROUTES: Array<[path: string, priority: number]> = [
     ["", 1],
@@ -20,6 +21,7 @@ const ROUTES: Array<[path: string, priority: number]> = [
 export default function sitemap(): MetadataRoute.Sitemap {
     return [
         ...ROUTES.map(([path, priority]) => ({ url: `${SITE_URL}${path}`, priority })),
+        ...OFFERS.map((o) => ({ url: `${SITE_URL}/services/${o.id}`, priority: 0.85 })),
         ...CASE_STUDIES.map((c) => ({ url: `${SITE_URL}/portfolio/${c.id}`, priority: 0.7 })),
     ]
 }

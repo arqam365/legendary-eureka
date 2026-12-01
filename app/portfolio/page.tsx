@@ -56,8 +56,8 @@ export default function PortfolioPage() {
                         {CLIENT_PROJECTS.length} live client projects in India, Saudi Arabia, the UAE and the UK
                     </h1>
                     <p className="mt-5 text-lg text-[#1F2937] leading-relaxed max-w-2xl">
-                        Websites, e-commerce stores and a smart-wearable platform — each one live today — plus Cognivia,
-                        our own institution management platform. Open a project to see what we built and visit the site.
+                        Websites, e-commerce stores and a smart-wearable platform — each one live today — plus our own
+                        products, Cognivia and RevEngage. Open a project to see what we built and visit the site.
                     </p>
                     <nav aria-label="Project groups" className="mt-8 flex flex-wrap gap-2">
                         {groups.map((g) => (

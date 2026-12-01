@@ -2,10 +2,12 @@
 
 import { FaqSection } from "@/components/FaqSection"
 import { CONTACT_FAQ } from "@/lib/faqs"
-import React, { useEffect, useMemo, useRef, useState } from "react"
+import React, { Suspense, useEffect, useMemo, useRef, useState } from "react"
+import { useSearchParams } from "next/navigation"
 import { track } from "@/lib/analytics"
 import { WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/lib/site"
 import { WhatsAppLink } from "@/components/WhatsAppLink"
+import { CAPABILITIES, OFFERS, SERVICES, getOffer } from "@/lib/services"
 import axios from "axios"
 import { motion, Variants } from "framer-motion"
 import { Button } from "@/components/ui/button"
@@ -36,6 +38,13 @@ const staggerParent = {
   show: { transition: { staggerChildren: 0.06, delayChildren: 0.04 } },
 }
 
+/** Offer pages link here as /contact?offer=<id>. Suspense keeps the rest of the page static. */
+function OfferPrefill({ onOffer }: { onOffer: (title: string) => void }) {
+  const offer = getOffer(useSearchParams().get("offer") ?? "")
+  useEffect(() => { if (offer) onOffer(offer.title) }, [offer, onOffer])
+  return null
+}
+
 export default function ContactPage() {
   const { toast } = useToast()
   const started = useRef(false)
@@ -55,19 +64,9 @@ export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
 
-  const services = useMemo(
-    () => [
-      "Mobile & Web Apps",
-      "Cloud & DevOps",
-      "AI & Automation",
-      "Wearables & IoT",
-      "SaaS Solutions",
-      "Custom Integrations",
-      "Consulting",
-      "Other",
-    ],
-    []
-  )
+  const prefill = React.useCallback((title: string) => setFormData((p) => (p.service ? p : { ...p, service: title })), [])
+  /** Offer id for analytics: a fixed slug, never free text. */
+  const offerParam = () => SERVICES.find((s) => s.title === formData.service)?.id ?? (formData.service ? "other" : "none")
 
   const budgetRanges = useMemo(
     () => [
@@ -92,7 +91,7 @@ export default function ContactPage() {
       next.phone = "Enter a valid phone number."
     if (!formData.message.trim() || formData.message.trim().length < 20)
       next.message = "Please provide at least 20 characters."
-    if (!formData.service) next.service = "Select a service."
+    if (!formData.service) next.service = "Choose what you need help with."
     return next
   }
 
@@ -100,7 +99,7 @@ export default function ContactPage() {
     const { name, value } = e.target
     if (!started.current) {
       started.current = true
-      track("consultation_enquiry_start", { page_path: "/contact", form_id: "contact" })
+      track("consultation_enquiry_start", { page_path: "/contact", form_id: "contact", offer: offerParam() })
     }
     setFormData((p) => ({ ...p, [name]: value }))
     if (errors[name]) setErrors((p) => ({ ...p, [name]: "" }))
@@ -131,7 +130,7 @@ export default function ContactPage() {
       })
 
       if (res.data?.success) {
-        track("consultation_enquiry_submit", { page_path: "/contact", form_id: "contact" })
+        track("consultation_enquiry_submit", { page_path: "/contact", form_id: "contact", offer: offerParam() })
         setIsSubmitted(true)
         setFormData({ name: "", email: "", company: "", phone: "", service: "", budget: "", message: "", website: "" })
       } else {
@@ -162,6 +161,7 @@ export default function ContactPage() {
 
   return (
     <div className="min-h-screen bg-white">
+      <Suspense fallback={null}><OfferPrefill onOffer={prefill} /></Suspense>
       <Navigation />
 
       {/* Hero */}
@@ -351,10 +351,11 @@ export default function ContactPage() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div className="space-y-1.5">
-                      <label htmlFor="service" className="text-sm font-medium text-gray-700">Service *</label>
+                      <label htmlFor="service" className="text-sm font-medium text-gray-700">What do you need help with? *</label>
                       <Select
                         value={formData.service}
                         onValueChange={(v) => {
+                          if (!v) return // Radix's hidden native select can emit "" when the value is set programmatically
                           setFormData((p) => ({ ...p, service: v }))
                           if (errors.service) setErrors((p) => ({ ...p, service: "" }))
                         }}
@@ -365,14 +366,21 @@ export default function ContactPage() {
                           aria-describedby={errors.service ? "service-error" : undefined}
                           className={errors.service ? "border-red-300 focus:ring-red-200" : ""}
                         >
-                          <SelectValue placeholder="Select a service" />
+                          <SelectValue placeholder="Choose an option" />
                         </SelectTrigger>
                         <SelectContent>
                           <SelectGroup>
-                            <SelectLabel>Services</SelectLabel>
-                            {services.map((s) => (
-                              <SelectItem key={s} value={s}>{s}</SelectItem>
+                            <SelectLabel>Offers</SelectLabel>
+                            {OFFERS.map((s) => (
+                              <SelectItem key={s.id} value={s.title}>{s.title}</SelectItem>
                             ))}
+                          </SelectGroup>
+                          <SelectGroup>
+                            <SelectLabel>Also</SelectLabel>
+                            {CAPABILITIES.map((s) => (
+                              <SelectItem key={s.id} value={s.title}>{s.title}</SelectItem>
+                            ))}
+                            <SelectItem value="Not sure yet">Not sure yet</SelectItem>
                           </SelectGroup>
                         </SelectContent>
                       </Select>
