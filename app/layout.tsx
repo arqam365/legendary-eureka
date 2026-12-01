@@ -6,6 +6,7 @@ import SmoothScroll from "@/components/SmoothScroll"
 import { Suspense } from "react"
 import GtmPageview from "@/app/_components/GtmPageview"
 import ConsentManager from "@/components/ConsentManager"
+import TrackClicks from "@/components/TrackClicks"
 import { organizationSchema, websiteSchema } from "@/lib/schemas"
 import { SITE_URL, ORG_META_DESCRIPTION } from "@/lib/site"
 
@@ -119,6 +120,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     <GtmPageview />
                 </Suspense>
                 <ConsentManager />
+                <TrackClicks />
             </body>
         </html>
     )

@@ -5,3 +5,13 @@ export const ORG_DESCRIPTION =
     "Revzion is a software engineering company in Jhansi, India. We design and build websites, e-commerce stores, mobile and wearable apps and AI products for clients in India, Saudi Arabia, the UAE and the United Kingdom."
 export const ORG_META_DESCRIPTION =
     "Revzion designs and builds websites, e-commerce stores, mobile apps and AI products for businesses in India, Saudi Arabia, the UAE and the UK."
+
+/** Approved WhatsApp route (Week 1 spec). Indian number — never label it as a Saudi contact. */
+export const WHATSAPP_DISPLAY = "+91 63871 61020"
+export const WHATSAPP_URL = "https://wa.me/916387161020"
+
+export const FOUNDER = {
+    name: "Arqam Ahmad Siddiqui",
+    role: "Founder & CEO",
+    photo: "/brand/arqam-ahmad-siddiqui.jpg",
+}

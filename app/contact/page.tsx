@@ -2,7 +2,10 @@
 
 import { FaqSection } from "@/components/FaqSection"
 import { CONTACT_FAQ } from "@/lib/faqs"
-import React, { useMemo, useState } from "react"
+import React, { useEffect, useMemo, useRef, useState } from "react"
+import { track } from "@/lib/analytics"
+import { WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/lib/site"
+import { WhatsAppLink } from "@/components/WhatsAppLink"
 import axios from "axios"
 import { motion, Variants } from "framer-motion"
 import { Button } from "@/components/ui/button"
@@ -11,7 +14,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import {
-  Mail, Phone, MapPin, Clock, Send, CheckCircle, Globe, Loader2, ArrowRight,
+  Mail, Phone, MapPin, Clock, Send, CheckCircle, Globe, Loader2, ArrowRight, MessageCircle,
 } from "lucide-react"
 import {
   Select,
@@ -35,6 +38,8 @@ const staggerParent = {
 
 export default function ContactPage() {
   const { toast } = useToast()
+  const started = useRef(false)
+  const successRef = useRef<HTMLDivElement>(null)
 
   const [formData, setFormData] = useState({
     name: "",
@@ -93,6 +98,10 @@ export default function ContactPage() {
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
+    if (!started.current) {
+      started.current = true
+      track("consultation_enquiry_start", { page_path: "/contact", form_id: "contact" })
+    }
     setFormData((p) => ({ ...p, [name]: value }))
     if (errors[name]) setErrors((p) => ({ ...p, [name]: "" }))
   }
@@ -104,6 +113,7 @@ export default function ContactPage() {
     const nextErrors = validate()
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length) {
+      track("consultation_enquiry_error", { page_path: "/contact", form_id: "contact", error_category: "validation" })
       toast({ title: "Please fix the highlighted fields.", variant: "destructive" })
       return
     }
@@ -121,19 +131,19 @@ export default function ContactPage() {
       })
 
       if (res.data?.success) {
+        track("consultation_enquiry_submit", { page_path: "/contact", form_id: "contact" })
         setIsSubmitted(true)
-        toast({ title: "Message sent", description: "We'll reply within one business day." })
-        setTimeout(() => {
-          setIsSubmitted(false)
-          setFormData({
-            name: "", email: "", company: "", phone: "",
-            service: "", budget: "", message: "", website: "",
-          })
-        }, 2500)
+        setFormData({ name: "", email: "", company: "", phone: "", service: "", budget: "", message: "", website: "" })
       } else {
         throw new Error(res.data?.error || "Failed to submit.")
       }
     } catch (error: any) {
+      const status = error?.response?.status
+      track("consultation_enquiry_error", {
+        page_path: "/contact",
+        form_id: "contact",
+        error_category: status === 429 ? "rate_limit" : status === 400 ? "validation" : "server",
+      })
       toast({
         title: "Submission failed",
         description: error?.response?.data?.error ?? error?.message ?? "Please try again.",
@@ -146,6 +156,10 @@ export default function ContactPage() {
 
   const messageLen = formData.message.trim().length
 
+  useEffect(() => {
+    if (isSubmitted) successRef.current?.focus()
+  }, [isSubmitted])
+
   return (
     <div className="min-h-screen bg-white">
       <Navigation />
@@ -155,7 +169,7 @@ export default function ContactPage() {
         <motion.div
           className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
           variants={revealOnce}
-          initial="hidden"
+          initial={false}
           animate="show"
         >
           <div className="max-w-2xl">
@@ -164,10 +178,23 @@ export default function ContactPage() {
               Let's talk about{" "}
               <span className="text-gradient-revzion">your project.</span>
             </h1>
-            <p className="text-lg text-gray-600 leading-relaxed">
-              Tell us what you're building — scope, goals, timeline. We reply within one
-              business day.
+            <p className="text-lg text-gray-700 leading-relaxed">
+              Tell us what you want to improve — more enquiries, faster follow-up, less manual work, or a new
+              product. Use the form below or message us on WhatsApp. We reply within one business day.
             </p>
+            <div className="mt-8 flex flex-col sm:flex-row gap-3">
+              <a
+                href="#contact-form"
+                data-cta
+                className="inline-flex h-12 items-center justify-center rounded-full bg-[#0B1220] px-7 text-base font-medium text-white hover:bg-[#1F2937]"
+              >
+                Request a consultation
+              </a>
+              <WhatsAppLink
+                location="contact_hero"
+                className="inline-flex h-12 items-center justify-center rounded-full border border-[#D5DCE8] bg-white px-7 text-base font-medium text-[#0B1220] hover:bg-[#EEF1F6]"
+              />
+            </div>
           </div>
         </motion.div>
       </section>
@@ -195,22 +222,36 @@ export default function ContactPage() {
 
               {isSubmitted ? (
                 <div
-                  className="rounded-xl border border-[#D5DCE8] bg-[#EEF1F6] p-10"
+                  ref={successRef}
+                  tabIndex={-1}
+                  className="rounded-xl border border-[#D5DCE8] bg-[#EEF1F6] p-8 sm:p-10 focus:outline-none"
                   role="status"
                   aria-live="polite"
                 >
                   <CheckCircle className="h-10 w-10 text-[#0B1220] mb-4" aria-hidden />
                   <h3 className="text-lg font-heading font-semibold text-gray-900 mb-2">
-                    Message received
+                    Thanks — your enquiry has been sent
                   </h3>
-                  <p className="text-sm text-gray-600">
-                    We'll get back to you within one business day.
+                  <p className="text-sm text-gray-700">
+                    We'll review it and reply with a suggested next step. A confirmation has been sent to your email.
                   </p>
+                  <p className="mt-6 text-sm font-semibold text-gray-900">While you wait</p>
+                  <ul className="mt-2 space-y-2 text-sm">
+                    <li>
+                      <a href="/portfolio" className="text-primary underline underline-offset-2">See projects we've delivered</a>
+                    </li>
+                    <li>
+                      <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" data-cta-location="contact_success" className="text-primary underline underline-offset-2">
+                        Chat on WhatsApp<span className="sr-only"> with Revzion at {WHATSAPP_DISPLAY} (opens in a new tab)</span>
+                      </a>
+                    </li>
+                  </ul>
                 </div>
               ) : (
                 <form
+                  id="contact-form"
                   onSubmit={handleSubmit}
-                  className="space-y-5"
+                  className="space-y-5 scroll-mt-28"
                   noValidate
                 >
                   {/* Honeypot */}
@@ -367,7 +408,7 @@ export default function ContactPage() {
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between">
                       <label htmlFor="message" className="text-sm font-medium text-gray-700">
-                        Project Details *
+                        What would you like to improve? *
                       </label>
                       <span id="message-count" className="text-xs tabular-nums text-gray-500">
                         {messageLen < 20 ? `${messageLen} of 20 characters minimum` : `${messageLen} characters`}
@@ -382,7 +423,7 @@ export default function ContactPage() {
                       required
                       aria-invalid={!!errors.message}
                       aria-describedby={errors.message ? "message-error message-count" : "message-count"}
-                      placeholder="Describe your scope, goals, rough timeline, and any key integrations or constraints…"
+                      placeholder="For example: getting more enquiries, following up faster, automating a process, or connecting your systems."
                       className={errors.message ? "border-red-300 focus-visible:ring-red-200" : ""}
                     />
                     {errors.message && (
@@ -438,6 +479,13 @@ export default function ContactPage() {
                       note: "Best for proposals and formal queries",
                     },
                     {
+                      icon: <MessageCircle className="h-4 w-4" />,
+                      label: "WhatsApp",
+                      value: WHATSAPP_DISPLAY,
+                      href: WHATSAPP_URL,
+                      note: "Quickest way to start a conversation",
+                    },
+                    {
                       icon: <Phone className="h-4 w-4" />,
                       label: "Phone",
                       value: "+91 63871 61020",
@@ -470,9 +518,12 @@ export default function ContactPage() {
                         {item.href ? (
                           <a
                             href={item.href}
-                            className="text-sm font-medium text-gray-900 hover:text-primary transition-colors"
+                            {...(item.href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
+                            data-cta-location="contact_details"
+                            className="inline-flex min-h-[24px] items-center text-sm font-medium text-gray-900 hover:text-primary transition-colors"
                           >
                             {item.value}
+                            {item.href.startsWith("http") && <span className="sr-only"> (opens WhatsApp in a new tab)</span>}
                           </a>
                         ) : (
                           <p className="text-sm font-medium text-gray-900">{item.value}</p>

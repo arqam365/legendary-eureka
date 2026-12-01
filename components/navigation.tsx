@@ -5,6 +5,7 @@ import { useEffect, useState } from "react"
 import { usePathname } from "next/navigation"
 import { Menu, X } from "lucide-react"
 import { Logo } from "@/components/brand/Logo"
+import { WhatsAppLink } from "@/components/WhatsAppLink"
 
 const NAV = [
     { href: "/services", label: "Services" },
@@ -42,7 +43,7 @@ export function Navigation() {
                                 key={item.href}
                                 href={item.href}
                                 aria-current={isActive(item.href) ? "page" : undefined}
-                                className={`text-[15px] font-medium transition-colors ${
+                                className={`inline-flex min-h-[44px] items-center text-[15px] font-medium transition-colors ${
                                     isActive(item.href)
                                         ? "text-[#0B1220] underline decoration-[#2563EB] decoration-2 underline-offset-[10px]"
                                         : "text-[#64748B] hover:text-[#0B1220]"
@@ -53,6 +54,7 @@ export function Navigation() {
                         ))}
                         <Link
                             href="/contact"
+                            data-cta
                             className="inline-flex h-10 items-center rounded-full bg-[#2563EB] px-5 text-sm font-semibold text-white hover:bg-[#1D53DE]"
                         >
                             Talk to us
@@ -94,6 +96,12 @@ export function Navigation() {
                                 >
                                     Talk to us
                                 </Link>
+                            </li>
+                            <li className="pt-3">
+                                <WhatsAppLink
+                                    location="mobile_menu"
+                                    className="flex h-12 items-center justify-center rounded-full border border-[#D5DCE8] text-base font-medium text-[#0B1220]"
+                                />
                             </li>
                         </ul>
                     </nav>

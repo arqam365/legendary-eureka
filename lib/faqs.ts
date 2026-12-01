@@ -120,8 +120,8 @@ export const ABOUT_FAQ: Faq[] = [
         a: "Jhansi, Uttar Pradesh, India. We work remotely with clients in India, Saudi Arabia, the UAE and the United Kingdom.",
     },
     {
-        q: "How big is the team?",
-        a: "A small senior team of engineers, designers and product specialists. For larger projects we work with trusted partners.",
+        q: "Who will I work with?",
+        a: "You work directly with Revzion's founder, from the first conversation to delivery and support. Revzion is built for small and growing businesses that want one accountable point of contact.",
     },
 ]
 

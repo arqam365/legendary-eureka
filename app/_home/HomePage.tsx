@@ -10,6 +10,8 @@ import { CASE_STUDIES, CLIENT_PROJECTS } from "@/lib/case-studies"
 import { SERVICES, proofFor } from "@/lib/services"
 import { HOME_FAQ, faqJsonLd } from "@/lib/faqs"
 import { FaqSection } from "@/components/FaqSection"
+import { WhatsAppLink } from "@/components/WhatsAppLink"
+import { FOUNDER } from "@/lib/site"
 
 
 
@@ -44,21 +46,27 @@ export default function HomePage() {
             <section id="hero" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-16 sm:pt-24 sm:pb-24">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-10 items-center">
                     <div className="lg:col-span-6">
-                        <p className="eyebrow mb-6">Software engineering partner</p>
-                        <h1 className="text-5xl sm:text-6xl leading-[1.06] text-[#0B1220]">Platforms engineered to last.</h1>
+                        <p className="eyebrow mb-6">Digital systems for business growth</p>
+                        <h1 className="text-[2.6rem] sm:text-6xl leading-[1.06] text-[#0B1220]">Turn more opportunities into customers with better digital systems.</h1>
                         <div aria-hidden className="mt-7 h-[2px] w-12 bg-[#C9A227]" />
                         <p className="mt-7 max-w-xl text-lg sm:text-xl leading-relaxed text-[#1F2937]">
-                            We design and build websites, e-commerce stores, mobile apps and AI products for businesses
-                            in India, Saudi Arabia, the UAE and the UK — {CLIENT_PROJECTS.length} client projects live today.
+                            Revzion helps growing businesses attract and manage enquiries, improve customer journeys and
+                            automate repetitive work — with websites, CRM, WhatsApp workflows, integrations, analytics and
+                            custom software.
                         </p>
                         <div className="mt-10 flex flex-col sm:flex-row gap-3">
                             <Button asChild size="lg" className="h-12 rounded-full bg-[#0B1220] px-7 text-base text-white hover:bg-[#1F2937]">
-                                <Link href="/contact">Start a conversation</Link>
+                                <Link href="/contact">Discuss your growth goals</Link>
                             </Button>
-                            <Button asChild size="lg" variant="outline" className="h-12 rounded-full border-[#D5DCE8] px-7 text-base text-[#0B1220]">
-                                <Link href="/portfolio">See our work</Link>
-                            </Button>
+                            <WhatsAppLink
+                                location="hero"
+                                className="inline-flex h-12 items-center justify-center rounded-full border border-[#D5DCE8] px-7 text-base font-medium text-[#0B1220] hover:bg-[#EEF1F6]"
+                            />
                         </div>
+                        <p className="mt-6 text-sm text-[#64748B]">
+                            {CLIENT_PROJECTS.length} client projects live today.{" "}
+                            <Link href="/portfolio" className="text-[#2563EB] underline underline-offset-2">See our work</Link>
+                        </p>
                     </div>
 
                     <figure className="lg:col-span-6">
@@ -90,13 +98,26 @@ export default function HomePage() {
                 </div>
             </section>
 
+            {/* Problem framing */}
+            <section id="intro" aria-labelledby="intro-heading" className="border-t border-[#E4E9F1]">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 grid gap-6 lg:grid-cols-12">
+                    <h2 id="intro-heading" className="lg:col-span-6 text-3xl sm:text-4xl text-[#0B1220]">
+                        Make the path from enquiry to customer work better.
+                    </h2>
+                    <p className="lg:col-span-6 text-lg leading-relaxed text-[#1F2937] max-w-prose">
+                        Connect the steps between discovery, first conversation, follow-up and delivery, so fewer
+                        opportunities get lost in disconnected tools or manual handoffs.
+                    </p>
+                </div>
+            </section>
+
             {/* Capabilities */}
             <section id="services" className="bg-[#EEF1F6]">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
                     <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-12">
                         <div>
                             <p className="eyebrow mb-4">Capabilities</p>
-                            <h2 className="text-3xl sm:text-4xl text-[#0B1220]">What we build</h2>
+                            <h2 className="text-3xl sm:text-4xl text-[#0B1220]">Systems built around how your business works.</h2>
                         </div>
                         <Link href="/services" className="inline-flex items-center text-[#2563EB] font-medium underline underline-offset-4">
                             All services <ArrowRight className="ml-1 h-4 w-4" aria-hidden />
@@ -159,7 +180,11 @@ export default function HomePage() {
                     <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-12">
                         <div>
                             <p className="eyebrow mb-4">Work</p>
-                            <h2 className="text-3xl sm:text-4xl text-[#0B1220]">Selected case studies</h2>
+                            <h2 className="text-3xl sm:text-4xl text-[#0B1220]">Real projects. Practical digital work.</h2>
+                            <p className="mt-4 text-lg text-[#1F2937] max-w-2xl">
+                                Selected projects Revzion has delivered, each live today. Every project page shows what we
+                                built and links to the live site.
+                            </p>
                         </div>
                         <Link href="/portfolio" className="inline-flex items-center text-[#2563EB] font-medium underline underline-offset-4">
                             All work <ArrowRight className="ml-1 h-4 w-4" aria-hidden />
@@ -212,22 +237,52 @@ export default function HomePage() {
                 </dl>
             </section>
 
+            {/* Founder */}
+            <section id="founder" aria-labelledby="founder-heading" className="bg-[#F7F9FB]">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 grid gap-10 md:grid-cols-12 items-center">
+                    <Image
+                        src={FOUNDER.photo}
+                        alt={`${FOUNDER.name}, ${FOUNDER.role} of Revzion`}
+                        width={372}
+                        height={372}
+                        sizes="(max-width: 768px) 160px, 200px"
+                        className="md:col-span-3 h-40 w-40 md:h-48 md:w-48 rounded-2xl object-cover"
+                    />
+                    <div className="md:col-span-9">
+                        <p className="eyebrow mb-4">Founder-led</p>
+                        <h2 id="founder-heading" className="text-3xl sm:text-4xl text-[#0B1220] max-w-2xl">
+                            A founder-led partner for your next digital system.
+                        </h2>
+                        <p className="mt-4 text-lg text-[#1F2937] max-w-2xl">
+                            Work directly with Revzion's founder to understand the challenge, shape a practical approach and
+                            plan the right next step.
+                        </p>
+                        <p className="mt-4 text-sm text-[#64748B]">
+                            {FOUNDER.name}, {FOUNDER.role} ·{" "}
+                            <Link href="/about" className="text-[#2563EB] underline underline-offset-2">Meet the founder</Link>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
             <FaqSection items={HOME_FAQ} />
 
             {/* CTA */}
             <section id="cta" className="bg-[#0B1220]">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-                    <h2 className="text-3xl sm:text-4xl text-white max-w-2xl">Let's build the platform your operations depend on.</h2>
+                    <h2 className="text-3xl sm:text-4xl text-white max-w-2xl">Have a growth or operations challenge to solve?</h2>
                     <p className="mt-5 text-lg text-[#C2CBDC] max-w-2xl">
-                        Talk directly with the engineers who'll build it. We reply within one business day.
+                        Tell us what is slowing customer acquisition, follow-up or day-to-day work. We'll review your
+                        enquiry and suggest a useful next step.
                     </p>
                     <div className="mt-8 flex flex-col sm:flex-row gap-3">
                         <Button asChild size="lg" className="h-12 rounded-full bg-white px-7 text-base text-[#0B1220] hover:bg-[#EEF1F6]">
                             <Link href="/contact">Start a conversation</Link>
                         </Button>
-                        <Button asChild size="lg" variant="outline" className="h-12 rounded-full border-[#364A75] bg-transparent px-7 text-base text-white hover:bg-[#131C33] hover:text-white">
-                            <Link href="/portfolio">See our work</Link>
-                        </Button>
+                        <WhatsAppLink
+                            location="cta"
+                            className="inline-flex h-12 items-center justify-center rounded-full border border-[#364A75] px-7 text-base font-medium text-white hover:bg-[#131C33]"
+                        />
                     </div>
                 </div>
             </section>
