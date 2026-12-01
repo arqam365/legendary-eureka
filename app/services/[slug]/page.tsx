@@ -9,6 +9,7 @@ import { Footer } from "@/components/footer"
 import { FaqSection } from "@/components/FaqSection"
 import { CarePlans } from "@/components/CarePlans"
 import { WhatsAppLink } from "@/components/WhatsAppLink"
+import { TrackInView } from "@/components/TrackInView"
 import { OFFERS, getOffer, proofFor } from "@/lib/services"
 import { faqJsonLd } from "@/lib/faqs"
 import { createBreadcrumbSchema } from "@/lib/schemas"
@@ -31,8 +32,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         title: { absolute: title },
         description,
         alternates: { canonical: url },
-        openGraph: { type: "website", url, title, description, images: [{ url: "/api/og?page=services", width: 1200, height: 630, alt: o.title }] },
-        twitter: { card: "summary_large_image", title, description, images: ["/api/og?page=services"] },
+        openGraph: { type: "website", url, title, description, images: [{ url: `/api/og?page=${o.id}`, width: 1200, height: 630, alt: o.title }] },
+        twitter: { card: "summary_large_image", title, description, images: [`/api/og?page=${o.id}`] },
     }
 }
 
@@ -220,6 +221,9 @@ export default async function OfferPage({ params }: PageProps) {
                                 </li>
                             ))}
                         </ul>
+                        <Link href={contactHref} data-cta className="mt-10 inline-flex items-center font-medium text-[#2563EB] underline underline-offset-4">
+                            Discuss a project like these <ArrowRight className="ml-1 h-4 w-4" aria-hidden />
+                        </Link>
                     </div>
                 </section>
             )}
@@ -251,6 +255,9 @@ export default async function OfferPage({ params }: PageProps) {
                             After a short conversation you get a written scope and a fixed quote, before any work starts.
                             Ongoing support is available through a <a href="#care-plans" className="text-[#2563EB] underline underline-offset-2">care plan</a>.
                         </p>
+                        <Link href={contactHref} data-cta className="mt-6 inline-flex items-center font-medium text-[#2563EB] underline underline-offset-4">
+                            Get your fixed quote <ArrowRight className="ml-1 h-4 w-4" aria-hidden />
+                        </Link>
                     </div>
                     <div className="lg:col-span-7 grid gap-10 sm:grid-cols-2">
                         <div>
@@ -277,6 +284,7 @@ export default async function OfferPage({ params }: PageProps) {
                 </div>
             </section>
 
+            <TrackInView selector="#pricing" event="offer_scroll_pricing" params={{ offer: service.id }} />
             <CarePlans className="bg-[#EEF1F6]" />
 
             <FaqSection items={o.faqs} />

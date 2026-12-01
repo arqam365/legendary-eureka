@@ -37,6 +37,7 @@ export default function TrackClicks() {
             if (href.includes("wa.me")) track("whatsapp_click", base)
             else if (href.startsWith("mailto:")) track("email_click", base)
             else if (href.startsWith("tel:")) track("phone_click", base)
+            if (a.dataset.project) track("outbound_live_site", { project_slug: a.dataset.project })
             if (a.matches('[data-slot="button"], [data-cta]') || href.includes("wa.me")) {
                 const text = [...a.childNodes]
                     .filter((n) => !(n instanceof Element && n.classList.contains("sr-only")))

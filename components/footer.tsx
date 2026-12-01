@@ -3,8 +3,10 @@ import { Logo } from "@/components/brand/Logo"
 import BackToTopFab from "@/components/BackToTopFab"
 import { WhatsAppLink } from "@/components/WhatsAppLink"
 import { CLIENT_PROJECTS } from "@/lib/case-studies"
+import { OFFERS, serviceHref } from "@/lib/services"
 
 const COLUMNS = [
+    { title: "Offers", items: OFFERS.map((o) => ({ href: serviceHref(o), label: o.title })) },
     {
         title: "Work",
         items: [
@@ -62,7 +64,7 @@ export function Footer() {
                     </div>
                 </div>
 
-                <nav aria-label="Footer" className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
+                <nav aria-label="Footer" className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-8">
                     {COLUMNS.map((col) => (
                         <div key={col.title}>
                             <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-[#A5B1C9] mb-4">
@@ -96,7 +98,15 @@ export function Footer() {
 
             <div className="border-t border-[#1D2A48]">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between text-sm text-[#A5B1C9]">
-                    <p>© {new Date().getFullYear()} Revzion. All rights reserved.</p>
+                    <p>
+                        © {new Date().getFullYear()} REVZION GLOBAL TECHNOLOGIES LLP.{" "}
+                        <span className="whitespace-nowrap">
+                            Based in Saudi Arabia? Visit{" "}
+                            <a href="https://www.revzionarabia.com/" target="_blank" rel="noopener noreferrer" className="text-[#E4E9F1] underline underline-offset-2 hover:text-white">
+                                revzionarabia.com<span className="sr-only"> (opens in a new tab)</span>
+                            </a>
+                        </span>
+                    </p>
                     <p>
                         <a href="https://www.linkedin.com/company/revzion" target="_blank" rel="noopener noreferrer" className="hover:text-white">
                             LinkedIn

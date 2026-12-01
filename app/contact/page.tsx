@@ -237,12 +237,17 @@ export default function ContactPage() {
                     Thanks — your enquiry has been sent
                   </h3>
                   <p className="text-sm text-gray-700">
-                    We'll review it and reply with a suggested next step. A confirmation has been sent to your email.
+                    We'll review it and reply within one business day with a suggested next step. A confirmation has been sent to your email.
                   </p>
                   <p className="mt-6 text-sm font-semibold text-gray-900">While you wait</p>
                   <ul className="mt-2 space-y-2 text-sm">
+                    {FEATURED.slice(0, 2).map((c) => (
+                      <li key={c.id}>
+                        <Link href={`/portfolio/${c.id}`} className="text-primary underline underline-offset-2">Case study: {c.title}</Link>
+                      </li>
+                    ))}
                     <li>
-                      <a href="/portfolio" className="text-primary underline underline-offset-2">See projects we've delivered</a>
+                      <a href="/portfolio" className="text-primary underline underline-offset-2">See all projects we've delivered</a>
                     </li>
                     <li>
                       <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" data-cta-location="contact_success" className="text-primary underline underline-offset-2">

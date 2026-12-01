@@ -1,6 +1,7 @@
 // /lib/email.ts
 import nodemailer, { Transporter } from "nodemailer"
 import SMTPTransport from "nodemailer/lib/smtp-transport";
+import { SERVICES } from "@/lib/services"
 
 export type ContactPayload = {
     name: string
@@ -194,16 +195,34 @@ export function renderAdminHtml(p: ContactPayload) {
 }
 
 // The acknowledgement goes to an unverified address, so it must not echo visitor-supplied text.
+/**
+ * The auto-reply goes to whatever address was typed in, so it must not echo visitor-supplied
+ * text (name, message), or the form could be used to send spam through Revzion's mailbox.
+ * The offer is shown only when it matches one of our own service titles.
+ */
+const knownOffer = (service?: string) => SERVICES.find((s) => s.title === service)?.title
+
+const NEXT_STEPS = [
+    "Revzion's founder reads your message and replies within one business day.",
+    "We agree a short discovery call to understand your goals.",
+    "You receive a written scope, timeline and fixed quote before any work starts.",
+]
+
 export function renderSenderHtml(p: ContactPayload) {
+    const offer = knownOffer(p.service)
     return wrapEmail(
         "We’ve received your request — Revzion",
         `
       <p style="font-size:15px;color:#0b1220;margin:0 0 8px">
-        Hi ${escapeHtml(firstName(p.name).slice(0, 40))},
+        Hello,
       </p>
       <p style="font-size:15px;color:#1f2937;margin:0 0 16px">
-        Thanks for contacting <strong>Revzion</strong>. We’ve received your request and will reply within one business day.
+        Thanks for contacting <strong>Revzion</strong>. We’ve received your request${offer ? ` about <strong>${escapeHtml(offer)}</strong>` : ""}.
       </p>
+      <p style="font-size:14px;font-weight:600;color:#0b1220;margin:0 0 6px">What happens next</p>
+      <ol style="font-size:14px;color:#1f2937;margin:0 0 16px;padding-left:18px">
+        ${NEXT_STEPS.map((step) => `<li style="margin:0 0 4px">${step}</li>`).join("")}
+      </ol>
       <div style="margin-top:18px">
         <a href="https://wa.me/916387161020" style="
           display:inline-block;
@@ -239,9 +258,13 @@ ${p.message}
 }
 
 export function renderSenderText(p: ContactPayload) {
-    return `Hi ${firstName(p.name).slice(0, 40)},
+    const offer = knownOffer(p.service)
+    return `Hello,
 
-Thanks for contacting Revzion. We've received your request and will reply within one business day.
+Thanks for contacting Revzion. We've received your request${offer ? ` about ${offer}` : ""}.
+
+What happens next:
+${NEXT_STEPS.map((step, i) => `${i + 1}. ${step}`).join("\n")}
 
 Prefer WhatsApp? Message us at +91 63871 61020: https://wa.me/916387161020
 
@@ -322,9 +345,6 @@ function wrapEmail(title: string, content: string) {
 
 /* ---------------- small helpers ---------------- */
 
-function firstName(full: string) {
-    return full.trim().split(/\s+/)[0] || "there"
-}
 function escapeHtml(str: string) {
     return str
         .replace(/&/g, "&amp;")
